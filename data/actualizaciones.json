@@ -1,6 +1,48 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-11-29",
+      "titulo": "Normatividad laboral de fin de año: aguinaldo 2026 y finiquito del trabajador por obra determinada, y expediente de contratación a baja con convenio ratificado",
+      "resumen": "'Aguinaldo 2026 y finiquito' calcula el aguinaldo proporcional (ejemplo: $600 diarios y 240 días = $5,917.81, de los que $3,519.30 quedan exentos de ISR con 30 UMA), la bolsa para la cuadrilla (12 trabajadores = $71,014) y el finiquito completo de quien termina su frente: vacaciones proporcionales con la tabla 2023, prima vacacional, salarios pendientes y prima de antigüedad topada al doble del mínimo de la Zona Libre ($881.74); en el ejemplo, $23,169.86. 'Contratación, baja y finiquito por obra determinada' revisa el expediente de cada trabajador eventual: contrato con obra y partida, alta ligada a SIROC, aviso de terminación, convenio con desglose ratificado en el Centro de Conciliación Laboral y baja IMSS. El 20 de diciembre de 2026 cae en domingo: paga a más tardar el viernes 18. Mejoras: 'Expediente IMSS y REPSE' ahora revisa los finiquitos y bajas del mes, y 'Factor de salario real' remite a la nueva calculadora. Aviso: hay fuentes que toman la exención de ISR sobre 30 salarios mínimos en vez de 30 UMA, y no se verificó si el Centro de Conciliación de B.C. cobra por ratificar; confírmalo con tu contador y en el Centro.",
+      "herramientas": [
+        "calc-aguinaldo-finiquito-obra",
+        "fmt-finiquito-obra-determinada",
+        "fmt-expediente-imss-repse",
+        "calc-salario-real"
+      ],
+      "como_aplicarlo": "1) Hoy pide la lista de raya con fechas de ingreso, calcula la bolsa de aguinaldo y programa el pago para el viernes 18 de diciembre. 2) Esta semana pasa el formato 'Contratación, baja y finiquito' a toda la nómina de obra y corrige contratos sin partida o altas sin ligar a SIROC. 3) Al próximo trabajador que termine su frente, calcula su finiquito, ratifica el convenio en el Centro de Conciliación y da la baja IMSS en 5 días hábiles; mide expedientes completos / bajas cada mes.",
+      "fuentes": [
+        {
+          "titulo": "Por Esto! (19-nov-2026) – Aguinaldo 2026: pago antes del 20 de diciembre (LFT art. 87), mínimo 15 días; proporcional = aguinaldo anual / 365 × días trabajados",
+          "url": "https://www.poresto.com/mexico/2026/11/19/aguinaldo-fecha-limite-pago-calcular-cuanto-corresponde.html"
+        },
+        {
+          "titulo": "UnoTV (13-nov-2026) – Aguinaldo 2026 exento de ISR hasta 30 días (LISR art. 93; procedimiento opcional RLISR art. 174); hay fuentes que usan UMA y otras salario mínimo",
+          "url": "https://www.unotv.com/negocios/aguinaldo-2026-cuanto-dinero-esta-exento-de-isr-y-cuanto-te-pueden-descontar/"
+        },
+        {
+          "titulo": "Récord (5-nov-2026) – Multas LFT art. 1002: 50 a 5,000 UMA ($5,865.50 a $586,550 con UMA 2026 de $117.31)",
+          "url": "https://www.record.com.mx/historia/de-cuanto-es-la-multa-por-no-pagar-el-aguinaldo-antes-del-20-de-diciembre-2026110519542685937"
+        },
+        {
+          "titulo": "Siempre al Día (act. 14-jul-2026) – Finiquito en México: salario devengado, vacaciones y prima vacacional proporcionales (LFT 76, 79, 80), aguinaldo proporcional y tabla de vacaciones 2023 (12, 14, 16, 18, 20 y 22 días)",
+          "url": "https://siemprealdia.co/mexico/derecho-laboral/finiquito-en-mexico/"
+        },
+        {
+          "titulo": "N+ (18-nov-2026) – Prima de antigüedad 2026: 12 días por año, salario topado al doble del mínimo de la zona (Zona Libre de la Frontera Norte: $881.74 diarios), procede en separación sin importar la causa (LFT 162, 485, 486)",
+          "url": "https://www.nmas.com.mx/economia/uando-se-paga-prima-de-antiguedad-mexico-2026-y-como-se-calcula-asi-sabes-cuanto-toca-cobrar/"
+        },
+        {
+          "titulo": "IDC Online (2-may-2025) – Lineamientos de conciliación (DOF 30-abr-2025): convenio por escrito con hechos, antigüedad, desglose de prestaciones y total; sin renuncia de derechos; pagos diferidos máximo 6 meses con pena convencional",
+          "url": "https://idconline.mx/laboral/2025/05/02/cefecorel-actualiza-formalidades-para-convenios-laborales"
+        },
+        {
+          "titulo": "El Imparcial (3-jul-2026) – Centros de Conciliación Laboral de B.C.: 74.5 % de conflictos resueltos por acuerdo, promedio de 25 días naturales, más de 50 mil convenios desde 2022",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/07/03/alcanzan-acuerdos-70-de-conflictos-laborales/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-11-28",
       "titulo": "Lean: salud del lookahead (TA, TMR y PPC de tareas anticipadas contra improvisadas), OEE de la bomba de concreto o la grúa y tablero kaizen de la cuadrilla",
       "resumen": "'Salud del lookahead' mide si el plan semanal sale del plan de 6 semanas: en el ejemplo TA 63 %, TMR 65 % y PPC 79 %, pero las tareas anticipadas cumplen 93 % y las improvisadas 56 %; si las improvisadas cumplieran igual, el PPC subiría 14.2 puntos. 'OEE del equipo' separa las horas pagadas de bomba, grúa o retro en paros, lentitud y retrabajo: en el ejemplo la bomba produce 3.07 h efectivas de 8 disponibles (OEE 38 %) y se pagan $7,400 en el día sin producir. 'Tablero kaizen de la cuadrilla' capta ideas de los trabajadores y las prueba una semana con indicador antes/después. Mejoras: 'PPC semanal' y 'Análisis de restricciones' ahora remiten a la nueva medición de TA/TMR y piden guardar el lookahead de cada viernes. Las metas de TA y TMR son internas propuestas: el benchmark de Ballard y Tommelein no publica meta para ellas; el costo horario de ejemplo no está verificado.",

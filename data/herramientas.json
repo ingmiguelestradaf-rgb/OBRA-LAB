@@ -2417,6 +2417,7 @@
         "Cada subcontratista presentó ICSOE (IMSS) y SISUB (INFONAVIT) del último cuatrimestre (17 de enero, mayo y septiembre)",
         "Ningún pago de estimación o destajo a subcontratista se liberó sin los puntos anteriores completos",
         "Ninguna empresa da personal sin REPSE a la obra (subcontratación de personal prohibida)",
+        "Cada trabajador dado de baja en el mes tiene finiquito pagado, convenio ratificado y baja IMSS en 5 días hábiles (formato 'Contratación, baja y finiquito por obra determinada')",
         "Al terminar: aviso de terminación de la obra en SIROC y cierre del expediente con la conciliación final de salarios"
       ],
       "como_usar": [
@@ -8122,7 +8123,8 @@
         "Ajusta los días no trabajados por costumbre y clima con tu historial de obra: Semana Santa, 3 de mayo, 12 de diciembre y días de lluvia que en Tijuana paran colados y excavaciones.",
         "Usa el salario real (no el nominal) en tus análisis de precio unitario y en la calculadora Precio unitario; con la calculadora Rendimiento de cuadrilla obtienes el costo de mano de obra por m², m³ o kg.",
         "Para obra que se ejecute en 2027 cambia las horas a 46: el jornal cuesta lo mismo pero cada hora sube 4.3 %; si el rendimiento por hora no mejora, súbelo al precio o al programa.",
-        "Revisa los resultados con tu contador: el ISN y las cuotas exactas dependen de las percepciones integradas; esta calculadora usa las tasas 2026 publicadas y el tope de 25 UMA no está considerado."
+        "Revisa los resultados con tu contador: el ISN y las cuotas exactas dependen de las percepciones integradas; esta calculadora usa las tasas 2026 publicadas y el tope de 25 UMA no está considerado.",
+        "Para el pago de aguinaldo de diciembre y los finiquitos de quien termina su frente usa la calculadora 'Aguinaldo 2026 y finiquito': ahí se ven en pesos los días de aguinaldo, vacaciones y prima vacacional que aquí entran al factor."
       ],
       "fuentes": [
         {
@@ -13740,6 +13742,297 @@
         {
           "titulo": "Xataka México (22-mar-2026) – La construcción en México no tiene un problema de tecnología sino de cultura: 71 % de los profesionales coordina con correo, juntas y PDF; 52 % del retrabajo viene de mala información y comunicación (cifras citadas de Expansión, BID y CEPAL)",
           "url": "https://www.xataka.com.mx/otros-1/construccion-mexico-no-tiene-problema-tecnologia-tiene-uno-cultura-ia-esta-evidenciando"
+        }
+      ]
+    },
+    {
+      "id": "calc-aguinaldo-finiquito-obra",
+      "tipo": "calculadora",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Aguinaldo 2026 y finiquito del trabajador al terminar su frente: aguinaldo proporcional, parte exenta de ISR, vacaciones y prima vacacional, prima de antigüedad topada a 2 salarios mínimos de la frontera y bolsa de aguinaldo de la cuadrilla",
+      "resumen": "Antes del 20 de diciembre (LFT art. 87; en 2026 cae en domingo, así que paga a más tardar el viernes 18 o el sábado 19) calcula el aguinaldo proporcional de cada trabajador y cuánto tienes que tener en caja para toda la cuadrilla. Si el trabajador sale porque terminó su frente u obra, arma el finiquito completo: aguinaldo proporcional, vacaciones proporcionales con la tabla de 2023, prima vacacional, salarios pendientes y prima de antigüedad (12 días por año con salario topado al doble del mínimo de la Zona Libre: $881.74). Es el desglose que pide el convenio de terminación para ratificarlo en el Centro de Conciliación Laboral.",
+      "agregada": "2026-11-29",
+      "entradas": [
+        {
+          "id": "SD",
+          "label": "Salario diario del trabajador",
+          "unidad": "$/día",
+          "valor": 600
+        },
+        {
+          "id": "DA",
+          "label": "Días trabajados en 2026 (desde el 1 de enero o su ingreso, hasta el 31 de diciembre o su baja)",
+          "unidad": "días",
+          "valor": 240
+        },
+        {
+          "id": "AG",
+          "label": "Días de aguinaldo que da la empresa (mínimo LFT 15)",
+          "unidad": "días",
+          "valor": 15
+        },
+        {
+          "id": "ANT",
+          "label": "Años completos de antigüedad cumplidos (define los días de vacaciones del año en curso)",
+          "unidad": "años",
+          "valor": 1
+        },
+        {
+          "id": "DV",
+          "label": "Días transcurridos desde su último aniversario (o su ingreso) hasta la baja",
+          "unidad": "días",
+          "valor": 120
+        },
+        {
+          "id": "VT",
+          "label": "Días de vacaciones ya disfrutados de ese periodo",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "VPEN",
+          "label": "Días de vacaciones de años anteriores que nunca tomó",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "PV",
+          "label": "Prima vacacional (mínimo LFT 25 %)",
+          "unidad": "%",
+          "valor": 25
+        },
+        {
+          "id": "DP",
+          "label": "Días de salario devengados pendientes de pago (días de la semana sin pagar)",
+          "unidad": "días",
+          "valor": 5
+        },
+        {
+          "id": "PA",
+          "label": "¿Pagas prima de antigüedad? (1 = sí, separación del trabajador; 0 = no)",
+          "unidad": "1/0",
+          "valor": 1
+        },
+        {
+          "id": "AT",
+          "label": "Años de servicio totales con fracción (ej. 1 año 6 meses = 1.5)",
+          "unidad": "años",
+          "valor": 1.5
+        },
+        {
+          "id": "SM",
+          "label": "Salario mínimo diario 2026 Zona Libre de la Frontera Norte",
+          "unidad": "$/día",
+          "valor": 440.87
+        },
+        {
+          "id": "UMA",
+          "label": "UMA diaria 2026",
+          "unidad": "$/día",
+          "valor": 117.31
+        },
+        {
+          "id": "EXD",
+          "label": "Días de exención de ISR del aguinaldo (LISR art. 93: 30)",
+          "unidad": "días",
+          "valor": 30
+        },
+        {
+          "id": "N",
+          "label": "Trabajadores en la nómina de obra con salario parecido (para la bolsa de aguinaldo)",
+          "unidad": "trab.",
+          "valor": 12
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Aguinaldo proporcional 2026 del trabajador",
+          "formula": "(AG/365*DA*SD)",
+          "unidad": "$",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Parte exenta de ISR (30 UMA, criterio de nómina más usado; confirma con tu contador)",
+          "formula": "Math.min((AG/365*DA*SD),EXD*UMA)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Parte gravada (sobre ella se retiene ISR)",
+          "formula": "Math.max((AG/365*DA*SD)-EXD*UMA,0)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Bolsa de aguinaldo de la cuadrilla (tener en caja antes del 18 de diciembre)",
+          "formula": "(AG/365*DA*SD)*N",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días de vacaciones del año en curso según antigüedad (tabla LFT 2023)",
+          "formula": "(ANT+1<=5?10+2*(ANT+1):22+2*Math.floor((ANT+1-6)/5))",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Días de vacaciones a pagar en el finiquito",
+          "formula": "((ANT+1<=5?10+2*(ANT+1):22+2*Math.floor((ANT+1-6)/5))*DV/365-VT+VPEN)",
+          "unidad": "días",
+          "decimales": 2
+        },
+        {
+          "label": "Vacaciones proporcionales",
+          "formula": "((ANT+1<=5?10+2*(ANT+1):22+2*Math.floor((ANT+1-6)/5))*DV/365-VT+VPEN)*SD",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Prima vacacional",
+          "formula": "((ANT+1<=5?10+2*(ANT+1):22+2*Math.floor((ANT+1-6)/5))*DV/365-VT+VPEN)*SD*PV/100",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Salarios devengados pendientes",
+          "formula": "DP*SD",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Salario usado para la prima de antigüedad (topado al doble del mínimo de la zona)",
+          "formula": "Math.min(SD,2*SM)",
+          "unidad": "$/día",
+          "decimales": 2
+        },
+        {
+          "label": "Prima de antigüedad (12 días por año)",
+          "formula": "(PA*12*Math.min(SD,2*SM)*AT)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "TOTAL DEL FINIQUITO (antes de retenciones de ISR)",
+          "formula": "((AG/365*DA*SD)+((ANT+1<=5?10+2*(ANT+1):22+2*Math.floor((ANT+1-6)/5))*DV/365-VT+VPEN)*SD*(1+PV/100)+DP*SD+(PA*12*Math.min(SD,2*SM)*AT))",
+          "unidad": "$",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Multa mínima LFT art. 1002 por incumplir prestaciones (50 UMA), por trabajador o por infracción según la inspección",
+          "formula": "50*UMA",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Multa máxima LFT art. 1002 (5,000 UMA)",
+          "formula": "5000*UMA",
+          "unidad": "$",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Pide a la administración la lista de raya con fecha de ingreso de cada trabajador; para el aguinaldo captura salario diario y días trabajados en 2026 (quien entró el 5 de mayo y sigue en diciembre lleva 241 días). Las faltas injustificadas pueden descontarse; las incapacidades por riesgo de trabajo y la maternidad no.",
+        "Captura en 'Trabajadores' cuántos tienen un salario parecido y aparta la bolsa de aguinaldo hoy: el 20 de diciembre de 2026 es domingo, así que programa el pago a más tardar el viernes 18 con recibo o CFDI de nómina firmado.",
+        "Cuando un trabajador termine su frente (el fierrero al acabar la estructura, el yesero al acabar acabados), captura sus años completos, los días desde su último aniversario, las vacaciones que ya tomó y los días sin pagar; la tabla de vacaciones se aplica sola (12, 14, 16, 18, 20 días, luego 22 y +2 cada 5 años).",
+        "Deja 'Prima de antigüedad' en 1 cuando la empresa da por terminada la relación (terminación de obra o despido): el art. 162 la da a quien es separado sin importar la causa; en renuncia voluntaria solo con 15 años o más (pon 0). Si tienes duda, consúltalo con tu abogado antes de firmar.",
+        "Pasa el desglose (cada concepto y el total) al convenio de terminación del formato 'Contratación, baja y finiquito por obra determinada' y ratifícalo en el Centro de Conciliación Laboral; da de baja al trabajador en el IMSS en los 5 días hábiles siguientes.",
+        "Mide: finiquitos pagados y ratificados / bajas del mes (meta 100 %) y demandas o citatorios laborales por obra (meta 0). Revisa con tu contador la retención de ISR: esta calculadora separa la parte exenta del aguinaldo con 30 UMA, pero no calcula el impuesto."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Por Esto! (19-nov-2026) – Aguinaldo 2026: pago antes del 20 de diciembre (LFT art. 87), mínimo 15 días; proporcional = aguinaldo anual / 365 × días trabajados",
+          "url": "https://www.poresto.com/mexico/2026/11/19/aguinaldo-fecha-limite-pago-calcular-cuanto-corresponde.html"
+        },
+        {
+          "titulo": "UnoTV (13-nov-2026) – Aguinaldo 2026 exento de ISR hasta 30 días (LISR art. 93; procedimiento opcional RLISR art. 174); hay fuentes que usan UMA y otras salario mínimo",
+          "url": "https://www.unotv.com/negocios/aguinaldo-2026-cuanto-dinero-esta-exento-de-isr-y-cuanto-te-pueden-descontar/"
+        },
+        {
+          "titulo": "Siempre al Día (act. 14-jul-2026) – Finiquito en México: salario devengado, vacaciones y prima vacacional proporcionales (LFT 76, 79, 80), aguinaldo proporcional y tabla de vacaciones 2023 (12, 14, 16, 18, 20 y 22 días)",
+          "url": "https://siemprealdia.co/mexico/derecho-laboral/finiquito-en-mexico/"
+        },
+        {
+          "titulo": "N+ (18-nov-2026) – Prima de antigüedad 2026: 12 días por año, salario topado al doble del mínimo de la zona (Zona Libre de la Frontera Norte: $881.74 diarios), procede en separación sin importar la causa (LFT 162, 485, 486)",
+          "url": "https://www.nmas.com.mx/economia/uando-se-paga-prima-de-antiguedad-mexico-2026-y-como-se-calcula-asi-sabes-cuanto-toca-cobrar/"
+        },
+        {
+          "titulo": "IDC Online – Tope de prima de antigüedad: dos veces el salario mínimo del área geográfica donde se presta el servicio (arts. 162, 485 y 486 LFT)",
+          "url": "https://idconline.mx/laboral/2023/09/05/tope-de-prima-de-antiguedad-con-salario-minimo-general-o-profesional"
+        },
+        {
+          "titulo": "Récord (5-nov-2026) – Multas LFT art. 1002: 50 a 5,000 UMA ($5,865.50 a $586,550 con UMA 2026 de $117.31)",
+          "url": "https://www.record.com.mx/historia/de-cuanto-es-la-multa-por-no-pagar-el-aguinaldo-antes-del-20-de-diciembre-2026110519542685937"
+        },
+        {
+          "titulo": "IDC Online – Salarios mínimos 2026: $440.87 diarios en la Zona Libre de la Frontera Norte (dic 2025)",
+          "url": "https://idconline.mx/laboral/2025/12/09/ya-es-oficial-el-monto-de-los-salarios-minimos-del-2026"
+        }
+      ]
+    },
+    {
+      "id": "fmt-finiquito-obra-determinada",
+      "tipo": "formato",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Contratación, baja y finiquito del trabajador por obra determinada: contrato que dice qué obra y qué partida, alta IMSS ligada a la obra, aguinaldo, aviso de terminación, convenio con desglose ratificado en el Centro de Conciliación y baja IMSS",
+      "resumen": "Expediente de cada trabajador eventual de la obra, del primer día a la baja, para que la terminación de su frente no termine en demanda: el contrato por obra determinada sólo se sostiene si dice por escrito qué obra y qué trabajo (LFT arts. 35 a 37), y el finiquito sólo protege si el convenio está por escrito, con hechos, antigüedad, desglose de prestaciones y total, sin renuncia de derechos, y ratificado ante el Centro de Conciliación Laboral (lineamientos DOF 30-abr-2025). En B.C. el 74.5 % de los conflictos que llegan a conciliación se arreglan por acuerdo en unos 25 días.",
+      "agregada": "2026-11-29",
+      "campos": [
+        "Obra / ubicación / número de registro de obra en SIROC",
+        "Trabajador (nombre, CURP, NSS) y categoría (oficial albañil, ayudante, fierrero, carpintero de cimbra…)",
+        "Fecha de ingreso / fecha de terminación de su frente / antigüedad total",
+        "Obra y partida específica del contrato (ej. 'estructura de concreto del edificio B, niveles 1 a 5')",
+        "Salario diario y forma de pago (lista de raya, destajo)",
+        "Causa de terminación (conclusión de la obra o partida / renuncia / otra)",
+        "Desglose del finiquito (calculadora Aguinaldo 2026 y finiquito): aguinaldo, vacaciones, prima vacacional, salarios pendientes, prima de antigüedad y total",
+        "Fecha y folio de ratificación en el Centro de Conciliación Laboral",
+        "Fecha de baja en IMSS (IDSE) / CFDI de finiquito",
+        "Revisó (residente / administrador) y abogado o contador"
+      ],
+      "items": [
+        "Hay contrato individual por escrito firmado antes de empezar a trabajar, con la obra y la partida concretas (no basta 'obra determinada' sin decir cuál)",
+        "El trabajador recibió copia de su contrato",
+        "Alta en el IMSS antes de empezar, con el registro patronal ligado a esta obra en SIROC",
+        "Se le paga con recibo o CFDI de nómina cada semana y se lleva su registro de asistencia y jornada",
+        "Recibió su constancia de habilidades DC-3 de los cursos que tomó en la obra (altura, andamios, maquinaria)",
+        "Aguinaldo 2026 pagado y firmado a más tardar el 18 de diciembre (el 20 cae en domingo)",
+        "La terminación coincide con el fin real de su partida (avance de obra o bitácora lo demuestra); si la partida sigue con otra persona, revisar con el abogado antes de darlo de baja",
+        "Aviso de terminación por escrito con fecha y causa, entregado al trabajador",
+        "Convenio de terminación por escrito con hechos, antigüedad, desglose de cada prestación y total general, sin renuncia de derechos",
+        "Convenio ratificado en el Centro de Conciliación Laboral; si el pago es diferido, no pasa de 6 meses y tiene pena convencional de al menos un salario diario por día de atraso",
+        "Pago entregado (transferencia o cheque a su nombre) y CFDI de finiquito timbrado",
+        "Baja en el IMSS dentro de los 5 días hábiles siguientes y acuse en el expediente",
+        "Expediente guardado con la bitácora de obra (contrato, recibos, aviso, convenio ratificado, CFDI y baja)"
+      ],
+      "como_usar": [
+        "Al contratar: llena los datos del trabajador y escribe en 'Obra y partida' exactamente qué va a hacer; sin eso el contrato se considera por tiempo indeterminado y la terminación de obra deja de ser causa válida.",
+        "Esta semana revisa la nómina de obra: marca quién no tiene contrato firmado o alta ligada a la obra en SIROC y corrígelo antes de diciembre; aparta el aguinaldo con la calculadora 'Aguinaldo 2026 y finiquito'.",
+        "Una semana antes de que acabe un frente, anota en bitácora el avance que lo demuestra, prepara el aviso de terminación y calcula el finiquito con la calculadora; pasa el desglose al convenio.",
+        "Agenda la ratificación en el Centro de Conciliación Laboral de Tijuana con el trabajador, paga ahí mismo o con transferencia que el conciliador registre, y da la baja en IDSE en los 5 días hábiles siguientes.",
+        "Marca Cumple / No / N/A; todo 'No' lleva responsable y fecha. Exporta el CSV por trabajador y mide cada mes: expedientes completos / bajas (meta 100 %) y citatorios laborales recibidos (meta 0)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "IDC Online (2-may-2025) – Lineamientos de conciliación (DOF 30-abr-2025): convenio por escrito con hechos, antigüedad, desglose de prestaciones y total; sin renuncia de derechos; pagos diferidos máximo 6 meses con pena convencional",
+          "url": "https://idconline.mx/laboral/2025/05/02/cefecorel-actualiza-formalidades-para-convenios-laborales"
+        },
+        {
+          "titulo": "El Imparcial (3-jul-2026) – Centros de Conciliación Laboral de B.C.: 74.5 % de conflictos resueltos por acuerdo, promedio de 25 días naturales, más de 50 mil convenios desde 2022",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/07/03/alcanzan-acuerdos-70-de-conflictos-laborales/"
+        },
+        {
+          "titulo": "Siempre al Día (act. 14-jul-2026) – Finiquito en México: salario devengado, vacaciones y prima vacacional proporcionales (LFT 76, 79, 80), aguinaldo proporcional y tabla de vacaciones 2023 (12, 14, 16, 18, 20 y 22 días)",
+          "url": "https://siemprealdia.co/mexico/derecho-laboral/finiquito-en-mexico/"
+        },
+        {
+          "titulo": "N+ (18-nov-2026) – Prima de antigüedad 2026: 12 días por año, salario topado al doble del mínimo de la zona (Zona Libre de la Frontera Norte: $881.74 diarios), procede en separación sin importar la causa (LFT 162, 485, 486)",
+          "url": "https://www.nmas.com.mx/economia/uando-se-paga-prima-de-antiguedad-mexico-2026-y-como-se-calcula-asi-sabes-cuanto-toca-cobrar/"
+        },
+        {
+          "titulo": "Por Esto! (19-nov-2026) – Aguinaldo 2026: pago antes del 20 de diciembre (LFT art. 87), mínimo 15 días; proporcional = aguinaldo anual / 365 × días trabajados",
+          "url": "https://www.poresto.com/mexico/2026/11/19/aguinaldo-fecha-limite-pago-calcular-cuanto-corresponde.html"
         }
       ]
     }
