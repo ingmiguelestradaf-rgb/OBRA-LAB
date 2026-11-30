@@ -1,6 +1,41 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-11-30",
+      "titulo": "Avance y programa: comprimir el programa al menor costo (qué actividad acortar primero y si conviene contra indirectos y penas) y registro diario de demoras para que la prórroga tenga evidencia",
+      "resumen": "'Comprimir el programa al menor costo' calcula la pendiente de costo ($ por día ganado) de hasta 3 actividades críticas, la compara contra lo que cuesta cada día de atraso (indirectos + pena), y dice cuántos días conviene recuperar, a qué costo y si la ruta casi crítica te alcanza. Ejemplo: 8 días de atraso con indirectos de $9,500 y pena de $12,000 diarios; acortando cimbra (4 días, $28,000) y block (4 de 5 días, $36,000) recuperas los 8 días con $64,000 y ahorras $108,000 netos, pero la segunda ruta queda con holgura cero. 'Registro diario de demoras' documenta cada evento el mismo día: causa, imputable a quién, ruta crítica, demora concurrente, nota de bitácora, aviso y fotos. Mejoras: el 'Análisis de impacto (TIA)' ahora parte del folio DEM, y 'Recuperar atraso' remite a la nueva calculadora. Recordatorio: Microsoft Project Online ya se retiró el 30-sep-2026 (Project de escritorio sigue); si tu programa vivía ahí, ProjectLibre en la app es la opción gratuita.",
+      "herramientas": [
+        "calc-compresion-programa",
+        "fmt-registro-demoras",
+        "fmt-analisis-impacto",
+        "calc-recuperacion-atraso",
+        "dig-projectlibre"
+      ],
+      "como_aplicarlo": "1) Hoy abre el registro de demoras y captura con folio DEM los eventos abiertos de la obra (RFIs sin respuesta, planos, suministros), con su nota de bitácora y aviso. 2) Si traes atraso, saca del programa 3 actividades críticas que sí se aceleran con recursos, cotiza con los contratistas días y costo extra, y corre la calculadora antes de prometer fecha. 3) En la junta del viernes revisa el registro con el cliente y mide días ganados contra los prometidos durante 2 semanas.",
+      "fuentes": [
+        {
+          "titulo": "APM (1-jun-2026) – Schedule compression in construction: fast-tracking (traslapar actividades, poco costo pero más coordinación) contra crashing (más cuadrillas, horas extra o equipo: casi siempre más caro), con riesgos de seguridad, calidad y retrabajo",
+          "url": "https://www.apm.org.uk/blog/schedule-compression-in-construction-how-to-fast-track-and-crash-timelines-without-costly-mistakes/"
+        },
+        {
+          "titulo": "FTI Consulting (17-abr-2026) – Ruta crítica y criticidad en el análisis de demoras: con holgura negativa, la ruta crítica es la de menor holgura (AACE RP 29R-03, Protocolo SCL); con demora concurrente normalmente hay plazo pero no pago de costos",
+          "url": "https://www.fticonsulting.com/en/spain/insights/articles/critical-path-criticality-why-missteps-undermine-delay-analysis"
+        },
+        {
+          "titulo": "AGC (conferencia 2026) – Construction Schedules as Sword and Shield: el programa sin documentación de campo es solo datos; avisos, reportes diarios, RFIs y actas son la columna de la evidencia; registro de restricciones con fecha mostrado cada semana",
+          "url": "https://www.agc.org/sites/default/files/Files/RiskManagement/Schedule%20as%20Sword%20and%20Shield_FINAL%20(1).pdf"
+        },
+        {
+          "titulo": "Exponent (24-jul-2026) – Assessing the costs of concurrent construction delays: AACE considera la demora concurrente el tema más polémico del análisis forense de programas",
+          "url": "https://www.exponent.com/article/assessing-costs-concurrent-construction-delays"
+        },
+        {
+          "titulo": "Microsoft 365 Message Center MC1478955 (24-sep-2026) – Project Online se retira el 30-sep-2026; no afecta a Project de escritorio",
+          "url": "https://mc.merill.net/message/MC1478955"
+        }
+      ]
+    },
+    {
       "fecha": "2026-11-29",
       "titulo": "Normatividad laboral de fin de año: aguinaldo 2026 y finiquito del trabajador por obra determinada, y expediente de contratación a baja con convenio ratificado",
       "resumen": "'Aguinaldo 2026 y finiquito' calcula el aguinaldo proporcional (ejemplo: $600 diarios y 240 días = $5,917.81, de los que $3,519.30 quedan exentos de ISR con 30 UMA), la bolsa para la cuadrilla (12 trabajadores = $71,014) y el finiquito completo de quien termina su frente: vacaciones proporcionales con la tabla 2023, prima vacacional, salarios pendientes y prima de antigüedad topada al doble del mínimo de la Zona Libre ($881.74); en el ejemplo, $23,169.86. 'Contratación, baja y finiquito por obra determinada' revisa el expediente de cada trabajador eventual: contrato con obra y partida, alta ligada a SIROC, aviso de terminación, convenio con desglose ratificado en el Centro de Conciliación Laboral y baja IMSS. El 20 de diciembre de 2026 cae en domingo: paga a más tardar el viernes 18. Mejoras: 'Expediente IMSS y REPSE' ahora revisa los finiquitos y bajas del mes, y 'Factor de salario real' remite a la nueva calculadora. Aviso: hay fuentes que toman la exención de ISR sobre 30 salarios mínimos en vez de 30 UMA, y no se verificó si el Centro de Conciliación de B.C. cobra por ratificar; confírmalo con tu contador y en el Centro.",

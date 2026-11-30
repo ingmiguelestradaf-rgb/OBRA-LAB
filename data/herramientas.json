@@ -5305,6 +5305,7 @@
         "Captura el índice de productividad según la semana de horas extra que llevas, no según lo que quieres creer: 0.95 la primera semana de 50 h, 0.91 la primera de 60 h, y baja a 0.72 y 0.61 si llevas 10 semanas seguidas. Si ya traes varias semanas con extras, usa el valor bajo.",
         "Revisa el tope legal: en 2026 son 9 horas extra a la semana, repartidas en máximo 4 horas al día y 4 días; lo que pase del tope se paga con 200 % más y la jornada ordinaria más extra nunca puede pasar de 12 horas al día.",
         "Compara las dos columnas: costo total con horas extra contra costo con cuadrilla adicional. Si el indicador 'de cada peso cuánto se convierte en obra' sale en amarillo o rojo, estás pagando casi todo en prima y no en avance.",
+        "Si el atraso está repartido en varias actividades críticas, usa después 'Comprimir el programa al menor costo' para decidir en cuál meter las horas extra o la cuadrilla primero y si conviene contra indirectos y penas.",
         "Lleva el número a la junta semanal con contratistas: pide cuadrilla adicional o segundo turno con responsable y fecha, y deja la nota en bitácora. Las horas extra prolongadas también suben el riesgo de accidente, así que súmalas al recorrido de seguridad.",
         "Prueba PDCA de 3 semanas en un solo frente: mide HH pagadas y cantidad realmente instalada por semana, calcula tu propio índice (obra planeada / obra real) y guárdalo; ese dato propio vale más que cualquier tabla para la siguiente vez que te pidan 'meterle extras'."
       ],
@@ -5758,6 +5759,7 @@
         "Se usó la última actualización del programa aceptada por el cliente antes del evento, no una posterior que ya trae el atraso",
         "El programa sin impacto tiene lógica completa: sin fechas impuestas ni actividades colgadas (toda actividad tiene predecesora y sucesora)",
         "El fragnet es el mínimo que describe el evento y se liga por lógica real, no por fechas",
+        "Cada evento analizado viene del 'Registro diario de demoras' con folio DEM, fecha, aviso y fotos del mismo día",
         "El evento quedó asentado en bitácora en su fecha, con referencia al oficio o correo",
         "Se verificó que las actividades afectadas estaban en ruta crítica o que el evento consumió toda su holgura",
         "Si la fecha de término no se movió, no se solicita prórroga (el evento cabía en la holgura) y así se anota",
@@ -5769,7 +5771,7 @@
         "Se recabó firma de recibido de la supervisión o del cliente"
       ],
       "como_usar": [
-        "En cuanto aparezca el evento (plano que no llega, cambio, suspensión), asiéntalo en bitácora y abre un folio TIA ese mismo día.",
+        "En cuanto aparezca el evento (plano que no llega, cambio, suspensión), asiéntalo en bitácora, regístralo en el 'Registro diario de demoras' (folio DEM) y abre un folio TIA ese mismo día.",
         "Copia el archivo de la última actualización aceptada del programa (antes del evento) y anota su fecha de término y la holgura de las actividades afectadas.",
         "Arma el fragnet: las actividades nuevas o la espera (por ejemplo 'Espera de plano estructural revisado, 12 días') ligadas por lógica a las actividades que detiene. Insértalo en la copia y recalcula.",
         "Anota la nueva fecha de término y la diferencia en días. Si no cambia, el evento cupo en la holgura: archívalo sin pedir prórroga.",
@@ -5792,6 +5794,10 @@
         {
           "titulo": "AACE International: RP 52R-06 Prospective Time Impact Analysis (ficha oficial)",
           "url": "https://www.pathlms.com/aace/courses/2928/documents/3835"
+        },
+        {
+          "titulo": "AGC (conferencia 2026) – Construction Schedules as Sword and Shield: el programa sin documentación de campo es solo datos; avisos, reportes diarios, RFIs y actas son la columna de la evidencia; registro de restricciones con fecha mostrado cada semana",
+          "url": "https://www.agc.org/sites/default/files/Files/RiskManagement/Schedule%20as%20Sword%20and%20Shield_FINAL%20(1).pdf"
         }
       ]
     },
@@ -14033,6 +14039,244 @@
         {
           "titulo": "Por Esto! (19-nov-2026) – Aguinaldo 2026: pago antes del 20 de diciembre (LFT art. 87), mínimo 15 días; proporcional = aguinaldo anual / 365 × días trabajados",
           "url": "https://www.poresto.com/mexico/2026/11/19/aguinaldo-fecha-limite-pago-calcular-cuanto-corresponde.html"
+        }
+      ]
+    },
+    {
+      "id": "calc-compresion-programa",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Comprimir el programa al menor costo: qué actividad de la ruta crítica acortar primero (pendiente de costo), cuántos días conviene recuperar contra indirectos y penas, y cuándo la ruta casi crítica te alcanza",
+      "resumen": "Cuando ya traes atraso en la ruta crítica y hay que meterle recursos (crashing), no se acelera todo: se acorta primero la actividad que cuesta menos por día ganado. Capturas hasta 3 actividades críticas con los días que realmente se pueden acortar y el costo extra de hacerlo (segunda cuadrilla de cimbra, otro turno, más equipo). La calculadora saca la pendiente de costo ($/día) de cada una, la compara contra lo que te cuesta cada día de atraso (indirectos de campo + pena convencional), dice cuántos días conviene recuperar, cuánto cuesta hacerlo empezando por la más barata, el ahorro neto, y si al comprimir rebasas la holgura de la segunda ruta más larga (entonces la ruta crítica cambia y hay que acortar también esa). Ejemplo: 8 días de atraso, indirectos $9,500/día y pena $12,000/día; cimbra de losa 4 días por $28,000, block 5 días por $45,000 e instalaciones 6 días por $96,000 → recuperas 8 días con $64,000 y ahorras $108,000 netos, pero la ruta casi crítica (holgura 8 días) queda en cero.",
+      "agregada": "2026-11-30",
+      "entradas": [
+        {
+          "id": "dias_rec",
+          "label": "Días de atraso por recuperar en la ruta crítica",
+          "unidad": "días",
+          "valor": 8
+        },
+        {
+          "id": "ind_dia",
+          "label": "Indirectos de campo por día (calculadora Indirectos de campo)",
+          "unidad": "$/día",
+          "valor": 9500
+        },
+        {
+          "id": "pena_dia",
+          "label": "Pena convencional por día de atraso (calculadora Penas por atraso; 0 si no aplica)",
+          "unidad": "$/día",
+          "valor": 12000
+        },
+        {
+          "id": "a_d",
+          "label": "Actividad A: días que realmente se pueden acortar",
+          "unidad": "días",
+          "valor": 4
+        },
+        {
+          "id": "a_c",
+          "label": "Actividad A: costo extra de acortarla esos días",
+          "unidad": "$",
+          "valor": 28000
+        },
+        {
+          "id": "b_d",
+          "label": "Actividad B: días que realmente se pueden acortar",
+          "unidad": "días",
+          "valor": 5
+        },
+        {
+          "id": "b_c",
+          "label": "Actividad B: costo extra de acortarla esos días",
+          "unidad": "$",
+          "valor": 45000
+        },
+        {
+          "id": "c_d",
+          "label": "Actividad C: días que realmente se pueden acortar",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "c_c",
+          "label": "Actividad C: costo extra de acortarla esos días",
+          "unidad": "$",
+          "valor": 96000
+        },
+        {
+          "id": "holg",
+          "label": "Holgura total de la segunda ruta más larga (ruta casi crítica)",
+          "unidad": "días",
+          "valor": 8
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Pendiente de costo A (cuánto cuesta cada día ganado)",
+          "formula": "a_c/a_d",
+          "unidad": "$/día",
+          "decimales": 0
+        },
+        {
+          "label": "Pendiente de costo B",
+          "formula": "b_c/b_d",
+          "unidad": "$/día",
+          "decimales": 0
+        },
+        {
+          "label": "Pendiente de costo C",
+          "formula": "c_c/c_d",
+          "unidad": "$/día",
+          "decimales": 0
+        },
+        {
+          "label": "Lo que te cuesta cada día de atraso (indirectos + pena)",
+          "formula": "ind_dia+pena_dia",
+          "unidad": "$/día",
+          "decimales": 0
+        },
+        {
+          "label": "Días que se podrían acortar con las 3 actividades",
+          "formula": "a_d+b_d+c_d",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Días que conviene recuperar (solo actividades con pendiente menor al costo del atraso)",
+          "formula": "Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "% del atraso que se recupera con ganancia",
+          "formula": "Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))/dias_rec*100",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            100,
+            50
+          ]
+        },
+        {
+          "label": "Costo de comprimir esos días (empezando por la pendiente más baja)",
+          "formula": "(()=>{const L=[[a_c/a_d,a_d],[b_c/b_d,b_d],[c_c/c_d,c_d]].filter(x=>x[0]<(ind_dia+pena_dia)).sort((x,y)=>x[0]-y[0]);let r=dias_rec,c=0;for(const [p,d] of L){const t=Math.min(r,d);c+=t*p;r-=t}return c})()",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Indirectos y penas que te evitas",
+          "formula": "Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))*(ind_dia+pena_dia)",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Ahorro neto de comprimir",
+          "formula": "Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))*(ind_dia+pena_dia)-(()=>{const L=[[a_c/a_d,a_d],[b_c/b_d,b_d],[c_c/c_d,c_d]].filter(x=>x[0]<(ind_dia+pena_dia)).sort((x,y)=>x[0]-y[0]);let r=dias_rec,c=0;for(const [p,d] of L){const t=Math.min(r,d);c+=t*p;r-=t}return c})()",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días de atraso que quedan sin recuperar",
+          "formula": "dias_rec-Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Holgura que le queda a la ruta casi crítica (negativo = ya es la crítica, compríme también esa)",
+          "formula": "holg-Math.min(dias_rec,(a_c/a_d<(ind_dia+pena_dia)?a_d:0)+(b_c/b_d<(ind_dia+pena_dia)?b_d:0)+(c_c/c_d<(ind_dia+pena_dia)?c_d:0))",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            2,
+            0
+          ]
+        }
+      ],
+      "como_usar": [
+        "Saca del programa actualizado (ProjectLibre o el que uses) las actividades de la ruta crítica que faltan por ejecutar y los días de atraso contra la fecha contractual. Anota también la holgura de la segunda ruta más larga: es el límite antes de que otra ruta mande.",
+        "Elige hasta 3 actividades críticas donde meter recursos sí acorta (no las que dependen de curado, de un proveedor o de un permiso). Con el contratista, anota cuántos días se pueden quitar de verdad y el costo extra: segunda cuadrilla, otro juego de cimbra, turno adicional o equipo más grande. Para horas extra usa antes la calculadora 'Recuperar atraso: horas extra contra cuadrilla adicional'.",
+        "Captura indirectos por día (calculadora 'Indirectos de campo') y la pena diaria (calculadora 'Penas convencionales'). Acorta primero la de menor pendiente de costo; las que salen más caras que el día de atraso no se comprimen: conviene más pagar el atraso o buscar traslapes (fast-tracking).",
+        "Si la holgura de la ruta casi crítica sale amarilla o roja, al comprimir más ya no ganas días: tienes que acortar también esa ruta. Vuelve a correr el programa con los nuevos días antes de comprometer fecha.",
+        "Si recurres a traslapar actividades (fast-tracking), anota el riesgo de retrabajo y coordinación y súmalo al recorrido de seguridad: más gente en el mismo frente sube el riesgo de accidentes.",
+        "PDCA de 2 semanas: deja la decisión en bitácora y en la junta semanal de producción, mide días realmente ganados contra los prometidos y el costo real contra el estimado; si recuperas menos del 70 % de lo prometido, corrige los días por actividad con tu dato real."
+      ],
+      "fuentes": [
+        {
+          "titulo": "APM (1-jun-2026) – Schedule compression in construction: fast-tracking (traslapar actividades, poco costo pero más coordinación) contra crashing (más cuadrillas, horas extra o equipo: casi siempre más caro), con riesgos de seguridad, calidad y retrabajo",
+          "url": "https://www.apm.org.uk/blog/schedule-compression-in-construction-how-to-fast-track-and-crash-timelines-without-costly-mistakes/"
+        },
+        {
+          "titulo": "FTI Consulting (17-abr-2026) – Ruta crítica y criticidad en el análisis de demoras: con holgura negativa, la ruta crítica es la de menor holgura (AACE RP 29R-03, Protocolo SCL); con demora concurrente normalmente hay plazo pero no pago de costos",
+          "url": "https://www.fticonsulting.com/en/spain/insights/articles/critical-path-criticality-why-missteps-undermine-delay-analysis"
+        }
+      ]
+    },
+    {
+      "id": "fmt-registro-demoras",
+      "tipo": "formato",
+      "categoria": "Control de avance",
+      "titulo": "Registro diario de demoras (delay log): cada evento que atrasa la obra con fecha, causa, responsable, actividades afectadas, nota de bitácora y aviso al cliente, para que la prórroga o la defensa contra penas tenga evidencia del mismo día",
+      "resumen": "Formato de una línea por evento que el residente llena el mismo día en que algo detiene un frente: plano que no llega, RFI sin respuesta, cambio, lluvia, falta de suministro del cliente, permiso, falla de equipo o atraso de un subcontratista. Separa si el evento es imputable al cliente, al contratista o a nadie (fuerza mayor), si toca la ruta crítica y si coincide con un atraso propio (demora concurrente: normalmente da plazo pero no pago). Es la materia prima del 'Análisis de impacto (TIA)': un programa sin documentación de campo es solo datos.",
+      "agregada": "2026-11-30",
+      "campos": [
+        "Obra",
+        "Contrato / orden de trabajo",
+        "Semana del registro (lunes a domingo)",
+        "Folio del evento (DEM-001, 002…)",
+        "Fecha de inicio del evento y fecha de fin (o 'abierto')",
+        "Frente / nivel / zona",
+        "Descripción breve del evento",
+        "Tipo: plano o RFI, cambio de proyecto, suministro del cliente, permiso o autoridad, clima, falla de equipo, subcontratista, mano de obra propia, otro",
+        "Imputable a: cliente / proyectista, contratista o subcontratista, nadie (fuerza mayor o clima extraordinario)",
+        "Actividades del programa afectadas (clave) y si están en ruta crítica (sí / no / holgura en días)",
+        "Días de frente detenido o con ritmo reducido",
+        "¿Hay atraso propio en el mismo periodo y la misma ruta? (demora concurrente: sí / no)",
+        "Nota de bitácora (número y fecha)",
+        "Aviso al cliente o supervisión (oficio, correo o RFI, número y fecha)",
+        "Evidencia anexa (fotos con fecha y GPS, minuta, correo, reporte diario)",
+        "Mitigación aplicada y su costo",
+        "¿Pasa a TIA? (folio TIA o 'no, cupo en holgura')",
+        "Registró (residente) / Revisó (superintendente)"
+      ],
+      "items": [
+        "El evento se registró el mismo día en que empezó, no al final del mes",
+        "La nota de bitácora tiene la misma fecha del evento y cita el oficio, correo o RFI",
+        "Se avisó por escrito al cliente o supervisión dentro del plazo que marca el contrato",
+        "Se indicó la clave de las actividades del programa afectadas y si están en ruta crítica",
+        "Se separó si el evento es del cliente, propio o de nadie, sin mezclar causas en un mismo folio",
+        "Se revisó si hay un atraso propio en el mismo periodo (demora concurrente) y se anotó con honestidad",
+        "Hay fotos con fecha y GPS del frente detenido o con ritmo reducido",
+        "El evento abierto se revisa en la junta semanal y se cierra con fecha de fin",
+        "Se anotó la mitigación aplicada antes de pedir días",
+        "Los eventos que tocan ruta crítica se pasaron al formato TIA en menos de 10 días",
+        "El registro de la semana se mostró al cliente en la junta semanal y quedó en la minuta",
+        "Se guardó la actualización del programa de esa semana junto con el registro"
+      ],
+      "como_usar": [
+        "Imprime o abre el formato en el celular del residente; cada evento que detenga o frene un frente se registra ese mismo día con folio DEM, causa, imputable a quién y actividades del programa afectadas.",
+        "Asiéntalo en bitácora y manda el aviso escrito (oficio, correo o RFI); anota los dos números en el registro y toma fotos con fecha y GPS ('Evidencia fotográfica').",
+        "En la junta semanal de producción del viernes revisa los eventos abiertos con el cliente, cierra los que terminaron y marca cuáles tocan la ruta crítica.",
+        "Los que mueven la fecha de término pásalos al 'Análisis de impacto en el programa (TIA)'; los que caben en la holgura se archivan con esa nota. Si hay demora propia en el mismo periodo, declárala: normalmente da plazo pero no pago.",
+        "Indicador PDCA: % de eventos registrados el mismo día (meta 90 %) y % de días de prórroga solicitados que el cliente reconoce; compáralo con el trimestre anterior."
+      ],
+      "fuentes": [
+        {
+          "titulo": "AGC (conferencia 2026) – Construction Schedules as Sword and Shield: el programa sin documentación de campo es solo datos; avisos, reportes diarios, RFIs y actas son la columna de la evidencia; registro de restricciones con fecha mostrado cada semana",
+          "url": "https://www.agc.org/sites/default/files/Files/RiskManagement/Schedule%20as%20Sword%20and%20Shield_FINAL%20(1).pdf"
+        },
+        {
+          "titulo": "FTI Consulting (17-abr-2026) – Ruta crítica y criticidad en el análisis de demoras: con holgura negativa, la ruta crítica es la de menor holgura (AACE RP 29R-03, Protocolo SCL); con demora concurrente normalmente hay plazo pero no pago de costos",
+          "url": "https://www.fticonsulting.com/en/spain/insights/articles/critical-path-criticality-why-missteps-undermine-delay-analysis"
+        },
+        {
+          "titulo": "Exponent (24-jul-2026) – Assessing the costs of concurrent construction delays: AACE considera la demora concurrente el tema más polémico del análisis forense de programas",
+          "url": "https://www.exponent.com/article/assessing-costs-concurrent-construction-delays"
         }
       ]
     }
