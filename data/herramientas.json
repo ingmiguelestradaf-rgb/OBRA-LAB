@@ -473,7 +473,8 @@
         "Si la dispersión entre gemelos pasa de 8 %, el problema suele ser de muestreo, cabeceo o curado de los cilindros, no del concreto: revisa el procedimiento del laboratorio antes de reclamar a la planta.",
         "Lleva el registro prueba por prueba en el formato Liberación de colado y anota en bitácora cada dictamen; indicador: % de pruebas que cumplen por proveedor y por mes.",
         "Si una prueba sale baja, busca en los formatos 'Recepción de olla y muestreo' la olla de esos cilindros: minutos desde la carga, revenimiento y agua agregada suelen explicar el resultado antes de culpar a la planta.",
-        "Cada mes junta las últimas 10 pruebas de la misma mezcla en 'Control estadístico del concreto': si la desviación estándar sube o el promedio se acerca a f'cr, reclama a la planta antes de que una terna de 3 pruebas falle aquí."
+        "Cada mes junta las últimas 10 pruebas de la misma mezcla en 'Control estadístico del concreto': si la desviación estándar sube o el promedio se acerca a f'cr, reclama a la planta antes de que una terna de 3 pruebas falle aquí.",
+        "Antes de declarar un resultado bajo, revisa el formato 'Curado inicial de cilindros en obra': si la caja estuvo fuera de 16–27 °C, el cilindro puede marcar hasta 20–28 % menos que el concreto colocado; anótalo y decide con el DRO si procede esclerómetro o corazones."
       ],
       "fuentes": [
         {
@@ -487,6 +488,10 @@
         {
           "titulo": "NTC-Concreto 2023 CDMX (índice; aceptación en cap. 16 Construcción)",
           "url": "https://www.uteycv.esiaz.ipn.mx/comunidad/estructuras/comunicados/NTC%2006.nov.2023_concreto.pdf"
+        },
+        {
+          "titulo": "STRUCTURE magazine (1-sep-2026) – Initial curing of concrete cylinders: el curado inicial fuera de ASTM C31 puede bajar hasta 28 % la resistencia medida; una hielera común no garantiza 16–27 °C; ACI 301-20 obliga al contratista a dar espacio, agua y energía para el curado inicial",
+          "url": "https://www.structuremag.org/article/initial-curing-of-concrete-cylindersa-sustainable-lever-hiding-in-plain-sight/"
         }
       ]
     },
@@ -619,6 +624,7 @@
         "Calibra una vez por mezcla (misma planta, f'c y aditivos): pide al laboratorio romper cilindros a 1, 3, 7 y 28 días registrando su temperatura; toma dos puntos (madurez, resistencia) de esa curva, uno temprano y uno tardío, y captúralos como A y B.",
         "En el colado deja un sensor o termopar con datalogger en la zona más fría del elemento (borde de losa, esquina, lado a la sombra), no en el centro.",
         "Captura la temperatura promedio del concreto por tramos (por ejemplo, cada 24 h o día/noche); el tramo 3 es el actual y se usa para pronosticar las horas faltantes.",
+        "En invierno la madurez manda: ACI 306R pide no usar cilindros curados junto a la estructura para decidir descimbrado en clima frío; usa madurez o ensayos en sitio y estima primero los días con 'Colado en noche fría'.",
         "Cuando la resistencia estimada llegue al 100 % de la requerida, confirma con cilindros curados en obra o un ensayo no destructivo antes de descimbrar; la madurez no sustituye los cilindros de aceptación.",
         "Recalibra si cambia la planta, el cemento, los aditivos o la relación agua/cemento. Indicador: horas de ciclo de cimbra por nivel antes y después de usar madurez."
       ],
@@ -634,6 +640,10 @@
         {
           "titulo": "Giatec – SmartRock: ficha oficial (batería, alcance, app gratuita)",
           "url": "https://www.giatecscientific.com/products/concrete-sensors/smartrock-maturity-meter/"
+        },
+        {
+          "titulo": "ACI 306R-16 Guía para colar en clima frío (extracto oficial ACI University): 3.5 MPa antes de congelarse; Tabla 7.2 de días de protección: sin carga no expuesto 2 (1 con acelerado), sin carga expuesto 3 (2), carga parcial expuesto 6 (4); carga total según cap. 8; cilindros curados junto a la estructura no se deben usar en frío",
+          "url": "https://www.concrete.org/Portals/0/Files/PDF/University/306R-16_excerpt.pdf"
         }
       ]
     },
@@ -7189,12 +7199,13 @@
         "Han pasado menos de 90 minutos desde la carga en planta (75 si hace calor o hubo tráfico) al terminar la descarga",
         "El tambor llegó girando y el concreto se ve homogéneo, sin segregación ni grumos de cemento",
         "Revenimiento medido con la primera porción dentro de la tolerancia (referencia ASTM C94: ±1.3 cm hasta 5 cm; ±2.5 cm de 5 a 10 cm; ±3.8 cm arriba de 10 cm), salvo que la especificación diga otra cosa",
+        "Temperatura del concreto en la descarga igual o mayor que el mínimo para el espesor del elemento (calculadora 'Colado en noche fría': 13 °C en losas y muros delgados) y no mayor a 32 °C en calor",
         "Si se agregó agua: fue antes de descargar 0.2 m³, se revisó con la calculadora '¿Se le puede agregar agua a la olla?', se dieron 30 revoluciones y se anotó en la remisión",
         "No se agregó agua después de iniciar la descarga ni para 'lavar' la canaleta hacia el elemento",
         "Muestra compuesta tomada de la parte media de la descarga (no del primer ni del último chorro), conforme a NMX-C-161",
         "Ensayes de revenimiento y temperatura iniciados antes de 5 min y especímenes moldeados antes de 15 min desde que se tomó la muestra",
         "Juego de cilindros tomado según la frecuencia de la especificación (y al menos uno por día de colado y por f'c), identificado con la clave del elemento",
-        "Cilindros protegidos en obra a la sombra, sin golpes ni vibración, y entregados al laboratorio en la ventana que marca NMX-C-159",
+        "Cilindros en curado inicial a 16–27 °C con termómetro de máxima y mínima (a la sombra en calor; en caja aislada con agua tibia en noche fría), sin golpes ni vibración, y entregados al laboratorio dentro de 48 h; registrado en 'Curado inicial de cilindros en obra'",
         "Elemento donde se descargó esta olla anotado (eje, tramo, nivel) para poder rastrear cualquier resultado bajo",
         "Remisión firmada por el residente con hora de fin de descarga y archivada con este formato"
       ],
@@ -7222,6 +7233,10 @@
         {
           "titulo": "NRMCA – CIP 26 Adición de agua en la obra (ASTM C94: solo al llegar y antes de descargar más de 0.2 m³, sin exceder revenimiento ni a/c máximos; 30 revoluciones a velocidad de mezclado; ≈ 5 L/m³ sube ~2.5 cm el revenimiento)",
           "url": "https://nrmca.org/wp-content/uploads/2020/04/CIP26es.pdf"
+        },
+        {
+          "titulo": "NRMCA – CIP 27 Concreto en clima frío (en español): concreto al colocar ≥ 13 °C en secciones < 300 mm, ≥ 10 °C de 300 a 900 mm y ≥ 7 °C de 900 a 1800 mm, sin pasar esos valores por más de 10 °C; proteger hasta 3.5 MPa (≈ 2 días a 10 °C); bajar 10 °C la temperatura casi duplica el tiempo de fraguado; acelerantes no protegen contra congelación; cilindros de aceptación a 16–27 °C las primeras 24–48 h en caja aislada",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/04/CIP27es.pdf"
         }
       ]
     },
@@ -14277,6 +14292,208 @@
         {
           "titulo": "Exponent (24-jul-2026) – Assessing the costs of concurrent construction delays: AACE considera la demora concurrente el tema más polémico del análisis forense de programas",
           "url": "https://www.exponent.com/article/assessing-costs-concurrent-construction-delays"
+        }
+      ]
+    },
+    {
+      "id": "calc-colado-frio",
+      "tipo": "calculadora",
+      "categoria": "Concreto",
+      "titulo": "Colado en noche fría: temperatura mínima del concreto por espesor (ACI 306), días de protección y cuántos días más tarda el descimbrado",
+      "resumen": "Para los colados de diciembre a febrero: con el espesor del elemento, la temperatura del concreto que trae la olla y la mínima pronosticada, dice si el concreto llega con la temperatura mínima de ACI 306 / NRMCA CIP 27, cuántos días hay que protegerlo con mantas o lona (Tabla 7.2 de ACI 306R) y cuánto se alarga el descimbrado o el tensado contra lo que acostumbras con clima templado (edad equivalente, mismo criterio que la calculadora de madurez).",
+      "agregada": "2026-12-01",
+      "entradas": [
+        {
+          "id": "esp",
+          "label": "Dimensión mínima del elemento (espesor de losa o muro, lado menor de columna)",
+          "unidad": "mm",
+          "valor": 120
+        },
+        {
+          "id": "tc",
+          "label": "Temperatura del concreto medida en la descarga de la olla",
+          "unidad": "°C",
+          "valor": 14
+        },
+        {
+          "id": "tn",
+          "label": "Temperatura mínima del aire pronosticada para la noche del colado",
+          "unidad": "°C",
+          "valor": 5
+        },
+        {
+          "id": "tp",
+          "label": "Temperatura promedio esperada del concreto los primeros días (sin protección ≈ promedio del aire; con mantas, la del sensor)",
+          "unidad": "°C",
+          "valor": 11
+        },
+        {
+          "id": "dref",
+          "label": "Días de descimbrado o tensado que usas con clima templado (≈ 23 °C)",
+          "unidad": "días",
+          "valor": 3
+        },
+        {
+          "id": "serv",
+          "label": "Servicio: 1 = sin carga y no expuesto, 2 = sin carga expuesto a intemperie, 3 = recibe carga parcial pronto y expuesto",
+          "unidad": "1/2/3",
+          "valor": 2
+        },
+        {
+          "id": "acel",
+          "label": "¿Cemento de resistencia rápida (CPO 40 R) o acelerante ASTM C494 tipo C/E? 1 = sí, 0 = no",
+          "unidad": "0/1",
+          "valor": 0
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Temperatura mínima del concreto al colocar y mantener (ACI 306 / CIP 27)",
+          "formula": "(esp<300?13:esp<900?10:7)",
+          "unidad": "°C",
+          "decimales": 0
+        },
+        {
+          "label": "Margen del concreto de la olla sobre el mínimo",
+          "formula": "tc-(esp<300?13:esp<900?10:7)",
+          "unidad": "°C",
+          "decimales": 1,
+          "destacar": true,
+          "semaforo": [
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Temperatura máxima conveniente al colocar (mínimo + 10 °C)",
+          "formula": "(esp<300?13:esp<900?10:7)+10",
+          "unidad": "°C",
+          "decimales": 0
+        },
+        {
+          "label": "Margen de la noche sobre 4 °C (debajo de 4 °C es clima frío según ACI 306: protege sí o sí)",
+          "formula": "tn-4",
+          "unidad": "°C",
+          "decimales": 1,
+          "semaforo": [
+            4,
+            0
+          ]
+        },
+        {
+          "label": "Días de protección contra frío (ACI 306R, Tabla 7.2)",
+          "formula": "serv<=1?(acel?1:2):serv==2?(acel?2:3):(acel?4:6)",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Factor de alargamiento por frío (edad equivalente a 23 °C, Arrhenius Q = 5000 K)",
+          "formula": "Math.exp(5000*(1/(tp+273.15)-1/296.15))",
+          "unidad": "veces",
+          "decimales": 2
+        },
+        {
+          "label": "Días estimados para descimbrar o tensar con este frío",
+          "formula": "dref*Math.exp(5000*(1/(tp+273.15)-1/296.15))",
+          "unidad": "días",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Días que se agregan al ciclo de cimbra",
+          "formula": "dref*Math.exp(5000*(1/(tp+273.15)-1/296.15))-dref",
+          "unidad": "días",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "La víspera revisa el pronóstico: captura la mínima de la noche y el espesor del elemento. Si el margen de la noche sale en rojo (menos de 4 °C, típico en Tecate, La Rumorosa o madrugadas despejadas), el colado lleva mantas o lona con calor y se programa temprano para que el concreto gane resistencia de día.",
+        "Pide a la planta la temperatura mínima que marca la calculadora (agua caliente si hace falta) y mide con termómetro cada olla en la descarga; captura la primera lectura. Con margen en rojo, esa olla no se coloca hasta que lo decida el residente.",
+        "Deja la protección (polietileno más mantas o lona, sin dejar descubiertos bordes y esquinas) los días que indica la calculadora; no la quites de golpe al mediodía: la caída brusca de temperatura agrieta la superficie.",
+        "Usa los 'días estimados para descimbrar' para mover el ciclo de cimbra en el programa y avisar a la cuadrilla; confirma con cilindros de obra, esclerómetro o la calculadora de madurez antes de retirar puntales.",
+        "Los cilindros de aceptación de ese colado van a curado inicial controlado (16–27 °C): llena el formato 'Curado inicial de cilindros en obra'.",
+        "Indicador: días reales de ciclo de cimbra por nivel en invierno contra los estimados, y número de colados con concreto bajo el mínimo. Si después de 4 colados el ciclo real difiere más de 1 día del estimado, calibra con la calculadora de madurez."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NRMCA – CIP 27 Concreto en clima frío (en español): concreto al colocar ≥ 13 °C en secciones < 300 mm, ≥ 10 °C de 300 a 900 mm y ≥ 7 °C de 900 a 1800 mm, sin pasar esos valores por más de 10 °C; proteger hasta 3.5 MPa (≈ 2 días a 10 °C); bajar 10 °C la temperatura casi duplica el tiempo de fraguado; acelerantes no protegen contra congelación; cilindros de aceptación a 16–27 °C las primeras 24–48 h en caja aislada",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/04/CIP27es.pdf"
+        },
+        {
+          "titulo": "ACI 306R-16 Guía para colar en clima frío (extracto oficial ACI University): 3.5 MPa antes de congelarse; Tabla 7.2 de días de protección: sin carga no expuesto 2 (1 con acelerado), sin carga expuesto 3 (2), carga parcial expuesto 6 (4); carga total según cap. 8; cilindros curados junto a la estructura no se deben usar en frío",
+          "url": "https://www.concrete.org/Portals/0/Files/PDF/University/306R-16_excerpt.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-curado-cilindros-obra",
+      "tipo": "formato",
+      "categoria": "Concreto",
+      "titulo": "Curado inicial de cilindros en obra: 16 a 27 °C las primeras 48 h, termómetro de máxima y mínima, traslado y entrega al laboratorio (ASTM C31-26b / NMX-C-159-ONNCCE-2016)",
+      "resumen": "Registro por juego de cilindros para que una prueba baja no sea culpa del curado: dónde y cómo se guardaron los cilindros la primera noche, temperatura máxima y mínima de la caja, horas en obra, traslado y estado al llegar al laboratorio. En invierno una hielera vacía en la intemperie deja los cilindros abajo de 16 °C, y con curado fuera de rango la resistencia medida puede salir hasta 20–28 % abajo de la real: el elemento parece malo y terminas pagando corazones.",
+      "agregada": "2026-12-01",
+      "campos": [
+        "Obra",
+        "Elemento / eje / nivel colado y f'c especificado",
+        "Fecha y hora de colado",
+        "No. de remisión y olla de donde se tomó la muestra",
+        "Clave del juego de cilindros y cantidad",
+        "Técnico que moldeó (laboratorio y nombre)",
+        "Lugar de curado inicial (caja con control, cubetas con agua, cuarto cerrado)",
+        "Hora de colocación en el lugar de curado",
+        "Temperatura al colocar (°C)",
+        "Lectura nocturna o de madrugada (hora y °C)",
+        "Temperatura máxima registrada (°C)",
+        "Temperatura mínima registrada (°C)",
+        "Hora de desmolde o salida de obra",
+        "Horas totales en obra",
+        "Horas de traslado al laboratorio",
+        "Estado al llegar (sin golpes, sin fisuras, identificados)",
+        "Recibió en laboratorio (nombre y hora)",
+        "Observaciones y quién firma por la obra"
+      ],
+      "items": [
+        "Antes del colado se definió el lugar de curado inicial: protegido de sol, viento, lluvia y golpes, sobre superficie nivelada, sin vibración de equipo ni paso de vehículos",
+        "Lugar de curado con termómetro de máxima y mínima (o sensor con registro) colocado junto a los cilindros, no en la caseta ni en el bolsillo",
+        "Temperatura del medio de curado entre 16 y 27 °C durante todo el curado inicial (20 a 26 °C si el f'c es de 420 kg/cm² o más)",
+        "En noche fría: caja aislada con agua tibia, cubetas con agua dentro de un cuarto cerrado o caja con calefactor con termostato; nunca la hielera vacía a la intemperie ni la batea de la camioneta",
+        "En día caluroso o con viento Santa Ana: a la sombra y con agua; la caseta cerrada al sol puede pasar de 27 °C",
+        "Cilindros tapados (tapa o bolsa) para que no pierdan humedad; sin agua encharcada encima de la cara recién enrasada",
+        "Cilindros identificados con la clave del juego en el molde y en este formato, ligada a la remisión y al elemento colado",
+        "No se movieron los cilindros en las primeras horas; si hubo que moverlos fue dentro de los primeros 15 minutos después de moldear y sin golpes",
+        "Desmolde o salida de obra dentro de las 48 h del curado inicial, anotando hora y temperatura máxima y mínima",
+        "Traslado al laboratorio en caja acolchonada, cilindros protegidos contra golpes y pérdida de humedad, en no más de 4 h",
+        "El laboratorio firmó la recepción con hora y estado de los cilindros, y su reporte incluirá máxima y mínima del curado inicial",
+        "Si la máxima o la mínima salió fuera de 16–27 °C, se anotó en bitácora el mismo día y se avisó al laboratorio y al DRO antes de conocer el resultado"
+      ],
+      "como_usar": [
+        "Al programar el colado acuerda con el laboratorio dónde se quedan los cilindros la primera noche y quién pone la caja; ACI 301 deja al contratista el espacio, agua y energía, y al laboratorio el método de curado.",
+        "Compra un termómetro digital de máxima y mínima (lo hay en ferretería) y déjalo dentro de la caja de curado; anota la lectura al colocar y una en la madrugada.",
+        "Llena un formato por juego de cilindros, ligado a la clave de 'Recepción de olla'; al día siguiente registra máxima, mínima, horas en obra y quién se los llevó.",
+        "Si un resultado sale bajo en 'Aceptación de resistencia f'c', revisa primero este formato: si el curado inicial estuvo fuera de rango, documenta que el ensayo no es representativo antes de pagar corazones o demoler.",
+        "Indicador: % de juegos de cilindros con curado inicial dentro de 16–27 °C y % de resultados bajos por mes; compara diciembre a febrero contra los meses templados."
+      ],
+      "fuentes": [
+        {
+          "titulo": "ASTM C31/C31M-26b (vigente, actualizada 27-ago-2026): práctica para elaborar y curar especímenes de concreto en obra",
+          "url": "https://store.astm.org/c0031_c0031m-26b.html"
+        },
+        {
+          "titulo": "Secretaría de Economía (PLATIICA) – NMX-C-159-ONNCCE-2016 Elaboración y curado de especímenes de ensayo, vigente (DOF 22-jul-2016; cancela NMX-C-159-2004 y NMX-C-160-2004)",
+          "url": "https://platiica.economia.gob.mx/normalizacion/nmx-c-159-onncce-2016/"
+        },
+        {
+          "titulo": "STRUCTURE magazine (1-sep-2026) – Initial curing of concrete cylinders: el curado inicial fuera de ASTM C31 puede bajar hasta 28 % la resistencia medida; una hielera común no garantiza 16–27 °C; ACI 301-20 obliga al contratista a dar espacio, agua y energía para el curado inicial",
+          "url": "https://www.structuremag.org/article/initial-curing-of-concrete-cylindersa-sustainable-lever-hiding-in-plain-sight/"
+        },
+        {
+          "titulo": "Concrete International / NRMCA (Obla et al.) – Who is watching out for the cylinders?: curado inicial hasta 48 h a 16–27 °C (20–26 °C para f'c ≥ 420 kg/cm²), traslado ≤ 4 h, registrar máxima y mínima; sin control la resistencia a 28 días baja hasta 20 %; en invierno caja aislada con agua tibia o cubetas con agua",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/06/CI4008cylindercuring.pdf"
+        },
+        {
+          "titulo": "NRMCA – CIP 27 Concreto en clima frío (en español): concreto al colocar ≥ 13 °C en secciones < 300 mm, ≥ 10 °C de 300 a 900 mm y ≥ 7 °C de 900 a 1800 mm, sin pasar esos valores por más de 10 °C; proteger hasta 3.5 MPa (≈ 2 días a 10 °C); bajar 10 °C la temperatura casi duplica el tiempo de fraguado; acelerantes no protegen contra congelación; cilindros de aceptación a 16–27 °C las primeras 24–48 h en caja aislada",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/04/CIP27es.pdf"
         }
       ]
     }

@@ -1,6 +1,45 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-01",
+      "titulo": "Calidad: colado en noche fría (temperatura mínima por espesor, días de protección y descimbrado más lento) y curado inicial de cilindros a 16–27 °C para que el frío no tumbe tus pruebas",
+      "resumen": "Llegan las noches frías de diciembre. 'Colado en noche fría' pide el espesor del elemento, la temperatura del concreto en la olla y la mínima pronosticada, y dice si el concreto cumple el mínimo de ACI 306 / CIP 27 (13 °C en elementos de menos de 300 mm), cuántos días protegerlo (2 a 6 según carga y exposición, Tabla 7.2 de ACI 306R) y cuánto se alarga el descimbrado. Ejemplo: losa de 12 cm, concreto a 14 °C y promedio de 11 °C los primeros días: margen de solo 1 °C (amarillo), 3 días de mantas y el descimbrado de 3 días se va a 6.1 días. 'Curado inicial de cilindros en obra' asegura que los cilindros pasen la primera noche a 16–27 °C con termómetro de máxima y mínima (ASTM C31-26b, vigente desde ago-2026; NMX-C-159-ONNCCE-2016): un curado fuera de rango puede bajar la resistencia medida 20 a 28 % y llevarte a pagar corazones por un concreto que sí cumplía. Mejoras: 'Recepción de olla' ahora revisa la temperatura mínima del concreto por espesor y remite al nuevo formato; 'Aceptación de resistencia f'c' pide revisar el curado inicial antes de declarar un resultado bajo; 'Madurez' recuerda que en frío ACI 306R prefiere madurez o ensayos en sitio sobre cilindros curados junto a la estructura.",
+      "herramientas": [
+        "calc-colado-frio",
+        "fmt-curado-cilindros-obra",
+        "fmt-recepcion-olla",
+        "calc-aceptacion-fc",
+        "calc-madurez"
+      ],
+      "como_aplicarlo": "1) Antes del próximo colado corre 'Colado en noche fría' con el pronóstico y pide a la planta la temperatura mínima que marca. 2) Compra un termómetro de máxima y mínima, acuerda con el laboratorio la caja de curado y llena el formato de curado inicial por cada juego de cilindros. 3) Durante diciembre a febrero compara días reales de descimbrado contra los estimados y % de cilindros con curado en rango; si un resultado sale bajo, revisa primero el curado.",
+      "fuentes": [
+        {
+          "titulo": "NRMCA – CIP 27 Concreto en clima frío (en español): concreto al colocar ≥ 13 °C en secciones < 300 mm, ≥ 10 °C de 300 a 900 mm y ≥ 7 °C de 900 a 1800 mm, sin pasar esos valores por más de 10 °C; proteger hasta 3.5 MPa (≈ 2 días a 10 °C); bajar 10 °C la temperatura casi duplica el tiempo de fraguado; acelerantes no protegen contra congelación; cilindros de aceptación a 16–27 °C las primeras 24–48 h en caja aislada",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/04/CIP27es.pdf"
+        },
+        {
+          "titulo": "ACI 306R-16 Guía para colar en clima frío (extracto oficial ACI University): 3.5 MPa antes de congelarse; Tabla 7.2 de días de protección: sin carga no expuesto 2 (1 con acelerado), sin carga expuesto 3 (2), carga parcial expuesto 6 (4); carga total según cap. 8; cilindros curados junto a la estructura no se deben usar en frío",
+          "url": "https://www.concrete.org/Portals/0/Files/PDF/University/306R-16_excerpt.pdf"
+        },
+        {
+          "titulo": "ASTM C31/C31M-26b (vigente, actualizada 27-ago-2026): práctica para elaborar y curar especímenes de concreto en obra",
+          "url": "https://store.astm.org/c0031_c0031m-26b.html"
+        },
+        {
+          "titulo": "STRUCTURE magazine (1-sep-2026) – Initial curing of concrete cylinders: el curado inicial fuera de ASTM C31 puede bajar hasta 28 % la resistencia medida; una hielera común no garantiza 16–27 °C; ACI 301-20 obliga al contratista a dar espacio, agua y energía para el curado inicial",
+          "url": "https://www.structuremag.org/article/initial-curing-of-concrete-cylindersa-sustainable-lever-hiding-in-plain-sight/"
+        },
+        {
+          "titulo": "Concrete International / NRMCA (Obla et al.) – Who is watching out for the cylinders?: curado inicial hasta 48 h a 16–27 °C (20–26 °C para f'c ≥ 420 kg/cm²), traslado ≤ 4 h, registrar máxima y mínima; sin control la resistencia a 28 días baja hasta 20 %; en invierno caja aislada con agua tibia o cubetas con agua",
+          "url": "https://www.nrmca.org/wp-content/uploads/2020/06/CI4008cylindercuring.pdf"
+        },
+        {
+          "titulo": "Secretaría de Economía (PLATIICA) – NMX-C-159-ONNCCE-2016 Elaboración y curado de especímenes de ensayo, vigente (DOF 22-jul-2016; cancela NMX-C-159-2004 y NMX-C-160-2004)",
+          "url": "https://platiica.economia.gob.mx/normalizacion/nmx-c-159-onncce-2016/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-11-30",
       "titulo": "Avance y programa: comprimir el programa al menor costo (qué actividad acortar primero y si conviene contra indirectos y penas) y registro diario de demoras para que la prórroga tenga evidencia",
       "resumen": "'Comprimir el programa al menor costo' calcula la pendiente de costo ($ por día ganado) de hasta 3 actividades críticas, la compara contra lo que cuesta cada día de atraso (indirectos + pena), y dice cuántos días conviene recuperar, a qué costo y si la ruta casi crítica te alcanza. Ejemplo: 8 días de atraso con indirectos de $9,500 y pena de $12,000 diarios; acortando cimbra (4 días, $28,000) y block (4 de 5 días, $36,000) recuperas los 8 días con $64,000 y ahorras $108,000 netos, pero la segunda ruta queda con holgura cero. 'Registro diario de demoras' documenta cada evento el mismo día: causa, imputable a quién, ruta crítica, demora concurrente, nota de bitácora, aviso y fotos. Mejoras: el 'Análisis de impacto (TIA)' ahora parte del folio DEM, y 'Recuperar atraso' remite a la nueva calculadora. Recordatorio: Microsoft Project Online ya se retiró el 30-sep-2026 (Project de escritorio sigue); si tu programa vivía ahí, ProjectLibre en la app es la opción gratuita.",
