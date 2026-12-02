@@ -1759,7 +1759,7 @@
         "Orden y limpieza en áreas de trabajo y circulaciones",
         "Extintores ABC por nivel según 'Extintores para la obra' (NOM-002): cargados, con revisión mensual firmada, colgados a no más de 1.50 m, señalizados, sin material enfrente; extintor clase B junto al almacén de combustibles y la planta de luz",
         "Cuadrillas con rotomartillo, demoledor, cortadora de disco o compactadora con protector auditivo puesto, dosis calculada en 'Ruido en la jornada' y zona de 85 dB(A) o más señalizada",
-        "Instalación eléctrica provisional protegida y con tierra",
+        "Instalación eléctrica provisional con tierra, contactos con interruptor de falla a tierra probado y extensiones sin cinta ni empalmes, con la cinta de color del mes según 'Instalación eléctrica provisional, extensiones y líneas de CFE'",
         "Botiquín y rutas de evacuación señalizadas",
         "Constancias DC-3 y exámenes médicos vigentes del personal que trabaja en altura",
         "Herramienta en altura amarrada y área inferior delimitada (caída de objetos)",
@@ -1767,7 +1767,8 @@
         "Cisternas, fosas, cárcamos y pozos señalizados y tapados; nadie dentro sin 'Permiso de entrada a espacio confinado' vigente, vigía afuera y ventilador funcionando",
         "Soldadura, corte o esmerilado fuera del taller con 'Permiso de trabajo en caliente' vigente, sin combustibles en 10 m, extintor ABC a menos de 7 m y vigilante de fuego",
         "Descarga y acarreo de bultos de cemento, cal o mortero sin que nadie cargue solo más de 25 kg: acopio en tarima elevada, diablito o carretilla, y LI calculado en 'Bultos de cemento, cal y mortero'",
-        "Cada actividad de riesgo del día tiene su 'Análisis de seguridad en el trabajo (AST)' firmado por la cuadrilla y pegado en el frente"
+        "Cada actividad de riesgo del día tiene su 'Análisis de seguridad en el trabajo (AST)' firmado por la cuadrilla y pegado en el frente",
+        "Bombas pluma, grúas, retros y andamios junto a cables de CFE con distancia de la Tabla 7 de la NOM-031 calculada (3.10 m mínimo hasta 50 kV) y tapial o señal de altura a menos de 3 m"
       ],
       "como_usar": [
         "Haz el recorrido con un representante de cada contratista.",
@@ -7613,7 +7614,7 @@
         "Mide la longitud de la pierna y la altura del gancho sobre los puntos de amarre con la eslinga tensada; si el ángulo sale abajo de 30° no se iza: usa eslingas más largas o un balancín.",
         "Captura la WLL de la etiqueta de la eslinga (sin etiqueta legible, la eslinga se retira) y la capacidad de la tabla de la grúa al radio real de la maniobra, no la capacidad nominal de la grúa.",
         "Si la pierna queda sin capacidad restante o la grúa pasa del límite de maniobra crítica, cambia aparejo, acerca la grúa o elabora un plan de izaje por escrito con el operador antes de levantar.",
-        "Acordona el radio de acción, asigna un solo señalero, revisa la distancia a líneas eléctricas (NOM-031 Tabla 7: 3.10 m hasta 50 kV) y suspende con lluvia o viento fuerte; indicador: izajes con cálculo previo (meta 100 %) y eslingas retiradas por daño o sin etiqueta por semana."
+        "Acordona el radio de acción, asigna un solo señalero, revisa la distancia a líneas eléctricas con 'Bomba pluma, grúa, retro o andamio junto a cables de CFE' (NOM-031 Tabla 7: 3.10 m hasta 50 kV, contando el alcance de la pluma y el balanceo de la carga) y suspende con lluvia o viento fuerte; indicador: izajes con cálculo previo (meta 100 %) y eslingas retiradas por daño o sin etiqueta por semana."
       ],
       "fuentes": [
         {
@@ -13005,7 +13006,8 @@
         "Ruta de evacuación, botiquín, extintor y teléfono de emergencia conocidos por la cuadrilla",
         "Toda la cuadrilla firmó y entiende su parte (preguntar a uno al azar qué hace si pasa X)",
         "Si cambió el clima (viento Santa Ana, lluvia), el material, la cuadrilla o el método, se paró y se actualizó el AST",
-        "Al cierre se anotaron incidentes y casi accidentes y se pasaron al registro semanal"
+        "Al cierre se anotaron incidentes y casi accidentes y se pasaron al registro semanal",
+        "Si la actividad usa herramienta eléctrica o se hace cerca de cables de CFE: extensión con calibre adecuado y GFCI, y distancia de la Tabla 7 calculada en 'Bomba pluma, grúa, retro o andamio junto a cables de CFE'"
       ],
       "como_usar": [
         "Define con cada contratista qué actividades requieren AST: toda actividad nueva en la obra, toda la que cambie de método o de lugar, y siempre las de riesgo (altura, zanja, izaje, demolición, colado, descarga de material).",
@@ -14494,6 +14496,346 @@
         {
           "titulo": "NRMCA – CIP 27 Concreto en clima frío (en español): concreto al colocar ≥ 13 °C en secciones < 300 mm, ≥ 10 °C de 300 a 900 mm y ≥ 7 °C de 900 a 1800 mm, sin pasar esos valores por más de 10 °C; proteger hasta 3.5 MPa (≈ 2 días a 10 °C); bajar 10 °C la temperatura casi duplica el tiempo de fraguado; acelerantes no protegen contra congelación; cilindros de aceptación a 16–27 °C las primeras 24–48 h en caja aislada",
           "url": "https://www.nrmca.org/wp-content/uploads/2020/04/CIP27es.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-distancia-lineas-cfe",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Bomba pluma, grúa, retro o andamio junto a cables de CFE: ¿cuánto se puede acercar? (NOM-031-STPS-2011, Tabla 7)",
+      "resumen": "Con la tensión de la línea, la distancia del cable al equipo, el alcance de la pluma hacia la línea y una holgura por balanceo, calcula la distancia libre que de verdad queda y la compara con la distancia mínima de la Tabla 7 de la NOM-031 (3.10 m hasta 50 kV, 3.75 m hasta 115 kV, 4.90 m hasta 230 kV…). Da el alcance máximo permitido hacia la línea, la altura máxima de la pluma si trabaja por debajo del cable y si hace falta tapial de madera con señales (16.9 f: a menos de 3 m de líneas energizadas). Ejemplo: bomba de concreto con el centro de giro a 10 m de una línea de media tensión (13.2 kV), alcance de 6.5 m hacia la línea y 1 m de holgura: quedan 2.5 m libres contra 3.10 m de la norma, margen −0.6 m (rojo): la pluma no debe extender más de 5.9 m hacia ese lado. La holgura por balanceo es criterio de obra, no de la norma.",
+      "agregada": "2026-12-02",
+      "entradas": [
+        {
+          "id": "kv",
+          "label": "Tensión de la línea entre fases (pregúntala a CFE; la placa del poste o la cuadrilla de CFE la conoce; si no la sabes, nunca uses menos de 3.10 m)",
+          "unidad": "kV",
+          "valor": 13.2
+        },
+        {
+          "id": "dist",
+          "label": "Distancia horizontal del cable más cercano al centro de giro de la pluma, al apoyo del equipo o al borde de la losa/andamio (mide con distanciómetro desde el piso, nunca acercándote)",
+          "unidad": "m",
+          "valor": 10
+        },
+        {
+          "id": "alc",
+          "label": "Alcance horizontal máximo hacia el lado de la línea: pluma o brazo extendido más la carga o la manguera (0 si es borde de losa o andamio fijo)",
+          "unidad": "m",
+          "valor": 6.5
+        },
+        {
+          "id": "osc",
+          "label": "Holgura por balanceo de la carga o la manguera, movimiento del cable con viento y error de medición (criterio práctico: 1 m; 1.5 a 2 m con Santa Ana)",
+          "unidad": "m",
+          "valor": 1
+        },
+        {
+          "id": "hcond",
+          "label": "Altura del cable más bajo sobre el piso donde está el equipo (en el punto más cercano; los cables se cuelgan más con calor)",
+          "unidad": "m",
+          "valor": 9
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Distancia mínima de seguridad NOM-031 Tabla 7 para esta tensión",
+          "formula": "(kv<=50?3.10:kv<=73?3.33:kv<=85?3.45:kv<=115?3.75:kv<=140?4.00:kv<=230?4.90:kv<=400?6.60:8.60)",
+          "unidad": "m",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Distancia libre real que queda (distancia − alcance − holgura)",
+          "formula": "dist-alc-osc",
+          "unidad": "m",
+          "decimales": 2
+        },
+        {
+          "label": "Margen contra la Tabla 7 (verde ≥ 0.5 m; amarillo 0 a 0.5: trabaja con observador dedicado; rojo: no se trabaja así)",
+          "formula": "dist-alc-osc-(kv<=50?3.10:kv<=73?3.33:kv<=85?3.45:kv<=115?3.75:kv<=140?4.00:kv<=230?4.90:kv<=400?6.60:8.60)",
+          "unidad": "m",
+          "decimales": 2,
+          "destacar": true,
+          "semaforo": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "label": "Alcance máximo permitido hacia la línea (limítalo en la pluma o con topes y márcalo en el piso)",
+          "formula": "Math.max(0,dist-osc-(kv<=50?3.10:kv<=73?3.33:kv<=85?3.45:kv<=115?3.75:kv<=140?4.00:kv<=230?4.90:kv<=400?6.60:8.60))",
+          "unidad": "m",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Altura máxima de la punta de la pluma, la carga o el andamio si trabaja por debajo del cable",
+          "formula": "Math.max(0,hcond-osc-(kv<=50?3.10:kv<=73?3.33:kv<=85?3.45:kv<=115?3.75:kv<=140?4.00:kv<=230?4.90:kv<=400?6.60:8.60))",
+          "unidad": "m",
+          "decimales": 1
+        },
+        {
+          "label": "¿Necesita tapial de madera y señales? (1 = sí: la distancia libre real queda a menos de 3 m del cable, NOM-031 16.9 f)",
+          "formula": "(dist-alc-osc)<3?1:0",
+          "unidad": "",
+          "decimales": 0
+        },
+        {
+          "label": "Distancia que pide OSHA para cualquier línea aérea (10 pies), solo como referencia",
+          "formula": "3.05",
+          "unidad": "m",
+          "decimales": 2
+        }
+      ],
+      "como_usar": [
+        "Antes de programar el colado con bomba pluma, el izaje o el armado de andamio junto a una calle con postes, ubica en el plano de la obra todas las líneas aéreas y pide a CFE la tensión de cada una; mientras no la tengas, trátala como energizada y usa 3.10 m como mínimo.",
+        "Mide desde el piso, con distanciómetro láser o cinta sobre el terreno, la distancia horizontal del cable al punto donde se apoyará el equipo y la altura del cable más bajo; nadie sube con flexómetro, varilla ni tubo para medir (NOM-029 10.2 i).",
+        "Captura el alcance real hacia la línea con el operador (tabla de la pluma de la bomba o de la grúa) y una holgura de 1 m, o 1.5 a 2 m si hay viento Santa Ana; si el margen sale rojo, mueve el equipo, cambia de lado la maniobra o limita la extensión al 'alcance máximo permitido'.",
+        "Si queda en amarillo o algún punto está a menos de 3 m: tapial de madera y señales (16.9 f), observador dedicado solo a la línea con silbato, cinta o banderas a la altura límite y nadie tocando el equipo o la manguera mientras se mueve la pluma. Si no se puede respetar la distancia, se pide a CFE el libranza o el aislamiento de la línea; la obra no se mueve sin eso.",
+        "Anota el resultado en el permiso o el AST del día y en el plan de izaje; indicador: maniobras cerca de líneas con cálculo previo (meta 100 %) y casi contactos reportados."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción – Condiciones de seguridad y salud (texto oficial en PLATIICA, SE): Tabla 7 'Distancia mínima de seguridad de equipos y maquinarias a líneas eléctricas' (voltaje fase a fase: hasta 50 000 V 3.10 m; 73 000 V 3.33 m; 85 000 V 3.45 m; 115 000 V 3.75 m; 140 000 V 4.00 m; 230 000 V 4.90 m; 400 000 V 6.60 m; 600 000 V 8.60 m), citada en 11.2 k), 16.9 e) y 17.4.5 c); 16.9 f) tapial de madera y señales a menos de 3 m de líneas energizadas; 16.6 contactos a prueba de humedad y polvo, bloqueo con tarjetas y candados, no usar herramienta eléctrica ni extensiones en áreas mojadas; 17.4.3 c) diferencial de 300 mA en el generador de alumbrado y d) tierra del neutro y tomacorriente; 18.2 b) no usar herramienta con hilos de cobre expuestos o empalmes con cinta aislante, c) extensiones de doble aislamiento con dispositivo de falla a tierra sin enmendaduras ni roturas, g) empalmes con conectores mecánicos",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "NOM-029-STPS-2011 Mantenimiento de las instalaciones eléctricas (texto oficial en PLATIICA, SE): aplica a instalaciones permanentes o provisionales; 8.1 a) toda instalación se considera energizada hasta comprobar ausencia de tensión; 9.4 k) tierra en carcasas de herramienta portátil salvo doble aislamiento, l) prueba de resistencia a tierra y continuidad al menos una vez al año, o) interruptor de protección de falla a tierra; 9.5 d) herramienta portátil de más de 24 V con doble aislamiento, tierra, diferencial o transformador de aislamiento; 10.1 c) conectar instalaciones provisionales siempre con el circuito desenergizado; 10.2 i) prohibido acercar flexómetros, varillas, tubos o perfiles a partes energizadas",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/029stps2011.pdf"
+        },
+        {
+          "titulo": "OSHA 4496-02 (2026) – Toolbox Talk 'Electrical Safety in Construction': mantener 10 pies (3.05 m) de líneas aéreas también con herramientas largas, andamios y escaleras; probar los GFCI con su botón; cables marcados S (servicio rudo) en lugar de SJ; no encadenar extensiones; clavija de tierra intacta; 74 % de las muertes eléctricas en el trabajo ocurren en oficios no eléctricos",
+          "url": "https://www.osha.gov/sites/default/files/publications/OSHA4496.pdf"
+        },
+        {
+          "titulo": "OSHA eTool Construcción – Electrical Incidents: GFCI en todos los contactos monofásicos de 120 V 15 y 20 A de la obra o programa de conductor de tierra asegurado; retirar de servicio cables deshilachados, sin clavija de tierra o no marcados para uso rudo/extra rudo; asumir que toda línea aérea está energizada",
+          "url": "https://www.osha.gov/etools/construction/electrical-incidents"
+        },
+        {
+          "titulo": "Luz Noticias (20-jul-2026) – Joven albañil sufre fuerte descarga eléctrica al tocar cables de alta tensión en Los Mochis",
+          "url": "https://www.luznoticias.mx/amp/2026-07-20/policiaca/joven-albanil-sufre-fuerte-descarga-electrica-al-tocar-cables-de-alta-tension-en-los-mochis-/297668"
+        },
+        {
+          "titulo": "Por Esto (28-jun-2026) – Trabajador sufre descarga eléctrica en Mérida",
+          "url": "https://www.poresto.com/yucatan/sucesos/2026/6/28/trabajador-sufre-descarga-electrica-en-merida.html"
+        }
+      ]
+    },
+    {
+      "id": "calc-extension-caida-tension",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Extensión para la cortadora, el rotomartillo o la revolvedora: calibre, largo máximo y caída de tensión (instalación provisional de obra)",
+      "resumen": "Con los amperes de la placa de la herramienta, el voltaje, el largo de la extensión y su calibre AWG calcula cuántos voltios se pierden en el cable, el % de caída sumando lo que ya se pierde desde el tablero, el voltaje que llega a la herramienta, si el cordón aguanta esa corriente y qué calibre o largo máximo necesitas. Ejemplo: cortadora de 12 A a 127 V con 30 m de extensión calibre 14 y 1 % de caída previa: se pierden 7.3 V (5.7 %), total 6.7 % (rojo), a la herramienta llegan 118 V; para quedar en 3 % hace falta calibre 8 o recortar la extensión de calibre 14 a 10.5 m. Una extensión delgada y larga calienta el cable, el motor trabaja forzado y quema carbones y embobinados, y el aislante dañado es la causa típica de descargas: la NOM-031 18.2 c) pide extensiones sin enmendaduras y con dispositivo de falla a tierra. La caída de 3 % por circuito y 5 % total es el criterio de diseño de la nota de 210-19 de la NOM-001-SEDE-2012 (recomendación, no obligación; hoy no se pudo leer el texto literal); la capacidad del cordón sale de la tabla 400-5(a) reproducida por el fabricante.",
+      "agregada": "2026-12-02",
+      "entradas": [
+        {
+          "id": "I",
+          "label": "Corriente de la herramienta según su placa (cortadora de disco 14\" ≈ 15; rotomartillo SDS ≈ 8 a 12; esmeril 4½\" ≈ 6 a 7; revolvedora eléctrica ≈ 8 a 12; si la placa trae watts: W ÷ 127)",
+          "unidad": "A",
+          "valor": 12
+        },
+        {
+          "id": "V",
+          "label": "Voltaje en el contacto (127 monofásico; 220 bifásico)",
+          "unidad": "V",
+          "valor": 127
+        },
+        {
+          "id": "L",
+          "label": "Largo total de extensión (si hay varias unidas, suma todo; NIOSH y OSHA piden no encadenarlas)",
+          "unidad": "m",
+          "valor": 30
+        },
+        {
+          "id": "awg",
+          "label": "Calibre AWG del cable de la extensión (viene impreso en el forro: 16, 14, 12 o 10)",
+          "unidad": "AWG",
+          "valor": 14
+        },
+        {
+          "id": "prev",
+          "label": "Caída que ya trae el circuito desde el tablero o la planta hasta el contacto (sin medir: 1 %; contacto lejos del tablero: 2 %)",
+          "unidad": "%",
+          "valor": 1
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Sección del conductor",
+          "formula": "(0.012668*Math.pow(92,(36-awg)/19.5))",
+          "unidad": "mm²",
+          "decimales": 2
+        },
+        {
+          "label": "Voltios que se pierden en la extensión (ida y vuelta, cobre a 75 °C)",
+          "formula": "2*L*I*0.021/(0.012668*Math.pow(92,(36-awg)/19.5))",
+          "unidad": "V",
+          "decimales": 1
+        },
+        {
+          "label": "Caída de tensión en la extensión",
+          "formula": "(2*L*I*0.021/(0.012668*Math.pow(92,(36-awg)/19.5))/V*100)",
+          "unidad": "%",
+          "decimales": 1
+        },
+        {
+          "label": "Caída total desde el tablero",
+          "formula": "prev+(2*L*I*0.021/(0.012668*Math.pow(92,(36-awg)/19.5))/V*100)",
+          "unidad": "%",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Semáforo 5 − caída total (verde: total ≤ 3 %; amarillo 3 a 5 %; rojo: más de 5 %, calibre más grueso o extensión más corta)",
+          "formula": "5-(prev+(2*L*I*0.021/(0.012668*Math.pow(92,(36-awg)/19.5))/V*100))",
+          "unidad": "%",
+          "decimales": 1,
+          "semaforo": [
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Voltaje que le llega a la herramienta",
+          "formula": "V*(1-(prev+(2*L*I*0.021/(0.012668*Math.pow(92,(36-awg)/19.5))/V*100))/100)",
+          "unidad": "V",
+          "decimales": 0
+        },
+        {
+          "label": "Capacidad del cordón para este calibre (tabla 400-5(a), 2 conductores con corriente; 10 AWG o más grueso: 30 A conservador, revisa la ficha)",
+          "formula": "(awg>=18?10:awg>=16?13:awg>=14?18:awg>=12?25:30)",
+          "unidad": "A",
+          "decimales": 0
+        },
+        {
+          "label": "Margen de corriente del cordón (rojo = el cable se calienta: cambia a calibre más grueso)",
+          "formula": "(awg>=18?10:awg>=16?13:awg>=14?18:awg>=12?25:30)-I",
+          "unidad": "A",
+          "decimales": 0,
+          "semaforo": [
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Calibre AWG necesario para quedar en 3 % total (número igual o menor; 0 = ni con calibre 0: acerca un tablero)",
+          "formula": "Math.max(0,2*Math.floor((36-19.5*Math.log((2*L*I*0.021)/(Math.max(0.1,3-prev)/100*V)/0.012668)/Math.log(92))/2))",
+          "unidad": "AWG",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Largo máximo con el calibre capturado para quedar en 3 % total",
+          "formula": "Math.max(0,3-prev)/100*V*(0.012668*Math.pow(92,(36-awg)/19.5))/(2*I*0.021)",
+          "unidad": "m",
+          "decimales": 1,
+          "destacar": true
+        }
+      ],
+      "como_usar": [
+        "Lee la placa de la herramienta (amperes o watts) y el calibre impreso en el forro de la extensión; mide o cuenta el largo total desde el contacto del tablero provisional hasta la herramienta.",
+        "Captura los datos; si la caída total sale en rojo o el margen de corriente es negativo, usa el calibre que indica la calculadora o recorta el largo al 'largo máximo', o lleva un tablero secundario con su protección más cerca del frente.",
+        "Etiqueta cada extensión de la obra con su calibre, largo y los amperes máximos que soporta (ejemplo: 'cal. 12 – 15 m – cortadora y rotomartillo sí'), para que el cabo no tenga que calcular.",
+        "Retira las extensiones de calibre 16 de cortadoras, demoledores y revolvedoras; prohíbe unir extensiones y los empalmes con cinta (NOM-031 18.2 b y c); toda extensión de frente se conecta a un contacto con interruptor de falla a tierra o lleva su adaptador con GFCI.",
+        "Indicador: extensiones etiquetadas y en verde contra total revisadas en 'Instalación eléctrica provisional y extensiones' (meta 100 %) y herramientas que llegan a reparación por motor quemado al mes, antes y después."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción – Condiciones de seguridad y salud (texto oficial en PLATIICA, SE): Tabla 7 'Distancia mínima de seguridad de equipos y maquinarias a líneas eléctricas' (voltaje fase a fase: hasta 50 000 V 3.10 m; 73 000 V 3.33 m; 85 000 V 3.45 m; 115 000 V 3.75 m; 140 000 V 4.00 m; 230 000 V 4.90 m; 400 000 V 6.60 m; 600 000 V 8.60 m), citada en 11.2 k), 16.9 e) y 17.4.5 c); 16.9 f) tapial de madera y señales a menos de 3 m de líneas energizadas; 16.6 contactos a prueba de humedad y polvo, bloqueo con tarjetas y candados, no usar herramienta eléctrica ni extensiones en áreas mojadas; 17.4.3 c) diferencial de 300 mA en el generador de alumbrado y d) tierra del neutro y tomacorriente; 18.2 b) no usar herramienta con hilos de cobre expuestos o empalmes con cinta aislante, c) extensiones de doble aislamiento con dispositivo de falla a tierra sin enmendaduras ni roturas, g) empalmes con conectores mecánicos",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "Impulsora (fabricante de conductores) – Cordones flexibles tipo SPT: tabla de capacidad de conducción 'basada en la tabla 400-5(a) de la NOM-001-SEDE' (16 AWG 10/13 A, 14 AWG 15/18 A, 12 AWG 20/25 A, 10 AWG 25/30 A; la columna mayor aplica cuando solo 2 conductores llevan corriente: fase, neutro y tierra)",
+          "url": "https://impulsora.com/wp-content/uploads/2020/09/34.-Cordones-Flexibles-Tipo-SPT.pdf"
+        },
+        {
+          "titulo": "Truper/Volteck – Ficha técnica extensión reforzada aterrizada 10 m 3x12 AWG, código 46554 (ERA-10X12): 127 V, 25 A / 3,175 W, uso en exteriores, sin protección de falla a tierra (consultada 2-dic-2026, la ficha no trae precio)",
+          "url": "https://truper.com/ficha_tecnica_pdf/views/ficha-print.php?id=257412"
+        },
+        {
+          "titulo": "Truper/Volteck – Ficha técnica extensión uso rudo aterrizada 20 m calibre 16, código 40198 (ERA-20X16): 127 V, 10 A / 1,270 W; la de 8 m del mismo calibre se vende para 13 A: a mayor longitud, menos amperes (consultada 2-dic-2026)",
+          "url": "https://www.truper.com/ficha_tecnica_pdf/views/ficha-print.php?id=257402"
+        },
+        {
+          "titulo": "NIOSH/CPWR – Construction Toolbox Talk: Extension Cords, pub. 2022-143 (ago-2022): revisar cada cable antes de usarlo, usar GFCI, no unir varias extensiones, no usar cable Romex o de instalación fija como extensión, no fijar con grapas ni clavos, la extensión no sustituye el cableado fijo",
+          "url": "https://www.cdc.gov/niosh/docs/2022-143/2022-143.pdf"
+        },
+        {
+          "titulo": "OSHA 4496-02 (2026) – Toolbox Talk 'Electrical Safety in Construction': mantener 10 pies (3.05 m) de líneas aéreas también con herramientas largas, andamios y escaleras; probar los GFCI con su botón; cables marcados S (servicio rudo) en lugar de SJ; no encadenar extensiones; clavija de tierra intacta; 74 % de las muertes eléctricas en el trabajo ocurren en oficios no eléctricos",
+          "url": "https://www.osha.gov/sites/default/files/publications/OSHA4496.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-electrica-provisional",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Instalación eléctrica provisional, extensiones y líneas de CFE: revisión semanal y antes de lluvia (NOM-031 16.6, 17.4.3, 18.2 y NOM-029)",
+      "resumen": "Recorrido de 20 minutos que el electricista de la obra hace cada lunes, después de cada lluvia y antes de cualquier maniobra junto a cables de CFE. Revisa el tablero provisional (tierra, interruptores, puerta cerrada y señalizado), los interruptores de falla a tierra con su botón de prueba, cada extensión (calibre, forro, clavija de tierra, sin cinta ni empalmes caseros: NOM-031 18.2), la planta de luz (diferencial de 300 mA, neutro a tierra y fuera de sótanos: 17.4.3), los cables que cruzan caminos de obra (entubados: 16.14) y la distancia de equipos a líneas aéreas (Tabla 7). Incluye la cinta de color del mes: la extensión revisada lleva el color vigente y la que no lo trae no se usa. Liga 'Extensión para la cortadora…' y 'Bomba pluma, grúa… junto a cables de CFE'.",
+      "agregada": "2026-12-02",
+      "campos": [
+        "Obra, fecha y motivo de la revisión (semanal / después de lluvia / antes de maniobra cerca de líneas)",
+        "Revisó (electricista o encargado de instalación provisional) y residente que recibe",
+        "Color de cinta del mes (ejemplo: dic blanco, ene verde, feb rojo) aplicado a extensiones y herramientas aprobadas",
+        "Tablero(s) provisional(es) revisado(s): ubicación y número",
+        "Interruptores de falla a tierra (GFCI) probados con botón: cuántos / cuántos dispararon bien",
+        "Extensiones revisadas: total, aprobadas, retiradas (número, calibre y motivo)",
+        "Planta de luz o generador: marca, kW, ubicación",
+        "Líneas aéreas de CFE cercanas: tensión, distancia al frente y resultado de la calculadora (margen en m)",
+        "Medición de resistencia de tierra y continuidad (fecha de la última; NOM-029 9.4 l: al menos una vez al año)",
+        "Hallazgos con responsable y fecha compromiso",
+        "Firmas: revisó, contratista eléctrico y residente"
+      ],
+      "items": [
+        "Tablero provisional con puerta cerrada, señalizado con riesgo eléctrico, sin partes vivas expuestas y con acceso libre (NOM-031 16.6 g)",
+        "Tablero y contactos con conductor de tierra conectado y varilla de tierra en sitio",
+        "Contactos de exterior a prueba de humedad y polvo, con tapa (NOM-031 16.6 f y 16.14 c)",
+        "Cada circuito de contactos del frente con interruptor de falla a tierra (GFCI) y probado hoy con su botón: dispara y se restablece",
+        "Extensiones sin hilos de cobre visibles, sin cinta aislante, sin empalmes ni enmendaduras (NOM-031 18.2 b y c)",
+        "Extensiones de 3 hilos con clavija de tierra completa, de uso rudo para exterior, con etiqueta de calibre y largo y la cinta de color del mes",
+        "Calibre de cada extensión adecuado a la herramienta y al largo según 'Extensión para la cortadora…' (nada de calibre 16 en cortadoras, demoledores o revolvedoras)",
+        "Ninguna extensión unida a otra ni usada como instalación permanente; nada de cable de instalación (THW, Romex) usado como extensión",
+        "Empalmes de la instalación con conectores mecánicos, no torcidos con cinta (NOM-031 18.2 g)",
+        "Cables que cruzan caminos de obra o accesos de camiones enterrados en tubería o protegidos con canaleta de uso rudo (NOM-031 16.14 a)",
+        "Cables y extensiones fuera de charcos y del agua del curado; en áreas mojadas no se usa herramienta eléctrica portátil ni extensiones (NOM-031 16.6 i)",
+        "Herramienta eléctrica con carcasa completa, guardas, clavija de tierra o marca de doble aislamiento (NOM-029 9.4 k y 9.5 d)",
+        "Planta de luz fuera de sótanos y lugares cerrados, con neutro y tomacorriente a tierra y diferencial de 300 mA en la de alumbrado (NOM-031 17.4.3)",
+        "Conexiones nuevas o cambios al tablero hechos con el circuito desenergizado, con candado y tarjeta de bloqueo (NOM-029 10.1 c y NOM-031 16.6 d)",
+        "Escaleras para trabajos eléctricos de madera o fibra de vidrio, no de aluminio (NOM-031 16.6 h y 16.14 d)",
+        "Líneas aéreas de CFE identificadas en el plano de la obra; bombas, grúas, retros y andamios con distancia de la Tabla 7 calculada y señal de altura o tapial a menos de 3 m (NOM-031 11.2 k y 16.9 e, f)",
+        "Nadie acerca varillas, tubos, perfiles, flexómetros metálicos ni reglas de aluminio a cables energizados (NOM-029 10.2 i)",
+        "Extintor de CO₂ o ABC junto al tablero principal y la planta de luz"
+      ],
+      "como_usar": [
+        "Nombra a un responsable de la instalación provisional (el electricista del contratista o el de la obra) y asigna el color de cinta del mes; compra un probador de contactos con botón GFCI para la obra.",
+        "Cada lunes, después de cada lluvia y antes de cualquier maniobra junto a cables de CFE, recorre tablero por tablero y extensión por extensión con este formato; lo que no pasa se retira ese mismo momento y se anota.",
+        "Revisa cada extensión con 'Extensión para la cortadora…' y la distancia de equipos con 'Bomba pluma, grúa… junto a cables de CFE'; pega la etiqueta de calibre y la cinta del color vigente a lo aprobado.",
+        "Pasa los hallazgos abiertos a la junta semanal con responsable y fecha, y súbelos al 'Recorrido de seguridad semanal'.",
+        "Indicador: % de extensiones aprobadas a la primera, GFCI que no disparan en la prueba y descargas o 'toques' reportados por mes; meta: 0 extensiones con cinta o empalmes en el segundo recorrido."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción – Condiciones de seguridad y salud (texto oficial en PLATIICA, SE): Tabla 7 'Distancia mínima de seguridad de equipos y maquinarias a líneas eléctricas' (voltaje fase a fase: hasta 50 000 V 3.10 m; 73 000 V 3.33 m; 85 000 V 3.45 m; 115 000 V 3.75 m; 140 000 V 4.00 m; 230 000 V 4.90 m; 400 000 V 6.60 m; 600 000 V 8.60 m), citada en 11.2 k), 16.9 e) y 17.4.5 c); 16.9 f) tapial de madera y señales a menos de 3 m de líneas energizadas; 16.6 contactos a prueba de humedad y polvo, bloqueo con tarjetas y candados, no usar herramienta eléctrica ni extensiones en áreas mojadas; 17.4.3 c) diferencial de 300 mA en el generador de alumbrado y d) tierra del neutro y tomacorriente; 18.2 b) no usar herramienta con hilos de cobre expuestos o empalmes con cinta aislante, c) extensiones de doble aislamiento con dispositivo de falla a tierra sin enmendaduras ni roturas, g) empalmes con conectores mecánicos",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "NOM-029-STPS-2011 Mantenimiento de las instalaciones eléctricas (texto oficial en PLATIICA, SE): aplica a instalaciones permanentes o provisionales; 8.1 a) toda instalación se considera energizada hasta comprobar ausencia de tensión; 9.4 k) tierra en carcasas de herramienta portátil salvo doble aislamiento, l) prueba de resistencia a tierra y continuidad al menos una vez al año, o) interruptor de protección de falla a tierra; 9.5 d) herramienta portátil de más de 24 V con doble aislamiento, tierra, diferencial o transformador de aislamiento; 10.1 c) conectar instalaciones provisionales siempre con el circuito desenergizado; 10.2 i) prohibido acercar flexómetros, varillas, tubos o perfiles a partes energizadas",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/029stps2011.pdf"
+        },
+        {
+          "titulo": "OSHA eTool Construcción – Electrical Incidents: GFCI en todos los contactos monofásicos de 120 V 15 y 20 A de la obra o programa de conductor de tierra asegurado; retirar de servicio cables deshilachados, sin clavija de tierra o no marcados para uso rudo/extra rudo; asumir que toda línea aérea está energizada",
+          "url": "https://www.osha.gov/etools/construction/electrical-incidents"
+        },
+        {
+          "titulo": "OSHA 4496-02 (2026) – Toolbox Talk 'Electrical Safety in Construction': mantener 10 pies (3.05 m) de líneas aéreas también con herramientas largas, andamios y escaleras; probar los GFCI con su botón; cables marcados S (servicio rudo) en lugar de SJ; no encadenar extensiones; clavija de tierra intacta; 74 % de las muertes eléctricas en el trabajo ocurren en oficios no eléctricos",
+          "url": "https://www.osha.gov/sites/default/files/publications/OSHA4496.pdf"
+        },
+        {
+          "titulo": "NIOSH/CPWR – Construction Toolbox Talk: Extension Cords, pub. 2022-143 (ago-2022): revisar cada cable antes de usarlo, usar GFCI, no unir varias extensiones, no usar cable Romex o de instalación fija como extensión, no fijar con grapas ni clavos, la extensión no sustituye el cableado fijo",
+          "url": "https://www.cdc.gov/niosh/docs/2022-143/2022-143.pdf"
         }
       ]
     }

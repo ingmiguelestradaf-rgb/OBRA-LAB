@@ -1,6 +1,54 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-02",
+      "titulo": "Seguridad: riesgo eléctrico en obra — cuánto se puede acercar la bomba pluma, la grúa o el andamio a los cables de CFE (Tabla 7 de la NOM-031), qué extensión aguanta la cortadora sin calentarse y revisión semanal de la instalación provisional",
+      "resumen": "Con las lluvias de invierno y los colados con bomba pluma, el riesgo eléctrico sube. 'Bomba pluma, grúa, retro o andamio junto a cables de CFE' toma la tensión de la línea, la distancia, el alcance de la pluma y una holgura por balanceo, y la compara con la Tabla 7 de la NOM-031-STPS-2011 (3.10 m hasta 50 kV; 3.75 m hasta 115 kV; 4.90 m hasta 230 kV): ejemplo, bomba a 10 m de una línea de 13.2 kV con 6.5 m de alcance → solo 2.5 m libres, rojo; la pluma no debe pasar de 5.9 m hacia la línea. 'Extensión para la cortadora…' calcula la caída de tensión y el calibre: una cortadora de 12 A con 30 m de extensión calibre 14 pierde 5.7 % (6.7 % total); hace falta calibre 8 o recortarla a 10.5 m. 'Instalación eléctrica provisional, extensiones y líneas de CFE' es la revisión semanal y después de lluvia con los numerales de la NOM-031 (16.6, 16.14, 17.4.3, 18.2) y la NOM-029, con prueba de GFCI y cinta de color del mes. Mejoras: el 'Recorrido de seguridad semanal' ahora pide GFCI probado, extensiones sin cinta y distancia a líneas calculada; 'Izaje con grúa' remite a la nueva calculadora de líneas; el AST revisa extensión y distancia a cables. Precios de extensiones y adaptadores GFCI: no verificados (las fichas de Truper consultadas no traen precio ni protección de falla a tierra).",
+      "herramientas": [
+        "calc-distancia-lineas-cfe",
+        "calc-extension-caida-tension",
+        "fmt-electrica-provisional",
+        "fmt-seguridad",
+        "calc-eslingas-izaje",
+        "fmt-ast-actividad"
+      ],
+      "como_aplicarlo": "1) Hoy marca en el plano de la obra todos los cables de CFE y corre la calculadora de distancia para el próximo colado con bomba o izaje; si sale rojo, cambia la posición del equipo o pide libranza a CFE. 2) Este lunes haz el recorrido de 'Instalación eléctrica provisional' con el electricista: prueba cada GFCI, retira extensiones con cinta o calibre 16 en herramientas pesadas y pega la cinta de color de diciembre a lo aprobado. 3) Durante 4 semanas mide % de extensiones aprobadas a la primera y casi contactos reportados; si el segundo recorrido sale con 0 extensiones con cinta, adopta el formato como rutina mensual con cambio de color.",
+      "fuentes": [
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción – Condiciones de seguridad y salud (texto oficial en PLATIICA, SE): Tabla 7 'Distancia mínima de seguridad de equipos y maquinarias a líneas eléctricas' (voltaje fase a fase: hasta 50 000 V 3.10 m; 73 000 V 3.33 m; 85 000 V 3.45 m; 115 000 V 3.75 m; 140 000 V 4.00 m; 230 000 V 4.90 m; 400 000 V 6.60 m; 600 000 V 8.60 m), citada en 11.2 k), 16.9 e) y 17.4.5 c); 16.9 f) tapial de madera y señales a menos de 3 m de líneas energizadas; 16.6 contactos a prueba de humedad y polvo, bloqueo con tarjetas y candados, no usar herramienta eléctrica ni extensiones en áreas mojadas; 17.4.3 c) diferencial de 300 mA en el generador de alumbrado y d) tierra del neutro y tomacorriente; 18.2 b) no usar herramienta con hilos de cobre expuestos o empalmes con cinta aislante, c) extensiones de doble aislamiento con dispositivo de falla a tierra sin enmendaduras ni roturas, g) empalmes con conectores mecánicos",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "NOM-029-STPS-2011 Mantenimiento de las instalaciones eléctricas (texto oficial en PLATIICA, SE): aplica a instalaciones permanentes o provisionales; 8.1 a) toda instalación se considera energizada hasta comprobar ausencia de tensión; 9.4 k) tierra en carcasas de herramienta portátil salvo doble aislamiento, l) prueba de resistencia a tierra y continuidad al menos una vez al año, o) interruptor de protección de falla a tierra; 9.5 d) herramienta portátil de más de 24 V con doble aislamiento, tierra, diferencial o transformador de aislamiento; 10.1 c) conectar instalaciones provisionales siempre con el circuito desenergizado; 10.2 i) prohibido acercar flexómetros, varillas, tubos o perfiles a partes energizadas",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/029stps2011.pdf"
+        },
+        {
+          "titulo": "OSHA 4496-02 (2026) – Toolbox Talk 'Electrical Safety in Construction': mantener 10 pies (3.05 m) de líneas aéreas también con herramientas largas, andamios y escaleras; probar los GFCI con su botón; cables marcados S (servicio rudo) en lugar de SJ; no encadenar extensiones; clavija de tierra intacta; 74 % de las muertes eléctricas en el trabajo ocurren en oficios no eléctricos",
+          "url": "https://www.osha.gov/sites/default/files/publications/OSHA4496.pdf"
+        },
+        {
+          "titulo": "OSHA eTool Construcción – Electrical Incidents: GFCI en todos los contactos monofásicos de 120 V 15 y 20 A de la obra o programa de conductor de tierra asegurado; retirar de servicio cables deshilachados, sin clavija de tierra o no marcados para uso rudo/extra rudo; asumir que toda línea aérea está energizada",
+          "url": "https://www.osha.gov/etools/construction/electrical-incidents"
+        },
+        {
+          "titulo": "NIOSH/CPWR – Construction Toolbox Talk: Extension Cords, pub. 2022-143 (ago-2022): revisar cada cable antes de usarlo, usar GFCI, no unir varias extensiones, no usar cable Romex o de instalación fija como extensión, no fijar con grapas ni clavos, la extensión no sustituye el cableado fijo",
+          "url": "https://www.cdc.gov/niosh/docs/2022-143/2022-143.pdf"
+        },
+        {
+          "titulo": "Impulsora (fabricante de conductores) – Cordones flexibles tipo SPT: tabla de capacidad de conducción 'basada en la tabla 400-5(a) de la NOM-001-SEDE' (16 AWG 10/13 A, 14 AWG 15/18 A, 12 AWG 20/25 A, 10 AWG 25/30 A; la columna mayor aplica cuando solo 2 conductores llevan corriente: fase, neutro y tierra)",
+          "url": "https://impulsora.com/wp-content/uploads/2020/09/34.-Cordones-Flexibles-Tipo-SPT.pdf"
+        },
+        {
+          "titulo": "Truper/Volteck – Ficha técnica extensión reforzada aterrizada 10 m 3x12 AWG, código 46554 (ERA-10X12): 127 V, 25 A / 3,175 W, uso en exteriores, sin protección de falla a tierra (consultada 2-dic-2026, la ficha no trae precio)",
+          "url": "https://truper.com/ficha_tecnica_pdf/views/ficha-print.php?id=257412"
+        },
+        {
+          "titulo": "Luz Noticias (20-jul-2026) – Joven albañil sufre fuerte descarga eléctrica al tocar cables de alta tensión en Los Mochis",
+          "url": "https://www.luznoticias.mx/amp/2026-07-20/policiaca/joven-albanil-sufre-fuerte-descarga-electrica-al-tocar-cables-de-alta-tension-en-los-mochis-/297668"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-01",
       "titulo": "Calidad: colado en noche fría (temperatura mínima por espesor, días de protección y descimbrado más lento) y curado inicial de cilindros a 16–27 °C para que el frío no tumbe tus pruebas",
       "resumen": "Llegan las noches frías de diciembre. 'Colado en noche fría' pide el espesor del elemento, la temperatura del concreto en la olla y la mínima pronosticada, y dice si el concreto cumple el mínimo de ACI 306 / CIP 27 (13 °C en elementos de menos de 300 mm), cuántos días protegerlo (2 a 6 según carga y exposición, Tabla 7.2 de ACI 306R) y cuánto se alarga el descimbrado. Ejemplo: losa de 12 cm, concreto a 14 °C y promedio de 11 °C los primeros días: margen de solo 1 °C (amarillo), 3 días de mantas y el descimbrado de 3 días se va a 6.1 días. 'Curado inicial de cilindros en obra' asegura que los cilindros pasen la primera noche a 16–27 °C con termómetro de máxima y mínima (ASTM C31-26b, vigente desde ago-2026; NMX-C-159-ONNCCE-2016): un curado fuera de rango puede bajar la resistencia medida 20 a 28 % y llevarte a pagar corazones por un concreto que sí cumplía. Mejoras: 'Recepción de olla' ahora revisa la temperatura mínima del concreto por espesor y remite al nuevo formato; 'Aceptación de resistencia f'c' pide revisar el curado inicial antes de declarar un resultado bajo; 'Madurez' recuerda que en frío ACI 306R prefiere madurez o ensayos en sitio sobre cilindros curados junto a la estructura.",
