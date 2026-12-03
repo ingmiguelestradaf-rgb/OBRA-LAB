@@ -1,6 +1,43 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-03",
+      "titulo": "Costos: lo que te va a costar el 1 de enero — jornada de 46 h más el salario mínimo 2027 en el costo por m², en el precio unitario y en la obra que falta, y lista de cierre 2026 / arranque 2027 de contratos y destajos",
+      "resumen": "Desde el 1 de enero de 2027 la jornada máxima baja de 48 a 46 h por semana sin bajar salarios (reforma al art. 123, DOF 3 mar 2026), y en diciembre la Conasami fija el salario mínimo 2027 (vigente en la frontera: $440.87; propuestas de 4.5 % Canacintra frontera a 10–13 % que estiman Conasami y analistas; aún no hay cifra oficial). 'Jornada de 46 h y salario mínimo 2027' convierte eso en dinero por unidad de obra: cuadrilla de $12,000/sem que hace 60 m² con 10 % de aumento → de $200 a $229.57 por m² (+14.8 %), el precio unitario sube 5.2 % si la mano de obra pesa 35 %, y en $1.5 millones de mano de obra por ejecutar el sobrecosto es de $221,700; sin compensar te atrasas 0.87 semanas de cada 20, y compensar con tiempo extra doble sale peor ($239.13/m²). 'Cierre 2026 y arranque 2027' es la lista para la última quincena de diciembre: corte de avance a precios 2026, destajos renegociados antes de la primera raya, horario de 46 h, salarios e IMSS actualizados y soporte para ajuste de costos. Mejora: 'Factor de salario real 2026' ahora indica cómo correr los escenarios 2027 y enlaza a la nueva calculadora.",
+      "herramientas": [
+        "calc-jornada-46h-costo-mo",
+        "fmt-arranque-2027-contratos",
+        "calc-salario-real"
+      ],
+      "como_aplicarlo": "1) Esta semana corre la calculadora con tus 3 destajos más grandes (block, acero, cimbra) en escenarios de 4.5 % y 10 % y anota el precio por unidad 2027 que tendrías que pagar. 2) Antes del 23 de diciembre llena 'Cierre 2026 y arranque 2027' con el administrador: corte de avance, destajos negociados, horario de 46 h y revisión del contrato con el cliente; al publicarse el salario mínimo en el DOF, cambia el % por el real. 3) En enero mide 4 semanas la producción real por cuadrilla contra la de 48 h: si pierdes menos de 4.2 % gracias a mejor organización, adopta ese arreglo como estándar; si pierdes más, ajusta el programa o suma cuadrillas.",
+      "fuentes": [
+        {
+          "titulo": "DOF 3 mar 2026 – Decreto que reforma el art. 123 constitucional: reducción gradual de la jornada a 40 horas sin disminuir salarios",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417"
+        },
+        {
+          "titulo": "EY Law Flash – Reducción de jornada: 46 h en 2027, 44 h en 2028, 42 h en 2029, 40 h en 2030; horas extra al 100 % adicional, máximo 12 por semana y 200 % adicional si se rebasa (mar 2026)",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/ey-law-flash-reduccion-jornada-laboral-mexico"
+        },
+        {
+          "titulo": "N+ – Jornada de 40 horas: la reducción a 46 h entra en vigor el 1 de enero de 2027, cada ajuste el 1 de enero de cada año (dic 2026)",
+          "url": "https://www.nmas.com.mx/sociedad/jornada-laboral-de-40-horas-entra-vigor-1-de-enero-2027-asi-queda-horario-trabajadores/"
+        },
+        {
+          "titulo": "Infobae – Salario mínimo frontera norte 2027: vigente $440.87; Concanaco estima +4.35 % en costo por hora sólo por las 46 h y +14.8 % a +16.9 % con el aumento salarial (nov 2026)",
+          "url": "https://www.infobae.com/mexico/2026/11/04/salario-minimo-en-la-frontera-norte-a-cuanto-subira-el-pago-diario-y-como-quedaria-tu-sueldo-al-mes-en-2027/"
+        },
+        {
+          "titulo": "Cadena Política – Canacintra propone 6 % general y 4.5 % en la frontera ($460.71) para 2027; Conasami en sesión permanente, acuerdo esperado en las dos primeras semanas de diciembre (2 dic 2026)",
+          "url": "https://cadenapolitica.com/2026/12/02/salario-minimo-2027-canacintra-propone-alza-6-por-ciento-conasami/"
+        },
+        {
+          "titulo": "ContadorMx – Salario mínimo 2027: propuestas de 6 % (Coparmex) a 15–18 % (Congreso del Trabajo); publicación en el DOF a más tardar el 31 de diciembre (LFT arts. 570 y 571) (nov 2026)",
+          "url": "https://contadormx.com/salario-minimo-2027/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-02",
       "titulo": "Seguridad: riesgo eléctrico en obra — cuánto se puede acercar la bomba pluma, la grúa o el andamio a los cables de CFE (Tabla 7 de la NOM-031), qué extensión aguanta la cortadora sin calentarse y revisión semanal de la instalación provisional",
       "resumen": "Con las lluvias de invierno y los colados con bomba pluma, el riesgo eléctrico sube. 'Bomba pluma, grúa, retro o andamio junto a cables de CFE' toma la tensión de la línea, la distancia, el alcance de la pluma y una holgura por balanceo, y la compara con la Tabla 7 de la NOM-031-STPS-2011 (3.10 m hasta 50 kV; 3.75 m hasta 115 kV; 4.90 m hasta 230 kV): ejemplo, bomba a 10 m de una línea de 13.2 kV con 6.5 m de alcance → solo 2.5 m libres, rojo; la pluma no debe pasar de 5.9 m hacia la línea. 'Extensión para la cortadora…' calcula la caída de tensión y el calibre: una cortadora de 12 A con 30 m de extensión calibre 14 pierde 5.7 % (6.7 % total); hace falta calibre 8 o recortarla a 10.5 m. 'Instalación eléctrica provisional, extensiones y líneas de CFE' es la revisión semanal y después de lluvia con los numerales de la NOM-031 (16.6, 16.14, 17.4.3, 18.2) y la NOM-029, con prueba de GFCI y cinta de color del mes. Mejoras: el 'Recorrido de seguridad semanal' ahora pide GFCI probado, extensiones sin cinta y distancia a líneas calculada; 'Izaje con grúa' remite a la nueva calculadora de líneas; el AST revisa extensión y distancia a cables. Precios de extensiones y adaptadores GFCI: no verificados (las fichas de Truper consultadas no traen precio ni protección de falla a tierra).",

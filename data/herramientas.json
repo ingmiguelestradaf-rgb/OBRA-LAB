@@ -8146,7 +8146,8 @@
         "Usa el salario real (no el nominal) en tus análisis de precio unitario y en la calculadora Precio unitario; con la calculadora Rendimiento de cuadrilla obtienes el costo de mano de obra por m², m³ o kg.",
         "Para obra que se ejecute en 2027 cambia las horas a 46: el jornal cuesta lo mismo pero cada hora sube 4.3 %; si el rendimiento por hora no mejora, súbelo al precio o al programa.",
         "Revisa los resultados con tu contador: el ISN y las cuotas exactas dependen de las percepciones integradas; esta calculadora usa las tasas 2026 publicadas y el tope de 25 UMA no está considerado.",
-        "Para el pago de aguinaldo de diciembre y los finiquitos de quien termina su frente usa la calculadora 'Aguinaldo 2026 y finiquito': ahí se ven en pesos los días de aguinaldo, vacaciones y prima vacacional que aquí entran al factor."
+        "Para el pago de aguinaldo de diciembre y los finiquitos de quien termina su frente usa la calculadora 'Aguinaldo 2026 y finiquito': ahí se ven en pesos los días de aguinaldo, vacaciones y prima vacacional que aquí entran al factor.",
+        "Salario mínimo 2027: la Conasami lo define en diciembre (propuestas de 4.5 % a 13 %; se publica en el DOF a más tardar el 31 de diciembre). Mientras tanto corre esta calculadora con dos escenarios de salario y pasa el costo semanal a 'Jornada de 46 h y salario mínimo 2027' para ver el impacto por m² y en la obra que falta."
       ],
       "fuentes": [
         {
@@ -8176,6 +8177,10 @@
         {
           "titulo": "Infobae – Reforma de 40 horas (DOF 3 mar 2026): 46 h en 2027, 44 h en 2028, 42 h en 2029, 40 h en 2030 sin reducir salario (may 2026)",
           "url": "https://www.infobae.com/mexico/2026/05/13/reforma-laboral-40-horas-que-deben-hacer-las-empresas-antes-de-que-arranque-la-reduccion-en-enero-de-2027/"
+        },
+        {
+          "titulo": "Cadena Política – Canacintra propone 6 % general y 4.5 % en la frontera ($460.71) para 2027; Conasami en sesión permanente, acuerdo esperado en las dos primeras semanas de diciembre (2 dic 2026)",
+          "url": "https://cadenapolitica.com/2026/12/02/salario-minimo-2027-canacintra-propone-alza-6-por-ciento-conasami/"
         }
       ]
     },
@@ -14836,6 +14841,244 @@
         {
           "titulo": "NIOSH/CPWR – Construction Toolbox Talk: Extension Cords, pub. 2022-143 (ago-2022): revisar cada cable antes de usarlo, usar GFCI, no unir varias extensiones, no usar cable Romex o de instalación fija como extensión, no fijar con grapas ni clavos, la extensión no sustituye el cableado fijo",
           "url": "https://www.cdc.gov/niosh/docs/2022-143/2022-143.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-jornada-46h-costo-mo",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Jornada de 46 h y salario mínimo 2027: cuánto sube la mano de obra por m², m³ o kg, cuánto pega a tu precio unitario y a la obra que falta, y si conviene tiempo extra, otra cuadrilla o aceptar el atraso",
+      "resumen": "Desde el 1 de enero de 2027 la jornada máxima baja de 48 a 46 h por semana con el mismo salario, y además llega el aumento del salario mínimo (Conasami lo define en diciembre; las propuestas van de 4.5 % a 13 %). La cuadrilla cuesta más por semana y produce menos. Con el costo semanal de la cuadrilla, su producción actual y el % de aumento, la calculadora da el costo de mano de obra por unidad antes y después, el % que sube el precio unitario, el sobrecosto en la mano de obra que te falta ejecutar en 2027, las semanas de atraso si no compensas, cuántas cuadrillas extra necesitas para no atrasarte y el costo por unidad si compensas con 2 h extra pagadas al doble. Ejemplo verificado: cuadrilla de $12,000 por semana que hace 60 m² con 10 % de aumento → de $200 a $229.57 por m² (+14.8 %, igual que la estimación de Concanaco); con tiempo extra doble sale $239.13 (+19.6 %).",
+      "agregada": "2026-12-03",
+      "entradas": [
+        {
+          "id": "CS",
+          "label": "Costo semanal de la cuadrilla en 2026 (salario real con FSR, toda la cuadrilla)",
+          "unidad": "$/sem",
+          "valor": 12000
+        },
+        {
+          "id": "PROD",
+          "label": "Producción semanal de la cuadrilla con 48 h (m², m³, kg, piezas…)",
+          "unidad": "unid/sem",
+          "valor": 60
+        },
+        {
+          "id": "INC",
+          "label": "Aumento salarial 2027 a la cuadrilla (escenarios: 4.5 % Canacintra frontera, 10 % Conasami; cambia al dato oficial)",
+          "unidad": "%",
+          "valor": 10
+        },
+        {
+          "id": "H1",
+          "label": "Horas semanales hoy",
+          "unidad": "h/sem",
+          "valor": 48
+        },
+        {
+          "id": "H2",
+          "label": "Horas semanales máximas desde 1 ene 2027 (2028: 44)",
+          "unidad": "h/sem",
+          "valor": 46
+        },
+        {
+          "id": "REC",
+          "label": "% de las horas perdidas que recuperas con mejor organización (material a pie de frente, arranque puntual, menos esperas)",
+          "unidad": "%",
+          "valor": 0
+        },
+        {
+          "id": "PMO",
+          "label": "Peso de la mano de obra dentro del precio unitario del concepto",
+          "unidad": "%",
+          "valor": 35
+        },
+        {
+          "id": "MOR",
+          "label": "Mano de obra por ejecutar en 2027 a precios 2026 (de tu presupuesto o cierre de costos)",
+          "unidad": "$",
+          "valor": 1500000
+        },
+        {
+          "id": "SEM",
+          "label": "Semanas de programa que quedan en 2027 para esa mano de obra",
+          "unidad": "sem",
+          "valor": 20
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Costo de mano de obra por unidad 2026",
+          "formula": "CS/PROD",
+          "unidad": "$/unid",
+          "decimales": 2
+        },
+        {
+          "label": "Producción semanal 2027 de la misma cuadrilla",
+          "formula": "PROD*(H2+REC/100*(H1-H2))/H1",
+          "unidad": "unid/sem",
+          "decimales": 1
+        },
+        {
+          "label": "Costo de mano de obra por unidad 2027 (sin compensar)",
+          "formula": "CS*(1+INC/100)/(PROD*(H2+REC/100*(H1-H2))/H1)",
+          "unidad": "$/unid",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Aumento del costo de mano de obra por unidad",
+          "formula": "((1+INC/100)*H1/(H2+REC/100*(H1-H2))-1)*100",
+          "unidad": "%",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Aumento del precio unitario del concepto (sólo por mano de obra)",
+          "formula": "PMO*((1+INC/100)*H1/(H2+REC/100*(H1-H2))-1)",
+          "unidad": "%",
+          "decimales": 2
+        },
+        {
+          "label": "Sobrecosto en la mano de obra que falta ejecutar en 2027",
+          "formula": "MOR*((1+INC/100)*H1/(H2+REC/100*(H1-H2))-1)",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Semanas de atraso si no compensas (mismas cuadrillas)",
+          "formula": "SEM*(H1/(H2+REC/100*(H1-H2))-1)",
+          "unidad": "sem",
+          "decimales": 2
+        },
+        {
+          "label": "Para no atrasarte: 1 cuadrilla extra por cada…",
+          "formula": "(H1/(H2+REC/100*(H1-H2))-1)>0?1/(H1/(H2+REC/100*(H1-H2))-1):0",
+          "unidad": "cuadrillas",
+          "decimales": 0
+        },
+        {
+          "label": "Costo por unidad 2027 si compensas con tiempo extra al doble hasta las horas de hoy",
+          "formula": "CS*(1+INC/100)*(1+2*(H1-H2)*(1-REC/100)/H2)/PROD",
+          "unidad": "$/unid",
+          "decimales": 2
+        },
+        {
+          "label": "Tiempo extra contra aceptar menor producción: diferencia por unidad",
+          "formula": "CS*(1+INC/100)*(1+2*(H1-H2)*(1-REC/100)/H2)/PROD-CS*(1+INC/100)/(PROD*(H2+REC/100*(H1-H2))/H1)",
+          "unidad": "$/unid",
+          "decimales": 2
+        }
+      ],
+      "como_usar": [
+        "Saca el costo semanal real de una cuadrilla tipo (ej. 1 oficial + 1 ayudante de block) con la calculadora 'Factor de salario real' y anota lo que produce en una semana normal de 48 h según tu bitácora o la calculadora 'Rendimiento de cuadrilla'.",
+        "Captura el aumento salarial: hoy usa dos escenarios (4.5 % que propone Canacintra para la frontera y 10 % que estima la Conasami) y, en cuanto se publique el salario mínimo 2027 en el DOF, cámbialo por el aumento que de verdad vas a dar a tu tabulador.",
+        "Captura la mano de obra que te falta ejecutar en 2027 (del 'Cierre mensual de costos por partida') y las semanas de programa: el sobrecosto es lo que debes reservar o negociar con el cliente; en obra pública súmalo a tu solicitud de 'Ajuste de costos por índices' (LOPSRM art. 57).",
+        "Decide cómo compensar las 2 h: compara el atraso en semanas contra el costo de 'tiempo extra al doble' y contra 'una cuadrilla extra por cada N'; el tiempo extra casi siempre sale más caro por unidad, sólo conviene en la ruta crítica (revísalo con 'Comprimir el programa al menor costo').",
+        "Sube el % de recuperación sólo si lo vas a medir: material a pie de frente antes de las 7:00, arranque sin espera y cero vueltas por herramienta (usa 'Muestreo del trabajo'); con 50 % recuperado el aumento por unidad baja de 14.8 % a 12.3 %.",
+        "Con los precios unitarios de destajo: ajusta el precio por m² de cada destajista con el '% de aumento por unidad' antes de la primera raya de enero, para que no te abandonen el frente ni te pidan más de lo justo."
+      ],
+      "fuentes": [
+        {
+          "titulo": "DOF 3 mar 2026 – Decreto que reforma el art. 123 constitucional: reducción gradual de la jornada a 40 horas sin disminuir salarios",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417"
+        },
+        {
+          "titulo": "EY Law Flash – Reducción de jornada: 46 h en 2027, 44 h en 2028, 42 h en 2029, 40 h en 2030; horas extra al 100 % adicional, máximo 12 por semana y 200 % adicional si se rebasa (mar 2026)",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/ey-law-flash-reduccion-jornada-laboral-mexico"
+        },
+        {
+          "titulo": "N+ – Jornada de 40 horas: la reducción a 46 h entra en vigor el 1 de enero de 2027, cada ajuste el 1 de enero de cada año (dic 2026)",
+          "url": "https://www.nmas.com.mx/sociedad/jornada-laboral-de-40-horas-entra-vigor-1-de-enero-2027-asi-queda-horario-trabajadores/"
+        },
+        {
+          "titulo": "Infobae – Salario mínimo frontera norte 2027: vigente $440.87; Concanaco estima +4.35 % en costo por hora sólo por las 46 h y +14.8 % a +16.9 % con el aumento salarial (nov 2026)",
+          "url": "https://www.infobae.com/mexico/2026/11/04/salario-minimo-en-la-frontera-norte-a-cuanto-subira-el-pago-diario-y-como-quedaria-tu-sueldo-al-mes-en-2027/"
+        },
+        {
+          "titulo": "Cadena Política – Canacintra propone 6 % general y 4.5 % en la frontera ($460.71) para 2027; Conasami en sesión permanente, acuerdo esperado en las dos primeras semanas de diciembre (2 dic 2026)",
+          "url": "https://cadenapolitica.com/2026/12/02/salario-minimo-2027-canacintra-propone-alza-6-por-ciento-conasami/"
+        },
+        {
+          "titulo": "ContadorMx – Salario mínimo 2027: propuestas de 6 % (Coparmex) a 15–18 % (Congreso del Trabajo); publicación en el DOF a más tardar el 31 de diciembre (LFT arts. 570 y 571) (nov 2026)",
+          "url": "https://contadormx.com/salario-minimo-2027/"
+        },
+        {
+          "titulo": "LOPSRM art. 57 – Ajuste de costos directos cuando cambian los costos de los insumos",
+          "url": "https://mley.mx/LOPSRM/articulo/57/index.html.md"
+        }
+      ]
+    },
+    {
+      "id": "fmt-arranque-2027-contratos",
+      "tipo": "formato",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Cierre 2026 y arranque 2027 de la obra: contratos, destajos y precios que cruzan el 1 de enero (jornada de 46 h, salario mínimo 2027, IMSS y ajuste de costos)",
+      "resumen": "Lista de revisión para la última quincena de diciembre: deja cortados los avances y estimaciones a precios 2026, identifica qué contratos de destajo, subcontrato y venta al cliente siguen en 2027, programa los horarios de 46 h, actualiza salarios en nómina e IMSS en cuanto salga el salario mínimo 2027 y deja documentado el soporte para pedir ajuste de costos o renegociar precios. Evita los dos errores típicos de enero: pagar destajos 2027 con precios 2026 que el destajista ya no acepta, y cobrar al cliente obra 2027 sin el aumento de mano de obra cuando el contrato sí permitía ajustarlo.",
+      "agregada": "2026-12-03",
+      "campos": [
+        "Obra / cliente / número de contrato y tipo (precio unitario, precio alzado, administración)",
+        "Fecha de corte de avance a precios 2026 (último día trabajado de diciembre)",
+        "Superintendente / residente / administrador de obra",
+        "Salario mínimo 2027 ZLFN publicado en el DOF ($/día) y fecha de publicación",
+        "Aumento autorizado al tabulador de la empresa por categoría (oficial, ayudante, fierrero, carpintero) %",
+        "Horario semanal 2027 acordado (ej. lunes a viernes 8 h + sábado 6 h = 46 h) y hora de entrada y salida",
+        "Mano de obra por ejecutar en 2027 ($) y aumento calculado con 'Jornada de 46 h y salario mínimo 2027'",
+        "Contratos de destajo y subcontrato vigentes en 2027: nombre, concepto, precio 2026, precio 2027 propuesto",
+        "Cláusula de ajuste de costos del contrato con el cliente (sí / no, índice, periodicidad)",
+        "Elaboró / Revisó (superintendente) / Autorizó (gerente)"
+      ],
+      "items": [
+        "Avance de diciembre medido en obra, con números generadores y fotos fechadas, firmado por la supervisión antes de la última raya del año",
+        "Estimación de diciembre presentada con precios 2026 y separada de la obra que se ejecutará en 2027",
+        "Lista de contratos de destajo y subcontrato que siguen en 2027, con cantidad pendiente por concepto",
+        "Precios de destajo 2027 negociados y firmados antes de la primera raya de enero (ajustados por el % de aumento por unidad, no por el % de salario)",
+        "Subcontratistas con REPSE vigente y confirmación por escrito de que absorben o trasladan el cambio de jornada en sus precios",
+        "Horario de 46 h por semana definido, comunicado en la plática de seguridad y pegado en el acceso de la obra a partir del 1 de enero",
+        "Tiempo extra sólo autorizado por escrito, sin pasar de 12 h por semana por trabajador, y registrado en la lista de asistencia",
+        "Lista de asistencia o reloj checador con hora de entrada y salida real (evidencia ante IMSS, STPS y reclamaciones)",
+        "Salario de cada trabajador revisado contra el salario mínimo 2027 de la Zona Libre de la Frontera Norte; nadie queda por debajo desde el 1 de enero",
+        "Salario base de cotización actualizado en IDSE / SUA con el nuevo salario mínimo (y la UMA en febrero); cuota obrera de los trabajadores de salario mínimo a cargo del patrón",
+        "Factor de salario real y precios unitarios internos recalculados con el salario 2027 y la jornada de 46 h",
+        "Programa de obra 2027 revisado con la producción semanal reducida (o con cuadrillas extra) y holguras de la ruta crítica verificadas",
+        "Contrato con el cliente revisado: si tiene ajuste de costos, preparado el soporte (índices INEGI, tabulador, nómina); si es precio alzado, documentado el riesgo y la reserva",
+        "Obra pública: solicitud de ajuste de costos (LOPSRM art. 57) programada con los índices del periodo y sin dejar vencer el plazo",
+        "Reserva de contingencia actualizada con el riesgo 'aumento de mano de obra 2027' en el registro de riesgos de costo",
+        "Aguinaldo pagado antes del 20 de diciembre y finiquitos de quien terminó su frente cerrados con recibo firmado"
+      ],
+      "como_usar": [
+        "Llénalo entre el 15 y el 23 de diciembre con el administrador de obra; marca No en lo que falte y asigna responsable y fecha antes de las vacaciones.",
+        "Corre la calculadora 'Jornada de 46 h y salario mínimo 2027' por cada destajo o cuadrilla tipo y anota el precio 2027 propuesto en el formato; negócialo y fírmalo antes de la primera raya de enero.",
+        "En cuanto se publique el salario mínimo 2027 en el DOF, captúralo, revisa a cada trabajador contra ese mínimo y actualiza su salario en IDSE/SUA.",
+        "Si el contrato con el cliente permite ajuste, arma el soporte con la nómina, el tabulador y los índices; si no lo permite, súbelo al registro de riesgos y a la reserva.",
+        "En la segunda semana de enero vuelve a revisar los puntos de horario, asistencia y tiempo extra con la lista real de asistencia: ahí se nota si la cuadrilla sí está trabajando 46 h."
+      ],
+      "fuentes": [
+        {
+          "titulo": "DOF 3 mar 2026 – Decreto que reforma el art. 123 constitucional: reducción gradual de la jornada a 40 horas sin disminuir salarios",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5781417"
+        },
+        {
+          "titulo": "EY Law Flash – Reducción de jornada: 46 h en 2027, 44 h en 2028, 42 h en 2029, 40 h en 2030; horas extra al 100 % adicional, máximo 12 por semana y 200 % adicional si se rebasa (mar 2026)",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/ey-law-flash-reduccion-jornada-laboral-mexico"
+        },
+        {
+          "titulo": "N+ – Jornada de 40 horas: la reducción a 46 h entra en vigor el 1 de enero de 2027, cada ajuste el 1 de enero de cada año (dic 2026)",
+          "url": "https://www.nmas.com.mx/sociedad/jornada-laboral-de-40-horas-entra-vigor-1-de-enero-2027-asi-queda-horario-trabajadores/"
+        },
+        {
+          "titulo": "Cadena Política – Canacintra propone 6 % general y 4.5 % en la frontera ($460.71) para 2027; Conasami en sesión permanente, acuerdo esperado en las dos primeras semanas de diciembre (2 dic 2026)",
+          "url": "https://cadenapolitica.com/2026/12/02/salario-minimo-2027-canacintra-propone-alza-6-por-ciento-conasami/"
+        },
+        {
+          "titulo": "ContadorMx – Salario mínimo 2027: propuestas de 6 % (Coparmex) a 15–18 % (Congreso del Trabajo); publicación en el DOF a más tardar el 31 de diciembre (LFT arts. 570 y 571) (nov 2026)",
+          "url": "https://contadormx.com/salario-minimo-2027/"
+        },
+        {
+          "titulo": "LOPSRM art. 57 – Ajuste de costos directos cuando cambian los costos de los insumos",
+          "url": "https://mley.mx/LOPSRM/articulo/57/index.html.md"
         }
       ]
     }
