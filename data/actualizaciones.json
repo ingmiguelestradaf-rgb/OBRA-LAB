@@ -1,6 +1,48 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-04",
+      "titulo": "Herramientas digitales e IA: minuta de la junta de obra con IA desde el celular (Gemini toma notas en juntas presenciales), formato de acuerdos con responsable y fecha, y calculadora de costo de juntas y % de acuerdos cumplidos",
+      "resumen": "Desde agosto de 2026 la app de Google Meet toma notas de juntas presenciales: el teléfono sobre la mesa de la caseta y al terminar llega un Google Doc con resumen, pendientes y transcripción, en español (requiere Workspace Business Standard o superior, o Google AI Pro/Ultra; precio en pesos no verificado en el sitio oficial). Procore ofrece lo mismo con su agente 'Meeting Minutes Publisher'. 'Minuta de la junta de obra con IA' es el método: avisar, decir cada acuerdo completo en voz alta, revisar el borrador en 20 min y enviarlo el mismo día; sin el plan, funciona igual con la grabadora del celular y un asistente de IA. 'Minuta de junta de obra y seguimiento de acuerdos' obliga a que cada acuerdo tenga responsable, fecha y folio de bitácora. 'Juntas de obra: costo y acuerdos cumplidos' pone la junta en pesos ($2,400 con 8 asistentes a $300/h por 1 h) y mide el % de acuerdos cumplidos (7 de 12 = 58 %, rojo) y las horas de minuta liberadas (5.1 h/mes). Mejora: 'Reporte diario dictado por voz con IA' ahora indica cómo usar la toma de notas de Meet.",
+      "herramientas": [
+        "met-minuta-junta-ia",
+        "fmt-minuta-junta-obra",
+        "calc-juntas-acuerdos",
+        "met-reporte-voz-ia"
+      ],
+      "como_aplicarlo": "1) En la junta de coordinación de la próxima semana revisa si tu app de Meet muestra 'Tomar notas'; si no, graba con el celular. Avisa a los asistentes y di cada acuerdo completo en voz alta (qué, quién, cuándo). 2) Ese mismo día pasa el borrador al formato 'Minuta de junta de obra y seguimiento de acuerdos', completa responsables y fechas faltantes y envíalo. 3) Al abrir la junta siguiente revisa acuerdo por acuerdo y captura tomados/cumplidos en la calculadora; durante 4 semanas compara el % cumplido y el tiempo de redacción contra tu minuta manual y decide si se adopta.",
+      "fuentes": [
+        {
+          "titulo": "Google Workspace Updates – 'Take notes for me' para juntas presenciales: se inicia desde la app de Meet, Gemini entrega resumen, pendientes (action items) y transcripción en un Google Doc; Android desde 11-ago-2026, iOS desde 31-ago-2026; Workspace Business Standard/Plus, Enterprise y Google AI Pro/Ultra (13 ago 2026)",
+          "url": "https://workspaceupdates.googleblog.com/2026/08/take-notes-with-me-for-in-person-meetings-is-now-available.html"
+        },
+        {
+          "titulo": "Ayuda de Google Meet – Usar 'Tomar notas por mí' en juntas presenciales: el teléfono se deja cerca, un solo idioma por junta (incluye español), duración recomendada de 15 min o más; el documento se guarda en el Drive de quien lo activa",
+          "url": "https://support.google.com/meet/answer/17020724"
+        },
+        {
+          "titulo": "Ayuda de Google Meet – 'Tomar notas por mí': idiomas (español incluido), notas rápidas y completas con siguientes pasos, aviso a todos los participantes, recomendado de 15 min a 8 h",
+          "url": "https://support.google.com/meet/answer/14754931"
+        },
+        {
+          "titulo": "9to5Google – Las notas de Gemini en Meet llegan a los planes de consumo Google AI Pro y Ultra; secciones Resumen, Decisiones, Siguientes pasos (29 jun 2026)",
+          "url": "https://9to5google.com/2026/06/29/google-meet-take-notes-ai-pro-ultra/"
+        },
+        {
+          "titulo": "Procore – Meeting Minutes Publisher (agente de IA): convierte grabaciones y notas de junta en pendientes, separa tareas internas y del cliente, registra decisiones y riesgos; precio y disponibilidad no publicados",
+          "url": "https://www.procore.com/en-ca/ai/agents/meeting-minutes-publisher"
+        },
+        {
+          "titulo": "Google One – Planes de Google AI en México (la página oficial no mostró precios en pesos al consultarla el 4-dic-2026)",
+          "url": "https://one.google.com/intl/es-419_mx/about/google-ai-plans/"
+        },
+        {
+          "titulo": "Xataka México – Google AI Plus $99/mes y Google AI Pro $395/mes en México (24 sep 2025; precio no verificado en el sitio oficial a dic-2026)",
+          "url": "https://www.xataka.com.mx/robotica-e-ia/google-tiene-su-plan-ia-barato-mexico-100-pesos-al-mes-tendras-gemini-pro-200-gb-nube"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-03",
       "titulo": "Costos: lo que te va a costar el 1 de enero — jornada de 46 h más el salario mínimo 2027 en el costo por m², en el precio unitario y en la obra que falta, y lista de cierre 2026 / arranque 2027 de contratos y destajos",
       "resumen": "Desde el 1 de enero de 2027 la jornada máxima baja de 48 a 46 h por semana sin bajar salarios (reforma al art. 123, DOF 3 mar 2026), y en diciembre la Conasami fija el salario mínimo 2027 (vigente en la frontera: $440.87; propuestas de 4.5 % Canacintra frontera a 10–13 % que estiman Conasami y analistas; aún no hay cifra oficial). 'Jornada de 46 h y salario mínimo 2027' convierte eso en dinero por unidad de obra: cuadrilla de $12,000/sem que hace 60 m² con 10 % de aumento → de $200 a $229.57 por m² (+14.8 %), el precio unitario sube 5.2 % si la mano de obra pesa 35 %, y en $1.5 millones de mano de obra por ejecutar el sobrecosto es de $221,700; sin compensar te atrasas 0.87 semanas de cada 20, y compensar con tiempo extra doble sale peor ($239.13/m²). 'Cierre 2026 y arranque 2027' es la lista para la última quincena de diciembre: corte de avance a precios 2026, destajos renegociados antes de la primera raya, horario de 46 h, salarios e IMSS actualizados y soporte para ajuste de costos. Mejora: 'Factor de salario real 2026' ahora indica cómo correr los escenarios 2027 y enlaza a la nueva calculadora.",

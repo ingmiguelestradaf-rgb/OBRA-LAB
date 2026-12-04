@@ -4598,7 +4598,7 @@
       "beneficio": "Bajar el tiempo de llenado del reporte diario y que no se salte ningún día: menos huecos en el historial que defiende reclamaciones y atrasos. Indicador: minutos por reporte y % de días con reporte completo, medidos 2 semanas antes y 2 semanas después. Las cifras de ahorro de los proveedores no están verificadas; mídelas tú.",
       "como_usar": [
         "Guion fijo del dictado (3 min, en este orden): clima; personal propio y por contratista; equipo; actividades por frente con cantidad (m², m³, kg); materiales recibidos con remisión; incidencias con hora, causa y quién reporta; pendientes para mañana.",
-        "Graba la nota de voz con la grabadora o el dictado del teclado del celular (ambos transcriben en español sin costo) o directo en el asistente de IA que use tu empresa.",
+        "Graba la nota de voz con la grabadora o el dictado del teclado del celular (ambos transcriben en español sin costo) o directo en el asistente de IA que use tu empresa. Si tu cuenta tiene Google Workspace Business Standard o superior, o Google AI Pro, la app de Meet ya toma notas de lo que se habla cerca del teléfono (función presencial, ago-2026) y entrega transcripción y pendientes en un Doc; úsala también para la junta de obra (ver 'Minuta de la junta de obra con IA').",
         "Pega la transcripción con este prompt: \"Convierte este dictado en un reporte diario de obra con los campos Obra, Fecha, Clima, Personal propio, Personal de contratistas, Equipo, Actividades realizadas, Materiales recibidos, Incidencias/retrasos. No inventes datos: si algo no se dijo escribe 'NO DICTADO'. Respeta cantidades y unidades tal cual.\"",
         "Revisa el borrador contra tus notas: cantidades, nombres de contratistas, horas de incidencias y remisiones. La IA puede equivocarse con números y nombres; tú firmas el reporte, no la IA.",
         "Copia los campos al Reporte diario de ObraLab, exporta el CSV y guarda el audio original junto con él como respaldo.",
@@ -4612,6 +4612,10 @@
         {
           "titulo": "El Imparcial – La IA redefine la industria de la construcción en Tijuana, columna de Elmer Peña Ruvalcaba, presidente de CMIC Tijuana, Tecate y Rosarito (13 dic 2025)",
           "url": "https://www.elimparcial.com/tij/columnas/2025/12/13/la-ia-redefine-la-industria-de-la-construccion-en-tijuana/"
+        },
+        {
+          "titulo": "Google Workspace Updates – 'Take notes for me' para juntas presenciales: se inicia desde la app de Meet, Gemini entrega resumen, pendientes (action items) y transcripción en un Google Doc; Android desde 11-ago-2026, iOS desde 31-ago-2026; Workspace Business Standard/Plus, Enterprise y Google AI Pro/Ultra (13 ago 2026)",
+          "url": "https://workspaceupdates.googleblog.com/2026/08/take-notes-with-me-for-in-person-meetings-is-now-available.html"
         }
       ]
     },
@@ -15079,6 +15083,258 @@
         {
           "titulo": "LOPSRM art. 57 – Ajuste de costos directos cuando cambian los costos de los insumos",
           "url": "https://mley.mx/LOPSRM/articulo/57/index.html.md"
+        }
+      ]
+    },
+    {
+      "id": "met-minuta-junta-ia",
+      "tipo": "metodo",
+      "categoria": "Herramientas digitales",
+      "titulo": "Minuta de la junta de obra con IA: el celular toma notas en la junta presencial y en 30 minutos sale la minuta con acuerdos, responsable y fecha",
+      "resumen": "Desde agosto de 2026 la app de Google Meet tiene 'Tomar notas por mí' para juntas presenciales: dejas el teléfono sobre la mesa de la caseta y Gemini entrega, al terminar, un Google Doc con resumen, pendientes y transcripción completa, en español. El método convierte ese borrador (o la grabación del celular pasada a cualquier asistente de IA, si no tienes el plan) en una minuta revisada por el residente con acuerdos numerados, responsable, fecha y folio de bitácora, enviada el mismo día. Es el mismo flujo que Procore ofrece con su agente 'Meeting Minutes Publisher', pero con lo que ya traes en el celular.",
+      "agregada": "2026-12-04",
+      "beneficio": "Minuta enviada el mismo día y acuerdos que sí se cumplen: menos 'eso no se acordó' con contratistas y cliente, y evidencia para prórrogas y reclamaciones. Indicadores (calculadora 'Juntas de obra: costo y acuerdos cumplidos'): horas entre fin de junta y envío de la minuta, minutos de redacción por minuta y % de acuerdos cumplidos a tiempo, 4 semanas antes y 4 después. Requiere Google Workspace Business Standard o superior, o Google AI Pro/Ultra en la cuenta de quien inicia las notas; el precio en pesos no se pudo verificar en el sitio oficial el 4-dic-2026.",
+      "como_usar": [
+        "Antes de la junta revisa si tu cuenta tiene la función: en la app de Meet (Android desde 11-ago-2026, iPhone desde 31-ago-2026) debe aparecer abajo 'Tomar notas' / 'Take notes'. Si no aparece, usa la grabadora del celular y sigue igual desde el paso 4 pegando la transcripción en el asistente de IA autorizado por tu empresa.",
+        "Al abrir la junta di en voz alta que se tomarán notas con IA y pide conformidad; arranca con 'Iniciar notas', deja el teléfono al centro de la mesa, lejos de la revolvedora o el compresor, y que una sola persona hable a la vez. Un solo idioma por junta; dura al menos 15 minutos.",
+        "Cierra cada tema diciendo el acuerdo completo en voz alta: 'Acuerdo 3: Instalaciones Pérez entrega ranuras del nivel 2 el martes 8 a las 12, responsable ing. Ruiz'. Así la IA lo captura como pendiente con nombre y fecha.",
+        "Al terminar, abre el Doc que llega a tu correo (o pega la transcripción con este prompt: 'Haz la minuta de esta junta de obra: asistentes, temas, ACUERDOS numerados con responsable y fecha compromiso, pendientes abiertos de juntas anteriores. No inventes responsables ni fechas: si no se dijeron escribe SIN RESPONSABLE / SIN FECHA').",
+        "Revisa en 20 minutos contra tus notas: nombres de empresas, cantidades, ejes y niveles, fechas. Todo acuerdo 'SIN RESPONSABLE' o 'SIN FECHA' se completa por teléfono antes de enviar. Pasa los acuerdos al formato 'Minuta de junta de obra y seguimiento de acuerdos' y envíala a los asistentes el mismo día.",
+        "Los acuerdos que cambian alcance, programa o costo se asientan en bitácora con folio. En la junta siguiente se abre revisando acuerdo por acuerdo (cumplido / no cumplido / reprogramado) y se mide el % cumplido. No grabes con una cuenta personal información que el contrato con el cliente pida mantener confidencial."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Google Workspace Updates – 'Take notes for me' para juntas presenciales: se inicia desde la app de Meet, Gemini entrega resumen, pendientes (action items) y transcripción en un Google Doc; Android desde 11-ago-2026, iOS desde 31-ago-2026; Workspace Business Standard/Plus, Enterprise y Google AI Pro/Ultra (13 ago 2026)",
+          "url": "https://workspaceupdates.googleblog.com/2026/08/take-notes-with-me-for-in-person-meetings-is-now-available.html"
+        },
+        {
+          "titulo": "Ayuda de Google Meet – Usar 'Tomar notas por mí' en juntas presenciales: el teléfono se deja cerca, un solo idioma por junta (incluye español), duración recomendada de 15 min o más; el documento se guarda en el Drive de quien lo activa",
+          "url": "https://support.google.com/meet/answer/17020724"
+        },
+        {
+          "titulo": "Ayuda de Google Meet – 'Tomar notas por mí': idiomas (español incluido), notas rápidas y completas con siguientes pasos, aviso a todos los participantes, recomendado de 15 min a 8 h",
+          "url": "https://support.google.com/meet/answer/14754931"
+        },
+        {
+          "titulo": "9to5Google – Las notas de Gemini en Meet llegan a los planes de consumo Google AI Pro y Ultra; secciones Resumen, Decisiones, Siguientes pasos (29 jun 2026)",
+          "url": "https://9to5google.com/2026/06/29/google-meet-take-notes-ai-pro-ultra/"
+        },
+        {
+          "titulo": "Procore – Meeting Minutes Publisher (agente de IA): convierte grabaciones y notas de junta en pendientes, separa tareas internas y del cliente, registra decisiones y riesgos; precio y disponibilidad no publicados",
+          "url": "https://www.procore.com/en-ca/ai/agents/meeting-minutes-publisher"
+        },
+        {
+          "titulo": "Google One – Planes de Google AI en México (la página oficial no mostró precios en pesos al consultarla el 4-dic-2026)",
+          "url": "https://one.google.com/intl/es-419_mx/about/google-ai-plans/"
+        },
+        {
+          "titulo": "Xataka México – Google AI Plus $99/mes y Google AI Pro $395/mes en México (24 sep 2025; precio no verificado en el sitio oficial a dic-2026)",
+          "url": "https://www.xataka.com.mx/robotica-e-ia/google-tiene-su-plan-ia-barato-mexico-100-pesos-al-mes-tendras-gemini-pro-200-gb-nube"
+        }
+      ]
+    },
+    {
+      "id": "fmt-minuta-junta-obra",
+      "tipo": "formato",
+      "categoria": "Herramientas digitales",
+      "titulo": "Minuta de junta de obra y seguimiento de acuerdos (lista para llenar con el borrador de la IA): acuerdos numerados, responsable, fecha compromiso, estado y folio de bitácora",
+      "resumen": "Formato para la junta de coordinación semanal con contratistas, supervisión o cliente. Toma el resumen y los pendientes que entrega la IA (Gemini en Meet, Procore o cualquier asistente) y los obliga a quedar como acuerdos verificables: quién, qué, cuándo y dónde queda asentado. Incluye la revisión de los acuerdos de la junta anterior para medir el % cumplido. Complementa a la 'Junta semanal de producción', que mide unidades por día; esta minuta controla compromisos de coordinación (planos, RFIs, entregas, liberaciones, pagos).",
+      "agregada": "2026-12-04",
+      "campos": [
+        "Obra y número de junta",
+        "Fecha, hora de inicio y fin, lugar (caseta, oficina, videollamada)",
+        "Convocó / presidió",
+        "Asistentes: nombre, empresa y cargo (firma)",
+        "Notas tomadas con IA: sí / no, herramienta y aviso dado a los asistentes",
+        "Revisión de acuerdos de la junta anterior: No. de acuerdo, estado (cumplido / no cumplido / reprogramado) y nueva fecha",
+        "% de acuerdos anteriores cumplidos a tiempo",
+        "Temas tratados (seguridad, programa, calidad, planos y RFIs, compras, estimaciones y pagos, cliente)",
+        "Acuerdo No. (consecutivo de la obra, no se reinicia cada junta)",
+        "Descripción del acuerdo (verbo + entregable + eje/nivel/zona)",
+        "Responsable (persona y empresa)",
+        "Fecha y hora compromiso",
+        "¿Afecta alcance, programa o costo? (sí / no) y folio de nota de bitácora",
+        "Pendientes abiertos sin fecha (para resolver antes del envío)",
+        "Hora de envío de la minuta a los asistentes",
+        "Revisó (residente) y firma del superintendente"
+      ],
+      "items": [
+        "La junta se abrió revisando uno por uno los acuerdos de la junta anterior",
+        "Se avisó al inicio que la junta se registraría con IA y nadie se opuso (si alguien se opuso, se tomó minuta manual)",
+        "El borrador de la IA se revisó contra las notas del residente: nombres, empresas, cantidades, ejes, niveles y fechas",
+        "Cada acuerdo tiene un solo responsable con nombre (no 'el contratista' ni 'todos')",
+        "Cada acuerdo tiene fecha compromiso concreta (no 'a la brevedad' ni 'esta semana')",
+        "Ningún acuerdo quedó con 'SIN RESPONSABLE' o 'SIN FECHA' al momento de enviar",
+        "Los acuerdos que cambian alcance, programa o costo tienen folio de bitácora",
+        "La minuta se envió a todos los asistentes el mismo día de la junta",
+        "La transcripción o el audio quedó guardado en la carpeta de la obra junto con la minuta firmada",
+        "Los acuerdos no cumplidos dos juntas seguidas se escalaron (dirección, cliente o contrato)"
+      ],
+      "como_usar": [
+        "Abre el formato en el celular durante la junta y llena asistentes y la revisión de acuerdos anteriores antes de empezar temas nuevos.",
+        "Al terminar, copia los pendientes del Doc de la IA a la sección de acuerdos, uno por renglón, con número consecutivo de la obra.",
+        "Completa responsable y fecha de cada acuerdo; si algo afecta alcance, programa o costo, asienta la nota en bitácora y anota el folio.",
+        "Marca la lista de verificación, exporta a CSV o imprime a PDF y envíalo a los asistentes el mismo día; guarda junto con el audio o la transcripción.",
+        "Captura los acuerdos tomados y cumplidos en la calculadora 'Juntas de obra: costo y acuerdos cumplidos' para llevar la tendencia semanal."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Ayuda de Google Meet – 'Tomar notas por mí': idiomas (español incluido), notas rápidas y completas con siguientes pasos, aviso a todos los participantes, recomendado de 15 min a 8 h",
+          "url": "https://support.google.com/meet/answer/14754931"
+        },
+        {
+          "titulo": "Procore – Meeting Minutes Publisher (agente de IA): convierte grabaciones y notas de junta en pendientes, separa tareas internas y del cliente, registra decisiones y riesgos; precio y disponibilidad no publicados",
+          "url": "https://www.procore.com/en-ca/ai/agents/meeting-minutes-publisher"
+        },
+        {
+          "titulo": "Lean Construction Institute – Field Crew Huddle: Weekly Work Planning (compromisos con responsable, causas y contramedidas)",
+          "url": "https://fieldcrewhuddle.leanconstruction.org/weekly-work-planning/"
+        }
+      ]
+    },
+    {
+      "id": "calc-juntas-acuerdos",
+      "tipo": "calculadora",
+      "categoria": "Herramientas digitales",
+      "titulo": "Juntas de obra: cuánto cuesta cada junta, horas de minuta que ahorras con IA y % de acuerdos cumplidos a tiempo",
+      "resumen": "Pone en pesos la junta semanal (asistentes × costo por hora × duración) y mide si sirve: % de acuerdos cumplidos a tiempo, % de acuerdos bien definidos (con responsable y fecha) y costo de la junta por acuerdo cumplido. También calcula cuántas horas al mes libera el residente si la minuta sale de un borrador de IA en lugar de redactarla desde cero. Ejemplo: 8 asistentes a $300/h, 60 min → $2,400 por junta; 12 acuerdos con 7 cumplidos = 58 % (rojo); minuta de 90 a 20 min → 5.1 h/mes liberadas.",
+      "agregada": "2026-12-04",
+      "entradas": [
+        {
+          "id": "AS",
+          "label": "Asistentes a la junta",
+          "unidad": "personas",
+          "valor": 8
+        },
+        {
+          "id": "CHP",
+          "label": "Costo promedio por hora de los asistentes (sueldo real ÷ horas)",
+          "unidad": "$/h",
+          "valor": 300
+        },
+        {
+          "id": "DUR",
+          "label": "Duración real de la junta",
+          "unidad": "min",
+          "valor": 60
+        },
+        {
+          "id": "JS",
+          "label": "Juntas por semana",
+          "unidad": "juntas",
+          "valor": 1
+        },
+        {
+          "id": "MIN",
+          "label": "Minutos para redactar y enviar la minuta a mano",
+          "unidad": "min",
+          "valor": 90
+        },
+        {
+          "id": "MINIA",
+          "label": "Minutos para revisar y enviar la minuta desde el borrador de IA (mídelo)",
+          "unidad": "min",
+          "valor": 20
+        },
+        {
+          "id": "CHR",
+          "label": "Costo por hora de quien redacta (residente)",
+          "unidad": "$/h",
+          "valor": 250
+        },
+        {
+          "id": "AT",
+          "label": "Acuerdos tomados en la junta anterior",
+          "unidad": "acuerdos",
+          "valor": 12
+        },
+        {
+          "id": "AC",
+          "label": "De esos, cumplidos en la fecha comprometida",
+          "unidad": "acuerdos",
+          "valor": 7
+        },
+        {
+          "id": "ASR",
+          "label": "De esos, sin responsable con nombre o sin fecha concreta",
+          "unidad": "acuerdos",
+          "valor": 3
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Costo de cada junta (tiempo de los asistentes)",
+          "formula": "AS*CHP*DUR/60",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo de juntas al mes",
+          "formula": "AS*CHP*DUR/60*JS*52/12",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "Horas de redacción liberadas al mes con borrador de IA",
+          "formula": "Math.max(MIN-MINIA,0)/60*JS*52/12",
+          "unidad": "h/mes",
+          "decimales": 1
+        },
+        {
+          "label": "Ahorro mensual en redacción de minutas",
+          "formula": "Math.max(MIN-MINIA,0)/60*JS*52/12*CHR",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "ACUERDOS CUMPLIDOS A TIEMPO (verde ≥ 80 %, amarillo 60–79 %, rojo < 60 %)",
+          "formula": "AT>0?100*Math.min(AC,AT)/AT:0",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            80,
+            60
+          ]
+        },
+        {
+          "label": "Acuerdos bien definidos: con responsable y fecha (verde 100 %, amarillo ≥ 80 %)",
+          "formula": "AT>0?100*Math.max(AT-ASR,0)/AT:0",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            100,
+            80
+          ]
+        },
+        {
+          "label": "Costo de la junta por acuerdo cumplido",
+          "formula": "AC>0?AS*CHP*DUR/60/AC:AS*CHP*DUR/60",
+          "unidad": "$/acuerdo",
+          "decimales": 0,
+          "destacar": true
+        }
+      ],
+      "como_usar": [
+        "Captura asistentes, costo por hora promedio y duración real (de la hora de inicio y fin de la minuta, no la programada).",
+        "Mide con reloj una minuta hecha a mano y una hecha desde el borrador de IA (método 'Minuta de la junta de obra con IA'); no uses cifras de proveedores.",
+        "Al abrir cada junta, cuenta los acuerdos de la anterior: tomados, cumplidos en fecha y los que quedaron sin responsable o sin fecha.",
+        "Si los acuerdos cumplidos están en rojo, revisa primero los 'bien definidos': un acuerdo sin responsable ni fecha casi nunca se cumple. Exige ambos antes de cerrar cada tema.",
+        "Si el costo por acuerdo cumplido sube semana a semana, acorta la junta (agenda fija y tope de 45 min) o reduce asistentes a quien tiene acuerdos.",
+        "PDCA de 4 semanas: si el % cumplido sube y la minuta sale el mismo día, adopta la minuta con IA como estándar de la obra."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Ayuda de Google Meet – 'Tomar notas por mí': idiomas (español incluido), notas rápidas y completas con siguientes pasos, aviso a todos los participantes, recomendado de 15 min a 8 h",
+          "url": "https://support.google.com/meet/answer/14754931"
+        },
+        {
+          "titulo": "Procore – Meeting Minutes Publisher (agente de IA): convierte grabaciones y notas de junta en pendientes, separa tareas internas y del cliente, registra decisiones y riesgos; precio y disponibilidad no publicados",
+          "url": "https://www.procore.com/en-ca/ai/agents/meeting-minutes-publisher"
+        },
+        {
+          "titulo": "Lean Construction Institute – Field Crew Huddle: Weekly Work Planning (compromisos con responsable, causas y contramedidas)",
+          "url": "https://fieldcrewhuddle.leanconstruction.org/weekly-work-planning/"
         }
       ]
     }
