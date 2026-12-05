@@ -1,6 +1,32 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-05",
+      "titulo": "Lean: sesión de pull planning hacia atrás desde el hito, calculadora de colchón contra la cadena de traspasos y cambio rápido (SMED) para la cimbra, la bomba y las mudanzas de cuadrilla",
+      "resumen": "Según el Lean Construction Institute, en promedio solo 54 % del trabajo planeado en una semana se cumple; el pull planning ataca la causa desde la planeación de fase. 'Sesión de pull planning' guía 2 a 3 horas con los cabos: hito a la derecha, tarjetas hacia atrás, condición de traspaso, duración comprometida por quien ejecuta y restricciones con dueño. 'Pull planning: ¿cabe la fase antes del hito?' mide el colchón (ej.: 40 días al hito contra 34 de cadena = 6 días, 17.6 %, verde) y el % de restricciones asignadas (7 de 9 = 78 %, rojo). 'Cambio rápido (SMED)' separa lo que se hace con el frente parado de lo que se puede preparar antes: un cambio de cimbra de 180 min con 60 min externos y 25 % de simplificación baja a 90 min (−50 %), recupera 45 h-h por semana con 6 personas y 5 cambios, unos $51,300 en 12 semanas a $95/h. El SMED viene de manufactura; el caso publicado en 2026 (Universidad de Lima) es de una planta, no de obra, por eso la calculadora pide medir tu propio cambio. Mejora: 'Last Planner System' ahora incluye el paso de planeación de fase con estas dos herramientas.",
+      "herramientas": [
+        "fmt-pull-planning",
+        "calc-pull-planning-hito",
+        "calc-cambio-rapido-smed",
+        "met-last-planner"
+      ],
+      "como_aplicarlo": "1) Esta semana elige el siguiente hito (ej. nivel listo para instalaciones) y haz una sesión de pull planning de 2 horas con los cabos usando el formato; captura la cadena en la calculadora y negocia ahí si no cabe. 2) Graba con el celular un cambio de cimbra o el arranque de la bomba, marca pasos internos y externos y prepara la lista previa del día anterior. 3) Cronometra los siguientes 3 cambios y mide el PPC de las semanas de la fase; si el cambio baja 30 % o más y el hito se cumple, adóptalo como trabajo estándar.",
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – The Last Planner System: del pull planning a la planeación semanal (hito → traspasos que 'disparan' el siguiente paso; en promedio solo 54 % del trabajo planeado en la semana se cumple; página modificada 25-nov-2026)",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
+        },
+        {
+          "titulo": "Procore – Construction Pull Planning (act. 6-feb-2026): hito a la derecha, trabajar hacia atrás, cada oficio confirma duración y condición de traspaso, restricciones con dueño y fecha; sesiones de 2 a 3 horas por fase; el facilitador no acepta duraciones irreales",
+          "url": "https://www.procore.com/en-au/library/construction-pull-planning"
+        },
+        {
+          "titulo": "Montoya-Marín et al., Universidad de Lima – SMED y trabajo estandarizado (publicado 5-jun-2026; caso de manufactura, no de obra): separar tareas internas y externas, checklist previo, herramienta centralizada y roles fijos bajaron el cambio de 60.1 a 48.7 min (−19 %)",
+          "url": "https://revistas.ulima.edu.pe/index.php/CIII/article/download/8656/8443/45017?inline=1"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-04",
       "titulo": "Herramientas digitales e IA: minuta de la junta de obra con IA desde el celular (Gemini toma notas en juntas presenciales), formato de acuerdos con responsable y fecha, y calculadora de costo de juntas y % de acuerdos cumplidos",
       "resumen": "Desde agosto de 2026 la app de Google Meet toma notas de juntas presenciales: el teléfono sobre la mesa de la caseta y al terminar llega un Google Doc con resumen, pendientes y transcripción, en español (requiere Workspace Business Standard o superior, o Google AI Pro/Ultra; precio en pesos no verificado en el sitio oficial). Procore ofrece lo mismo con su agente 'Meeting Minutes Publisher'. 'Minuta de la junta de obra con IA' es el método: avisar, decir cada acuerdo completo en voz alta, revisar el borrador en 20 min y enviarlo el mismo día; sin el plan, funciona igual con la grabadora del celular y un asistente de IA. 'Minuta de junta de obra y seguimiento de acuerdos' obliga a que cada acuerdo tenga responsable, fecha y folio de bitácora. 'Juntas de obra: costo y acuerdos cumplidos' pone la junta en pesos ($2,400 con 8 asistentes a $300/h por 1 h) y mide el % de acuerdos cumplidos (7 de 12 = 58 %, rojo) y las horas de minuta liberadas (5.1 h/mes). Mejora: 'Reporte diario dictado por voz con IA' ahora indica cómo usar la toma de notas de Meet.",

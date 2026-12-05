@@ -3077,7 +3077,8 @@
         "Al cierre de semana calcula el PPC y analiza las causas de no cumplimiento.",
         "En frentes repetitivos (niveles, departamentos, viviendas) arma el plan intermedio como tren takt con la calculadora 'Plan takt': cada contratista sabe en qué zona debe estar cada semana.",
         "Clasifica las causas de no cumplimiento del PPC con la calculadora 'Pareto de causas de no cumplimiento', verifícalas en sitio con el Recorrido Gemba y resuelve la más repetida del mes con un Reporte A3.",
-        "Antes de arrancar una actividad repetitiva, hazla una vez con el formato 'Primera ejecución' y limita las unidades abiertas con la calculadora 'Frentes abiertos y tiempo de ciclo'."
+        "Antes de arrancar una actividad repetitiva, hazla una vez con el formato 'Primera ejecución' y limita las unidades abiertas con la calculadora 'Frentes abiertos y tiempo de ciclo'.",
+        "Planeación de fase: antes de cada hito importante haz una sesión de pull planning con el formato 'Sesión de pull planning' y revisa con la calculadora 'Pull planning: ¿cabe la fase antes del hito?' que quede colchón; lo que salga alimenta el lookahead de 6 semanas."
       ],
       "fuentes": [
         {
@@ -3103,6 +3104,10 @@
         {
           "titulo": "Lean Construction Institute – Daily Huddle: 10 a 15 minutos, de pie, en el frente; roles de facilitador, último planificador y escriba (actualizado 24 feb 2026)",
           "url": "https://leanconstruction.org/lean-topics/daily-huddle/"
+        },
+        {
+          "titulo": "Procore – Construction Pull Planning (act. 6-feb-2026): hito a la derecha, trabajar hacia atrás, cada oficio confirma duración y condición de traspaso, restricciones con dueño y fecha; sesiones de 2 a 3 horas por fase; el facilitador no acepta duraciones irreales",
+          "url": "https://www.procore.com/en-au/library/construction-pull-planning"
         }
       ]
     },
@@ -15335,6 +15340,302 @@
         {
           "titulo": "Lean Construction Institute – Field Crew Huddle: Weekly Work Planning (compromisos con responsable, causas y contramedidas)",
           "url": "https://fieldcrewhuddle.leanconstruction.org/weekly-work-planning/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-pull-planning",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Sesión de pull planning (planeación hacia atrás desde un hito): traspasos entre oficios, duraciones comprometidas, restricciones con dueño y colchón antes del hito",
+      "resumen": "Formato para dirigir una sesión de 2 a 3 horas con los cabos y contratistas de una fase (ej. 'Nivel 3 listo para tablaroca', 'Obra negra de vivienda 12 terminada', 'Edificio cerrado antes de lluvias'). Se pone el hito a la derecha, cada oficio pega su tarjeta trabajando hacia atrás y dice qué necesita recibir del anterior para arrancar (condición de traspaso). Salen la cadena de actividades con duración comprometida por quien hará el trabajo, las restricciones con responsable y fecha, y el colchón que queda contra el hito. Es el paso que alimenta el lookahead y el plan semanal del Last Planner.",
+      "agregada": "2026-12-05",
+      "campos": [
+        "Obra",
+        "Fase / hito (qué debe quedar terminado, con criterio de aceptación)",
+        "Fecha del hito y días hábiles disponibles desde hoy",
+        "Facilitador (residente o superintendente)",
+        "Asistentes por oficio (cabo o contratista que hará el trabajo, no solo el administrativo)",
+        "Tarjetas por actividad: oficio, actividad, zona, duración comprometida (días), cuadrilla",
+        "Condición de traspaso de cada tarjeta: qué debe estar terminado y liberado para arrancar",
+        "Cadena más larga (suma de días) y colchón resultante contra el hito",
+        "Restricciones detectadas: descripción, responsable, fecha de liberación",
+        "Actividades que pasan al lookahead de 6 semanas",
+        "Foto de la pared o pizarrón con fecha",
+        "Fecha de la siguiente revisión de la fase"
+      ],
+      "items": [
+        "El hito está escrito con un criterio verificable (ej. 'losa colada y descimbrada', no 'avanzar estructura')",
+        "Asistió quien ejecuta: cabo o encargado de cada oficio de la fase",
+        "Se trabajó de derecha a izquierda: del hito hacia hoy, preguntando '¿qué necesitas para empezar?'",
+        "Cada tarjeta tiene oficio, zona, duración en días y cuadrilla",
+        "Cada duración la dio el oficio que la ejecuta y se justificó con su rendimiento (no se aceptó una cifra irreal sin preguntar por qué)",
+        "Cada traspaso tiene condición de entrega clara (liberado por calidad, limpio, con niveles, con pruebas)",
+        "Se identificaron inspecciones del DRO, laboratorio y supervisión como tarjetas con su duración",
+        "Se sumó la cadena más larga y se comparó contra los días hábiles al hito",
+        "Si no cupo, se negoció en la sesión (traslapes, zonas más chicas, cuadrilla extra) y no se recortó en secreto después",
+        "Queda colchón visible antes del hito (no repartido escondido en cada tarjeta)",
+        "Cada restricción tiene un solo responsable y fecha de liberación",
+        "La sesión duró máximo 3 horas; las fases grandes se partieron en varias sesiones",
+        "Las actividades de las próximas 6 semanas pasaron al análisis de restricciones (lookahead)",
+        "Se tomó foto de la pared y se compartió el mismo día"
+      ],
+      "como_usar": [
+        "Elige una fase de 4 a 12 semanas con un hito claro y convoca 2 a 3 horas a los cabos o contratistas que la van a ejecutar; ten notas adhesivas de un color por oficio y una pared o pizarrón con las semanas marcadas.",
+        "Pon el hito a la derecha. Pregunta al último oficio qué necesita recibir para arrancar; pega su tarjeta con duración y zona, y sigue hacia atrás hasta llegar a hoy. Anota en cada tarjeta la condición de traspaso.",
+        "Suma la cadena más larga y captúrala en la calculadora 'Pull planning: ¿cabe la fase antes del hito?'. Si el colchón sale en rojo, negocia ahí mismo traslapes, zonas más chicas o una cuadrilla extra.",
+        "Llena en este formato las restricciones (planos, material, equipo, inspecciones, frente libre) con un solo responsable y fecha; pasan directo al 'Análisis de restricciones (lookahead 6 semanas)'.",
+        "Toma foto de la pared, exporta el CSV y revisa la fase cada viernes en la junta de producción; mide el PPC de las semanas de esa fase y la fecha real de entrega del hito contra la comprometida."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – The Last Planner System: del pull planning a la planeación semanal (hito → traspasos que 'disparan' el siguiente paso; en promedio solo 54 % del trabajo planeado en la semana se cumple; página modificada 25-nov-2026)",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
+        },
+        {
+          "titulo": "Procore – Construction Pull Planning (act. 6-feb-2026): hito a la derecha, trabajar hacia atrás, cada oficio confirma duración y condición de traspaso, restricciones con dueño y fecha; sesiones de 2 a 3 horas por fase; el facilitador no acepta duraciones irreales",
+          "url": "https://www.procore.com/en-au/library/construction-pull-planning"
+        }
+      ]
+    },
+    {
+      "id": "calc-pull-planning-hito",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Pull planning: ¿cabe la fase antes del hito? Colchón contra la cadena de traspasos, días a recortar y restricciones con dueño",
+      "resumen": "Captura lo que salió de la sesión de pull planning: días hábiles hasta el hito, suma de la cadena más larga de tarjetas y número de traspasos. Te dice cuántos días de colchón quedan, qué % representan, cuántos días hay que recortar en la sesión para dejar el colchón que quieres, cuántos traspasos por semana deberás vigilar y qué % de restricciones salió con responsable y fecha.",
+      "agregada": "2026-12-05",
+      "entradas": [
+        {
+          "id": "D",
+          "label": "Días hábiles disponibles desde hoy hasta el hito",
+          "unidad": "días",
+          "valor": 40
+        },
+        {
+          "id": "S",
+          "label": "Suma de duraciones de la cadena más larga de tarjetas (lo que comprometieron los oficios)",
+          "unidad": "días",
+          "valor": 34
+        },
+        {
+          "id": "B",
+          "label": "Colchón objetivo antes del hito (10 a 20 % es común)",
+          "unidad": "%",
+          "valor": 15
+        },
+        {
+          "id": "N",
+          "label": "Traspasos entre oficios en esa cadena",
+          "unidad": "traspasos",
+          "valor": 12
+        },
+        {
+          "id": "DS",
+          "label": "Días hábiles por semana en tu obra",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "Q",
+          "label": "Restricciones detectadas en la sesión",
+          "unidad": "restricciones",
+          "valor": 9
+        },
+        {
+          "id": "QF",
+          "label": "De ellas, con un solo responsable y fecha de liberación",
+          "unidad": "restricciones",
+          "valor": 7
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Colchón disponible (negativo = la fase no cabe)",
+          "formula": "D-S",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Colchón como % de la cadena",
+          "formula": "100*(D-S)/S",
+          "unidad": "%",
+          "decimales": 1,
+          "semaforo": [
+            15,
+            5
+          ]
+        },
+        {
+          "label": "Días a recortar de la cadena para dejar el colchón objetivo",
+          "formula": "Math.max(0,S*(1+B/100)-D)",
+          "unidad": "días",
+          "decimales": 1
+        },
+        {
+          "label": "Duración máxima de la cadena con el colchón objetivo",
+          "formula": "D/(1+B/100)",
+          "unidad": "días",
+          "decimales": 1
+        },
+        {
+          "label": "Traspasos por semana a vigilar",
+          "formula": "N/(S/DS)",
+          "unidad": "traspasos/sem",
+          "decimales": 1
+        },
+        {
+          "label": "Restricciones con responsable y fecha",
+          "formula": "100*QF/Q",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            100,
+            80
+          ]
+        }
+      ],
+      "como_usar": [
+        "Al cerrar la sesión de pull planning, cuenta los días hábiles al hito (descuenta domingos, festivos y días de lluvia esperados) y suma las tarjetas de la cadena más larga.",
+        "Captura colchón objetivo: 10 % en fases conocidas y repetitivas, 20 % si hay inspecciones externas, lluvia o un oficio nuevo.",
+        "Si 'Días a recortar' es mayor que 0, negócialo en la misma sesión con los oficios (traslape por zonas, cuadrilla extra, trabajo en paralelo); no recortes duraciones después sin avisar a quien las comprometió.",
+        "Si las restricciones con responsable y fecha salen abajo de 100 %, no cierres la sesión hasta asignarlas.",
+        "Cada viernes resta al colchón los días que se atrasó la cadena; si el colchón se consume más rápido que el avance de la fase, revisa con 'Consumo del colchón del programa' y ataca la causa en la junta de producción."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Procore – Construction Pull Planning (act. 6-feb-2026): hito a la derecha, trabajar hacia atrás, cada oficio confirma duración y condición de traspaso, restricciones con dueño y fecha; sesiones de 2 a 3 horas por fase; el facilitador no acepta duraciones irreales",
+          "url": "https://www.procore.com/en-au/library/construction-pull-planning"
+        },
+        {
+          "titulo": "Lean Construction Institute – The Last Planner System: del pull planning a la planeación semanal (hito → traspasos que 'disparan' el siguiente paso; en promedio solo 54 % del trabajo planeado en la semana se cumple; página modificada 25-nov-2026)",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
+        }
+      ]
+    },
+    {
+      "id": "calc-cambio-rapido-smed",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Cambio rápido (SMED) en tareas que se repiten: mover cimbra de muro o columna, preparar la bomba, cambiar de frente la cuadrilla — minutos con el frente parado, horas-hombre y pesos que recuperas",
+      "resumen": "Toda preparación que se repite muchas veces (desmontar, limpiar, aceitar, mover y plomear la cimbra; instalar tubería y lavar la bomba; mudar herramienta y andamio de un departamento a otro) tiene tareas internas, que solo pueden hacerse con el frente parado, y externas, que pueden hacerse antes mientras el ciclo anterior sigue. El método SMED pasa a externas todo lo que se pueda y simplifica lo que queda. La calculadora te da el tiempo nuevo del cambio, la reducción, las horas-hombre y el dinero recuperados por semana y en lo que falta de obra, y cuántos jornales equivale.",
+      "agregada": "2026-12-05",
+      "entradas": [
+        {
+          "id": "TI",
+          "label": "Tiempo actual del cambio con el frente parado (mídelo con cronómetro)",
+          "unidad": "min",
+          "valor": 180
+        },
+        {
+          "id": "TE",
+          "label": "Minutos de ese cambio que pueden hacerse antes, sin parar (limpiar y aceitar el siguiente juego, acercar piezas, prearmar)",
+          "unidad": "min",
+          "valor": 60
+        },
+        {
+          "id": "RED",
+          "label": "Reducción esperada del tiempo interno restante por simplificar (herramienta a la mano, roles fijos, piezas marcadas, sin buscar)",
+          "unidad": "%",
+          "valor": 25
+        },
+        {
+          "id": "N",
+          "label": "Cambios por semana",
+          "unidad": "cambios/sem",
+          "valor": 5
+        },
+        {
+          "id": "PERS",
+          "label": "Personas paradas o dedicadas durante el cambio",
+          "unidad": "personas",
+          "valor": 6
+        },
+        {
+          "id": "CH",
+          "label": "Costo real por hora-hombre (de 'Factor de salario real')",
+          "unidad": "$/h",
+          "valor": 95
+        },
+        {
+          "id": "SEM",
+          "label": "Semanas que faltan con esta tarea repetitiva",
+          "unidad": "semanas",
+          "valor": 12
+        },
+        {
+          "id": "JOR",
+          "label": "Horas por jornada",
+          "unidad": "h",
+          "valor": 8
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Tiempo nuevo del cambio con el frente parado",
+          "formula": "(TI-TE)*(1-RED/100)",
+          "unidad": "min",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Reducción del tiempo de cambio",
+          "formula": "100*(TI-(TI-TE)*(1-RED/100))/TI",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            30,
+            10
+          ]
+        },
+        {
+          "label": "Horas-hombre recuperadas por semana",
+          "formula": "(TI-(TI-TE)*(1-RED/100))/60*N*PERS",
+          "unidad": "h-h/sem",
+          "decimales": 1
+        },
+        {
+          "label": "Jornales recuperados por semana",
+          "formula": "(TI-(TI-TE)*(1-RED/100))/60*N*PERS/JOR",
+          "unidad": "jornales",
+          "decimales": 1
+        },
+        {
+          "label": "Dinero recuperado por semana",
+          "formula": "(TI-(TI-TE)*(1-RED/100))/60*N*PERS*CH",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Dinero recuperado en lo que falta de obra",
+          "formula": "(TI-(TI-TE)*(1-RED/100))/60*N*PERS*CH*SEM",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Horas de frente liberadas en lo que falta de obra",
+          "formula": "(TI-(TI-TE)*(1-RED/100))/60*N*SEM",
+          "unidad": "h",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Escoge UNA preparación que se repita al menos 3 veces por semana (cambio de cimbra de muros, arranque y lavado de bomba, mudanza de cuadrilla de un departamento a otro) y grábala completa con el celular.",
+        "Con el video, haz la lista de pasos con su duración y marca cada uno: I (solo se puede con el frente parado) o E (se puede hacer antes o después sin parar). Captura el total en 'Tiempo actual' y la suma de los que pueden volverse E.",
+        "Convierte E en una lista previa: el día anterior se limpia y aceita el siguiente juego de cimbra, se acercan piezas, se revisa la tubería y la herramienta queda en un carro o caja por cuadrilla.",
+        "Simplifica lo interno: piezas numeradas por posición, un solo tipo de cuña o pasador, roles fijos (quién plomea, quién aprieta, quién verifica) y sin buscar herramienta. Estima el % y captúralo.",
+        "Vuelve a cronometrar en los siguientes 3 cambios. Si la reducción real llega a 30 % o más, deja la lista y los roles como trabajo estándar y replícalo en el siguiente frente con la 'Primera ejecución'."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Montoya-Marín et al., Universidad de Lima – SMED y trabajo estandarizado (publicado 5-jun-2026; caso de manufactura, no de obra): separar tareas internas y externas, checklist previo, herramienta centralizada y roles fijos bajaron el cambio de 60.1 a 48.7 min (−19 %)",
+          "url": "https://revistas.ulima.edu.pe/index.php/CIII/article/download/8656/8443/45017?inline=1"
+        },
+        {
+          "titulo": "Lean Construction Institute – The Last Planner System: del pull planning a la planeación semanal (hito → traspasos que 'disparan' el siguiente paso; en promedio solo 54 % del trabajo planeado en la semana se cumple; página modificada 25-nov-2026)",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
         }
       ]
     }
