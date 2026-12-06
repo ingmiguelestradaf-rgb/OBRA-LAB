@@ -1,6 +1,44 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-06",
+      "titulo": "Normatividad: carpeta del Programa Específico de Construcción (PEC) para Protección Civil de Tijuana y calculadora de multa, plazos y costo de cumplir antes de la visita",
+      "resumen": "Protección Civil de Tijuana revisó 8 obras en el primer trimestre de 2026 en el operativo 'Obra Verificada' e infraccionó 6 (sin unidad interna, sin capacitación, salidas obstruidas, sin extintores); según lo publicado, las multas van de 500 a 1,000 UMA y puede haber clausura. 'Carpeta del PEC' convierte en lista de campo los 19 requisitos de la cédula oficial con que la dirección admite el programa (carta de corresponsabilidad del DRO, certificado vigente de Bomberos, permiso de construcción, instructores registrados en la CEPC y no en STPS, constancias de 4 cursos que vencen al año) más 6 puntos que el inspector revisa en campo. 'Visita de Protección Civil' calcula: con UMA de $117.31, multa de $58,655 a $117,310; con 10 días clausurada a $15,000 diarios de indirectos el peor caso es $267,310, 5.1 veces lo que cuesta cumplir en el ejemplo ($52,000, cotizaciones ilustrativas). Mejoras: el 'Recorrido de seguridad semanal' ahora revisa el PEC y la vigencia de las constancias, y el 'Expediente de cierre' enlaza la carpeta. El reglamento municipal de protección civil está en actualización desde julio de 2026 (trabajos en altura); no se encontró su publicación al 6 de diciembre: los montos se confirman en el reglamento vigente (reforma 2022) o en tu acta.",
+      "herramientas": [
+        "fmt-carpeta-pec-proteccion-civil",
+        "calc-visita-proteccion-civil",
+        "fmt-seguridad",
+        "fmt-cierre-entrega-obra"
+      ],
+      "como_aplicarlo": "1) Esta semana recorre con el administrativo los 19 requisitos de la carpeta del PEC y pon responsable y fecha a cada 'No'; pide al DRO su carta de corresponsabilidad. 2) Captura en la calculadora tus cotizaciones y la fecha de las constancias de cursos; si alguna vence en menos de 60 días, prográmala. 3) Deja la carpeta física en la caseta y revisa cada lunes los 6 puntos de campo con el jefe de la Unidad Interna; si en un mes no hay faltantes en el recorrido, adóptalo en todas las obras.",
+      "fuentes": [
+        {
+          "titulo": "Ayuntamiento de Tijuana, Dirección Municipal de Protección Civil – Cédula interna para revisión y recepción del PEC (DMPC-VER-CE-03, trámite T207): 19 requisitos mínimos de admisión (acta de Unidad Interna, carta de corresponsabilidad firmada por el DRO, certificado vigente de Bomberos, permiso de construcción, constancias de 4 cursos con vigencia de 1 año, etc.)",
+          "url": "https://www.tijuana.gob.mx/mejoraregulatoria/archivos/ArchivosDeTramites/T207/DMPC-VER-CE-03CEDULAINTERNAPARAREVISIONYRECEPCIONDELPEC.pdf"
+        },
+        {
+          "titulo": "El Imparcial (10-abr-2026) – Operativo 'Obra Verificada' de Protección Civil Tijuana: 6 de 8 obras infraccionadas en el 1er trimestre 2026 (sin unidad interna, sin capacitación, salidas obstruidas, sin extintores); sanciones que pueden superar 1,000 UMA y prórroga de 30 días para presentar el plan específico de construcción",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/04/09/infraccionan-seis-de-ocho-obras-revisadas-en-tijuana-por-incumplimientos/"
+        },
+        {
+          "titulo": "Zeta Tijuana (jun-2025) – Operativo 'Obra Segura': revisan programa interno, brigada, capacitación, señalética y permiso de construcción de la DAU; acta con 3 días hábiles para presentar lo faltante o prórroga de 30 días; multas de 500 a 1,000 UMA y clausura si no se cumple",
+          "url": "https://zetatijuana.com/2025/06/operativo-obra-segura-ha-detectado-5-proyectos-sin-medidas-de-seguridad-en-tijuana/"
+        },
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 = $117.31 diarios, vigente del 1-feb-2026 al 31-ene-2027 (la UMA 2027 se publica en enero)",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        },
+        {
+          "titulo": "El Imparcial (16-jul-2026) – El Reglamento de Protección Civil de Tijuana se actualizará para reforzar trabajos en altura (construcción); al 6-dic-2026 no se encontró publicación de su aprobación",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/07/15/actualizaran-reglamento-de-proteccion-civil-de-tijuana-para-reforzar-seguridad-en-trabajos-de-altura/"
+        },
+        {
+          "titulo": "Reglamento de Protección Civil del Municipio de Tijuana (última reforma P.O. 2-jun-2022) – sanciones arts. 108 y 110 (multa de 500 a 1,000 UMA por el programa interno, art. 58; plazos de 5 a 30 días naturales para corregir, art. 104). Montos leídos de un resumen, no del texto literal: confírmalos en el PDF",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_2022613145039692_wp.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-05",
       "titulo": "Lean: sesión de pull planning hacia atrás desde el hito, calculadora de colchón contra la cadena de traspasos y cambio rápido (SMED) para la cimbra, la bomba y las mudanzas de cuadrilla",
       "resumen": "Según el Lean Construction Institute, en promedio solo 54 % del trabajo planeado en una semana se cumple; el pull planning ataca la causa desde la planeación de fase. 'Sesión de pull planning' guía 2 a 3 horas con los cabos: hito a la derecha, tarjetas hacia atrás, condición de traspaso, duración comprometida por quien ejecuta y restricciones con dueño. 'Pull planning: ¿cabe la fase antes del hito?' mide el colchón (ej.: 40 días al hito contra 34 de cadena = 6 días, 17.6 %, verde) y el % de restricciones asignadas (7 de 9 = 78 %, rojo). 'Cambio rápido (SMED)' separa lo que se hace con el frente parado de lo que se puede preparar antes: un cambio de cimbra de 180 min con 60 min externos y 25 % de simplificación baja a 90 min (−50 %), recupera 45 h-h por semana con 6 personas y 5 cambios, unos $51,300 en 12 semanas a $95/h. El SMED viene de manufactura; el caso publicado en 2026 (Universidad de Lima) es de una planta, no de obra, por eso la calculadora pide medir tu propio cambio. Mejora: 'Last Planner System' ahora incluye el paso de planeación de fase con estas dos herramientas.",

@@ -1768,7 +1768,8 @@
         "Soldadura, corte o esmerilado fuera del taller con 'Permiso de trabajo en caliente' vigente, sin combustibles en 10 m, extintor ABC a menos de 7 m y vigilante de fuego",
         "Descarga y acarreo de bultos de cemento, cal o mortero sin que nadie cargue solo más de 25 kg: acopio en tarima elevada, diablito o carretilla, y LI calculado en 'Bultos de cemento, cal y mortero'",
         "Cada actividad de riesgo del día tiene su 'Análisis de seguridad en el trabajo (AST)' firmado por la cuadrilla y pegado en el frente",
-        "Bombas pluma, grúas, retros y andamios junto a cables de CFE con distancia de la Tabla 7 de la NOM-031 calculada (3.10 m mínimo hasta 50 kV) y tapial o señal de altura a menos de 3 m"
+        "Bombas pluma, grúas, retros y andamios junto a cables de CFE con distancia de la Tabla 7 de la NOM-031 calculada (3.10 m mínimo hasta 50 kV) y tapial o señal de altura a menos de 3 m",
+        "PEC de protección civil admitido, Unidad Interna activa y constancias de los 4 cursos con menos de 1 año (carpeta en la caseta)"
       ],
       "como_usar": [
         "Haz el recorrido con un representante de cada contratista.",
@@ -2762,7 +2763,7 @@
         "Vivienda: póliza de garantía con vigencia, alcances, exclusiones y mecanismo de reclamo (NOM-247: 5 años estructura, 3 impermeabilización, 1 lo demás)",
         "Manual de uso y mantenimiento entregado (impermeabilización, instalaciones, equipos) con garantías de proveedores",
         "Comprobantes de destino de todos los viajes de escombro y tierra (transportista y sitio autorizados) y plan de manejo de residuos cerrado, si la obra pasó de 80 m³ (NOM-161) — ver 'Control de residuos de construcción'",
-        "Plan específico de protección civil de la obra cerrado y retiro de instalaciones provisionales (tapiales, tomas, letrero)",
+        "Programa Específico de Construcción (PEC) de protección civil cerrado — ver 'Carpeta del PEC para Protección Civil de Tijuana' — y retiro de instalaciones provisionales (tapiales, tomas, letrero)",
         "Fecha de liberación de la fianza y fecha fin de cada garantía agendadas en el calendario"
       ],
       "como_usar": [
@@ -15636,6 +15637,252 @@
         {
           "titulo": "Lean Construction Institute – The Last Planner System: del pull planning a la planeación semanal (hito → traspasos que 'disparan' el siguiente paso; en promedio solo 54 % del trabajo planeado en la semana se cumple; página modificada 25-nov-2026)",
           "url": "https://www.leanconstruction.org/last-planner-system/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-carpeta-pec-proteccion-civil",
+      "tipo": "formato",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Carpeta del Programa Específico de Construcción (PEC) para Protección Civil de Tijuana: los 19 requisitos de admisión y lo que revisa el inspector del operativo 'Obra Verificada'",
+      "resumen": "En el primer trimestre de 2026 Protección Civil de Tijuana infraccionó 6 de 8 obras revisadas por no tener unidad interna, capacitación, salidas libres y extintores. Este formato junta en una sola revisión los 19 requisitos de la cédula oficial con que la Dirección Municipal de Protección Civil admite el PEC (DMPC-VER-CE-03) y lo que el inspector busca en campo, para que la carpeta esté en la caseta antes de que llegue la visita y el PEC se ingrese antes de arrancar.",
+      "agregada": "2026-12-06",
+      "campos": [
+        "Obra / ubicación / número de permiso (licencia) de construcción de la DAU",
+        "Propietario o empresa y Representante Legal",
+        "DRO (nombre y número de registro ante la DAU) y quien elabora el PEC (número de registro)",
+        "Número de trabajadores en obra (máximo del programa)",
+        "Fecha de ingreso del PEC / folio / fecha de admisión",
+        "Fecha de vencimiento del certificado de medidas de seguridad de Bomberos",
+        "Fechas de las constancias de los 4 cursos (primeros auxilios; evacuación y resguardo; búsqueda y rescate; uso y manejo de extintores) — vencen al año",
+        "Integrantes de la Unidad Interna (jefe y brigadistas por turno)",
+        "Fecha de visita de Protección Civil, nombre del inspector y número de acta (si la hubo)",
+        "Plazo dado en el acta (3 días hábiles o prórroga de 30 días) y fecha límite",
+        "Pendientes con responsable y fecha compromiso",
+        "Revisó (superintendente) / firma del DRO"
+      ],
+      "items": [
+        "1. Solicitud de revisión del PEC firmada por el Representante Legal",
+        "2. Acta constitutiva de la Unidad Interna de Protección Civil con todas las hojas firmadas",
+        "3. Carta de corresponsabilidad firmada por el DRO en todas sus hojas",
+        "4. Copia del dictamen de uso de suelo",
+        "5. Certificado de medidas de seguridad de Bomberos VIGENTE a la fecha de ingreso",
+        "6. Permiso de construcción de la Dirección de Administración Urbana (copia en la carpeta de obra)",
+        "7. Carta de condiciones de las instalaciones eléctricas (provisional de obra revisada — ver formato de instalación eléctrica provisional)",
+        "8. Planos y croquis de ubicación con radios de 1 km, 500 m, 300 m y 100 m, y plano constructivo",
+        "9–10. Identificación oficial del DRO (ambos lados) y su registro vigente ante la DAU",
+        "11. Copia del registro de quien elabora el PEC",
+        "12–13. Identificación y poder del Representante Legal (el poder solo para cotejo) y RFC",
+        "14. PEC alineado al Manual de Apoyo Municipal (análisis de riesgos internos y circundantes, directorios, alertamiento y procedimiento de respuesta por cada riesgo)",
+        "15. Registro de los instructores ante la Coordinación Estatal de Protección Civil (CEPC) — la cédula aclara que NO sirve el registro STPS",
+        "16. PEC en formato digital (USB)",
+        "17. Constancias de los 4 cursos con menos de 1 año, listas de asistencia firmadas por el capacitador y 2 a 4 fotos de cada curso",
+        "18. Fotos del inmueble (exterior, interior y equipos de seguridad), máximo 4 de cada tipo",
+        "19. Recibo original del pago de derechos certificado",
+        "En campo: Unidad Interna identificada y brigadistas presentes en el turno (chaleco o gafete)",
+        "En campo: extintores con carga vigente, señalizados y comprobante de mantenimiento (ver calculadora 'Extintores para la obra')",
+        "En campo: rutas de evacuación y salidas sin material ni escombro; punto de reunión señalado",
+        "En campo: trabajadores en altura con arnés y línea de vida (motivo de la reforma al reglamento anunciada en 2026)",
+        "En campo: botiquín, directorio de emergencia visible e inventario de equipo de emergencia (cascos, chalecos, silbato, megáfono)",
+        "Si hubo acta: lo faltante se entregó dentro del plazo (3 días hábiles o la prórroga de 30 días) y el acuse está en la carpeta",
+        "Visita de Protección Civil asentada en la bitácora de obra con hora, inspector, folio de acta y acuerdos"
+      ],
+      "como_usar": [
+        "Antes de arrancar (o hoy, si la obra ya corre) abre el formato con el administrativo y marca cada uno de los 19 requisitos con Cumple / No / N/A; a cada 'No' ponle responsable y fecha.",
+        "Pide al DRO la carta de corresponsabilidad y su registro, y al despacho que elabora el PEC su registro y el de los instructores ante la CEPC (no STPS) antes de pagar los cursos.",
+        "Programa los 4 cursos de forma que las constancias no venzan durante la obra (la calculadora 'Visita de Protección Civil' te dice cuántos días les quedan) e ingresa el PEC con el USB y el recibo de derechos.",
+        "Arma una carpeta física en la caseta con copias de todo y el acuse de admisión; cada lunes recorre los 6 puntos 'En campo' con el jefe de la Unidad Interna.",
+        "Si llega el inspector: atiéndelo con la carpeta, asienta la visita en bitácora, captura el plazo del acta en la calculadora y entrega lo faltante antes de la fecha límite.",
+        "Exporta el CSV y guárdalo con el número de licencia; al cerrar la obra marca el PEC como cerrado en el 'Expediente de cierre y entrega de obra'."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Ayuntamiento de Tijuana, Dirección Municipal de Protección Civil – Cédula interna para revisión y recepción del PEC (DMPC-VER-CE-03, trámite T207): 19 requisitos mínimos de admisión (acta de Unidad Interna, carta de corresponsabilidad firmada por el DRO, certificado vigente de Bomberos, permiso de construcción, constancias de 4 cursos con vigencia de 1 año, etc.)",
+          "url": "https://www.tijuana.gob.mx/mejoraregulatoria/archivos/ArchivosDeTramites/T207/DMPC-VER-CE-03CEDULAINTERNAPARAREVISIONYRECEPCIONDELPEC.pdf"
+        },
+        {
+          "titulo": "El Imparcial (10-abr-2026) – Operativo 'Obra Verificada' de Protección Civil Tijuana: 6 de 8 obras infraccionadas en el 1er trimestre 2026 (sin unidad interna, sin capacitación, salidas obstruidas, sin extintores); sanciones que pueden superar 1,000 UMA y prórroga de 30 días para presentar el plan específico de construcción",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/04/09/infraccionan-seis-de-ocho-obras-revisadas-en-tijuana-por-incumplimientos/"
+        },
+        {
+          "titulo": "Zeta Tijuana (jun-2025) – Operativo 'Obra Segura': revisan programa interno, brigada, capacitación, señalética y permiso de construcción de la DAU; acta con 3 días hábiles para presentar lo faltante o prórroga de 30 días; multas de 500 a 1,000 UMA y clausura si no se cumple",
+          "url": "https://zetatijuana.com/2025/06/operativo-obra-segura-ha-detectado-5-proyectos-sin-medidas-de-seguridad-en-tijuana/"
+        },
+        {
+          "titulo": "El Imparcial (16-jul-2026) – El Reglamento de Protección Civil de Tijuana se actualizará para reforzar trabajos en altura (construcción); al 6-dic-2026 no se encontró publicación de su aprobación",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/07/15/actualizaran-reglamento-de-proteccion-civil-de-tijuana-para-reforzar-seguridad-en-trabajos-de-altura/"
+        }
+      ]
+    },
+    {
+      "id": "calc-visita-proteccion-civil",
+      "tipo": "calculadora",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Visita de Protección Civil a la obra: multa posible en UMA, días para subsanar, vigencia de las constancias de cursos y cuánto cuesta cumplir contra cuánto cuesta una clausura",
+      "resumen": "Con la UMA vigente, el rango de multa, los días de obra parada y tus cotizaciones te dice cuánto arriesga la obra si Protección Civil la encuentra sin PEC, unidad interna, capacitación o extintores (multa + indirectos de los días clausurada), cuánto cuesta cumplir, cuántas veces conviene, cuántos días hábiles te quedan del acta, cuántos días de la prórroga de 30 y cuántos días le quedan a las constancias de cursos (vencen al año). Los costos de ejemplo son ilustrativos: captura tus cotizaciones.",
+      "agregada": "2026-12-06",
+      "entradas": [
+        {
+          "id": "UMA",
+          "label": "UMA diaria vigente (2026: $117.31 hasta el 31 de enero de 2027)",
+          "unidad": "$",
+          "valor": 117.31
+        },
+        {
+          "id": "NMIN",
+          "label": "Multa mínima reportada para la falta (UMA)",
+          "unidad": "UMA",
+          "valor": 500
+        },
+        {
+          "id": "NMAX",
+          "label": "Multa máxima reportada para la falta (UMA)",
+          "unidad": "UMA",
+          "valor": 1000
+        },
+        {
+          "id": "DC",
+          "label": "Días de obra parada si la clausuran hasta regularizar",
+          "unidad": "días",
+          "valor": 10
+        },
+        {
+          "id": "IND",
+          "label": "Indirectos de campo por día de obra (calculadora 'Indirectos de campo')",
+          "unidad": "$/día",
+          "valor": 15000
+        },
+        {
+          "id": "CPEC",
+          "label": "Elaboración e ingreso del PEC con derechos (tu cotización)",
+          "unidad": "$",
+          "valor": 30000
+        },
+        {
+          "id": "CCUR",
+          "label": "Los 4 cursos con instructor registrado en CEPC (tu cotización)",
+          "unidad": "$",
+          "valor": 16000
+        },
+        {
+          "id": "CEXT",
+          "label": "Extintores, señalización y botiquín que faltan (tu cotización)",
+          "unidad": "$",
+          "valor": 6000
+        },
+        {
+          "id": "DH",
+          "label": "Días hábiles transcurridos desde el acta de inspección (0 si no hay acta)",
+          "unidad": "días hábiles",
+          "valor": 1
+        },
+        {
+          "id": "DP",
+          "label": "Días naturales desde que te dieron la prórroga de 30 días (0 si no hay)",
+          "unidad": "días",
+          "valor": 12
+        },
+        {
+          "id": "DCU",
+          "label": "Días desde la constancia de curso más antigua",
+          "unidad": "días",
+          "valor": 300
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Multa mínima",
+          "formula": "NMIN*UMA",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Multa máxima",
+          "formula": "NMAX*UMA",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Costo de los días con la obra clausurada (indirectos)",
+          "formula": "DC*IND",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Riesgo total en el peor caso (multa máxima + días clausurada)",
+          "formula": "NMAX*UMA+DC*IND",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Costo de cumplir (PEC + cursos + equipo)",
+          "formula": "CPEC+CCUR+CEXT",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Veces que el riesgo supera el costo de cumplir",
+          "formula": "(NMAX*UMA+DC*IND)/(CPEC+CCUR+CEXT)",
+          "unidad": "veces",
+          "decimales": 1
+        },
+        {
+          "label": "Días hábiles que te quedan para entregar lo faltante (3 desde el acta)",
+          "formula": "DH>0?Math.max(0,3-DH):3",
+          "unidad": "días hábiles",
+          "decimales": 0,
+          "semaforo": [
+            2,
+            1
+          ]
+        },
+        {
+          "label": "Días que quedan de la prórroga de 30 días",
+          "formula": "DP>0?Math.max(0,30-DP):30",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            10,
+            4
+          ]
+        },
+        {
+          "label": "Días que le quedan a la constancia de curso más antigua (vigencia 1 año)",
+          "formula": "Math.max(0,365-DCU)",
+          "unidad": "días",
+          "decimales": 0,
+          "semaforo": [
+            60,
+            15
+          ]
+        }
+      ],
+      "como_usar": [
+        "Revisa que la UMA sea la vigente (cambia cada 1 de febrero; la de 2027 la publica el INEGI en enero) y deja el rango de 500 a 1,000 UMA o captura el que diga tu acta.",
+        "Pon los indirectos diarios de tu obra y cuántos días tardarías en regularizar si la clausuran (juntar papeles, cursos y nueva visita).",
+        "Captura tus tres cotizaciones reales (PEC, cursos con instructor registrado en CEPC y equipo faltante); los valores de ejemplo no son precios verificados.",
+        "Si ya hubo visita, captura los días desde el acta o la prórroga: el semáforo en rojo significa que hoy mismo hay que entregar.",
+        "Captura los días desde la constancia de curso más antigua; si queda en amarillo o rojo programa el curso antes de que venza y anótalo en la carpeta del PEC."
+      ],
+      "fuentes": [
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 = $117.31 diarios, vigente del 1-feb-2026 al 31-ene-2027 (la UMA 2027 se publica en enero)",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        },
+        {
+          "titulo": "El Imparcial (10-abr-2026) – Operativo 'Obra Verificada' de Protección Civil Tijuana: 6 de 8 obras infraccionadas en el 1er trimestre 2026 (sin unidad interna, sin capacitación, salidas obstruidas, sin extintores); sanciones que pueden superar 1,000 UMA y prórroga de 30 días para presentar el plan específico de construcción",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/04/09/infraccionan-seis-de-ocho-obras-revisadas-en-tijuana-por-incumplimientos/"
+        },
+        {
+          "titulo": "Zeta Tijuana (jun-2025) – Operativo 'Obra Segura': revisan programa interno, brigada, capacitación, señalética y permiso de construcción de la DAU; acta con 3 días hábiles para presentar lo faltante o prórroga de 30 días; multas de 500 a 1,000 UMA y clausura si no se cumple",
+          "url": "https://zetatijuana.com/2025/06/operativo-obra-segura-ha-detectado-5-proyectos-sin-medidas-de-seguridad-en-tijuana/"
+        },
+        {
+          "titulo": "Reglamento de Protección Civil del Municipio de Tijuana (última reforma P.O. 2-jun-2022) – sanciones arts. 108 y 110 (multa de 500 a 1,000 UMA por el programa interno, art. 58; plazos de 5 a 30 días naturales para corregir, art. 104). Montos leídos de un resumen, no del texto literal: confírmalos en el PDF",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_2022613145039692_wp.pdf"
         }
       ]
     }
