@@ -6213,6 +6213,7 @@
         "Captura los conteos: cada punto en verde cumple el umbral de la evaluación DCMA de 14 puntos; esta calculadora usa los 10 que se pueden contar sin software especial (no incluye recursos, fechas inválidas, tareas perdidas ni la prueba de ruta crítica, que se hace aparte: mete 600 días a una actividad crítica y verifica que el fin de obra se mueva lo mismo).",
         "Corrige en este orden: liga los cabos sueltos, cambia los lags largos por actividades reales ('Fraguado 7 d', 'Curado', 'Entrega de cancelería'), quita restricciones duras que no vengan del contrato y parte las actividades de más de 44 días por nivel o frente para que se puedan medir.",
         "Con la línea base guardada, cada corte mensual revisa BEI y CPLI: un BEI menor a 0.95 dice que estás dejando actividades atrás aunque el % global se vea bien; un CPLI menor a 1 te dice cuánto más rápido tienes que ir (última salida) — llévalo a 'Programa ganado' y a 'Recuperar atraso'.",
+        "Corre la prueba en cada actualización y anota el resultado en el formato 'Actualización del programa y narrativa', junto con los cambios de lógica que hiciste en el periodo.",
         "Antes de entregar un 'Análisis de impacto (TIA)' o el programa de un subcontratista, exige 9 de 10 puntos: un programa sin lógica no demuestra que el evento movió la fecha de término.",
         "PDCA: aplica la prueba al programa vigente hoy, corrígelo en una semana y vuelve a medir; adopta la regla 'ningún programa entra a obra con menos de 9 de 10' si en el mes siguiente el % de avance pronosticado se acerca más al real."
       ],
@@ -6342,6 +6343,7 @@
       ],
       "como_usar": [
         "Toma dos actividades seguidas del frente repetitivo (ej. A = muros de block, B = cimbra-armado-colado de losa) y mide en obra cuántos días tarda UNA cuadrilla en UNA unidad; usa la 'Primera ejecución' o la calculadora 'Rendimiento de cuadrilla', no el tabulador.",
+        "Si las primeras unidades tardaron más de lo normal, no captures su duración: mide la tasa con la calculadora 'Curva de aprendizaje' y usa la duración de meseta (la estabilizada) como días por unidad.",
         "Captura unidades, duraciones, cuadrillas y el colchón (días de fraguado, liberación de calidad o margen por variación; 1 a 3 días es lo común). La calculadora asume que cada cuadrilla termina una unidad y pasa a la siguiente.",
         "Si B es más rápido que A, no lo arranques antes del día que marca 'Arranque más temprano': lo que ganas al inicio lo pierdes esperando al final y pagando cuadrillas paradas. Mejor quita las cuadrillas que sobran y úsalas en otro frente.",
         "Si B es más lento que A (velocidad negativa), el problema es al revés: se te acumulan unidades terminadas por A esperando a B. Súbele cuadrillas a B o bájale a A para no abrir frentes que no vas a cerrar ('Frentes abiertos y tiempo de ciclo').",
@@ -15883,6 +15885,202 @@
         {
           "titulo": "Reglamento de Protección Civil del Municipio de Tijuana (última reforma P.O. 2-jun-2022) – sanciones arts. 108 y 110 (multa de 500 a 1,000 UMA por el programa interno, art. 58; plazos de 5 a 30 días naturales para corregir, art. 104). Montos leídos de un resumen, no del texto literal: confírmalos en el PDF",
           "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_2022613145039692_wp.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-curva-aprendizaje",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Curva de aprendizaje en niveles, viviendas o departamentos repetidos: tasa real de tu cuadrilla, duración de las unidades que faltan y si llegas a la duración del programa",
+      "resumen": "El primer nivel típico o la primera vivienda casi siempre tarda más que lo programado y las siguientes van bajando hasta estabilizarse. Si proyectas el resto con la duración del primero te asustas de más; si programaste todo con la duración 'de tabulador' desde el inicio, el atraso de las primeras unidades es normal y se recupera… o no. Con la duración REAL de la unidad 1 y de una unidad posterior (ej. la 4) calcula tu tasa de aprendizaje (modelo unitario: cada vez que se duplican las repeticiones la duración se multiplica por esa tasa; 85 % = baja 15 %), pronostica la siguiente unidad, la duración en que se estabiliza, los días de las unidades que faltan y los compara con el programa y con seguir al ritmo actual. No supone una tasa de libro: la mide con tus datos, porque los estudios muestran que varía mucho por actividad.",
+      "agregada": "2026-12-07",
+      "entradas": [
+        {
+          "id": "N",
+          "label": "Unidades iguales en total (niveles típicos, viviendas, departamentos, tramos)",
+          "unidad": "unid.",
+          "valor": 12
+        },
+        {
+          "id": "T1",
+          "label": "Duración REAL de la unidad 1 (días de ciclo o HH; usa la misma unidad en todo)",
+          "unidad": "días",
+          "valor": 10
+        },
+        {
+          "id": "k",
+          "label": "Número de la última unidad terminada y medida (2 o más)",
+          "unidad": "unid.",
+          "valor": 4
+        },
+        {
+          "id": "Tk",
+          "label": "Duración REAL de esa unidad k",
+          "unidad": "días",
+          "valor": 7.3
+        },
+        {
+          "id": "nest",
+          "label": "Unidad a partir de la cual ya no mejora (meseta). Si no lo sabes, pon el total N y revísalo cada 2 unidades",
+          "unidad": "unid.",
+          "valor": 8
+        },
+        {
+          "id": "Tprog",
+          "label": "Duración por unidad que supuso el programa vigente",
+          "unidad": "días",
+          "valor": 7
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Tasa de aprendizaje medida (100 % = no hay aprendizaje; 80 a 90 % es aprendizaje fuerte)",
+          "formula": "100*Math.pow(Tk/T1,1/Math.log2(k))",
+          "unidad": "%",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Duración pronosticada de la siguiente unidad (k+1)",
+          "formula": "T1*Math.pow(Math.min(k+1,nest),Math.log(Tk/T1)/Math.log(k))",
+          "unidad": "días",
+          "decimales": 2
+        },
+        {
+          "label": "Duración estabilizada (meseta) por unidad",
+          "formula": "T1*Math.pow(Math.min(nest,N),Math.log(Tk/T1)/Math.log(k))",
+          "unidad": "días",
+          "decimales": 2
+        },
+        {
+          "label": "Días para las unidades que faltan, con aprendizaje",
+          "formula": "Array.from({length:Math.max(N-k,0)},(_,i)=>T1*Math.pow(Math.min(k+1+i,nest),Math.log(Tk/T1)/Math.log(k))).reduce((a,c)=>a+c,0)",
+          "unidad": "días",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Días para las que faltan si sigues al ritmo de la unidad k (sin aprendizaje)",
+          "formula": "Math.max(N-k,0)*Tk",
+          "unidad": "días",
+          "decimales": 1
+        },
+        {
+          "label": "Días para las que faltan según el programa",
+          "formula": "Math.max(N-k,0)*Tprog",
+          "unidad": "días",
+          "decimales": 1
+        },
+        {
+          "label": "Pronóstico con aprendizaje menos programa (positivo = atraso, negativo = te sobra)",
+          "formula": "Array.from({length:Math.max(N-k,0)},(_,i)=>T1*Math.pow(Math.min(k+1+i,nest),Math.log(Tk/T1)/Math.log(k))).reduce((a,c)=>a+c,0)-Math.max(N-k,0)*Tprog",
+          "unidad": "días",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Unidad en que alcanzas la duración del programa (0 = no hay aprendizaje; si sale mayor que la meseta, nunca la alcanzas)",
+          "formula": "(Math.log(Tk/T1)/Math.log(k))<0?Math.ceil(Math.pow(Tprog/T1,1/(Math.log(Tk/T1)/Math.log(k)))):0",
+          "unidad": "unid.",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Toma un ciclo que se repita igual (ciclo de losa por nivel, una vivienda de una actividad, un departamento de acabados) y apunta en bitácora el día real de inicio y de fin de cada unidad; la duración es en días hábiles de la misma cuadrilla. Si cambió el tamaño de la cuadrilla, usa HH en lugar de días.",
+        "Captura la unidad 1 y la última que terminaste (de preferencia la 4 o la 8: con potencias de 2 la tasa sale más estable). Si una unidad tuvo un evento ajeno (lluvia, falta de concreto, cambio de proyecto), quítale esos días antes de capturarla; regístralos en el 'Registro diario de demoras'.",
+        "Lee la tasa: arriba de 95 % casi no hay aprendizaje y el problema es de método o de frente, no de práctica (úsalo con 'Muestreo del trabajo' o 'Primera ejecución'); 80 a 90 % es aprendizaje fuerte. En la meseta pon la unidad donde la duración ya dejó de bajar 2 veces seguidas; mientras no lo sepas, deja N y corrige cada 2 unidades.",
+        "Compara 'Pronóstico con aprendizaje menos programa': si sale negativo, el atraso de las primeras unidades se va a absorber y no hace falta meter horas extra; si sale positivo, decide ya (cuadrilla adicional, 'Recuperar atraso' o 'Comprimir el programa') y usa la duración de meseta como duración por unidad en la 'Línea de balance' o el 'Plan takt'.",
+        "Indicador: error entre la duración pronosticada de la siguiente unidad y la real. Prueba 4 unidades en un frente; si el error queda abajo de 10 %, adopta la calculadora para reprogramar todos los frentes repetitivos en cada actualización mensual."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Baeza, Arcudia y Corona – Modelo estocástico del aprendizaje de la mano de obra en colocación de muros de block en vivienda masiva en México (Revista Ingeniería de Construcción 19(1), 2004): en una misma vivienda la cuadrilla llega a su productividad máxima desde el 2º día",
+          "url": "https://ojs.uc.cl/index.php/ric/article/download/17299/14143/36061"
+        },
+        {
+          "titulo": "Tai, Chen, Cheng et al. – Learning curve for precast component production in construction (Int. J. Civil Engineering 19, 2021): 14 actividades, 4,352 trabajadores; unas se estabilizan en 10 días y otras en más de 100; la tasa de aprendizaje no es un valor fijo",
+          "url": "https://ira.lib.polyu.edu.hk/bitstream/10397/97363/1/Hsu_Learning_Curve_Precast.pdf"
+        },
+        {
+          "titulo": "Pellegrino y Costantino – An empirical investigation of the learning effect in concrete operations (ECAM 25(3), 2018): el aprendizaje del equipo en el proyecto aparece en pocas semanas, el individual tarda 1 a 2 años",
+          "url": "https://emerald.com/insight/content/doi/10.1108/ECAM-02-2017-0036/full/html"
+        }
+      ]
+    },
+    {
+      "id": "fmt-actualizacion-programa",
+      "tipo": "formato",
+      "categoria": "Control de avance",
+      "titulo": "Actualización del programa en la fecha de corte y narrativa para el cliente: fechas reales, duración restante, ruta crítica contra el mes anterior y cambios de lógica explicados",
+      "resumen": "Actualizar el programa no es pintar el % de avance en las barras del Gantt. Este formato guía la actualización quincenal o mensual con una sola fecha de corte: fechas reales de inicio y fin, duración restante de lo que está en proceso, nada pendiente quedándose en el pasado ni fechas reales en el futuro, trabajo fuera de secuencia identificado, y una narrativa de una hoja con los 6 puntos que pide la guía de programas de la GAO (hitos y fecha de término, traspasos entre contratistas, cambios de fechas, cambios de lógica, ruta crítica y casi críticas contra el corte anterior y opciones del software). Es el soporte que necesita después un 'Análisis de impacto (TIA)' o una prórroga, y lo que el cliente debe responder por escrito.",
+      "agregada": "2026-12-07",
+      "campos": [
+        "Obra",
+        "Contrato / cliente",
+        "Actualización No. y fecha de corte (data date / fecha de estado)",
+        "Programa base aceptado (versión y fecha) y última actualización aceptada (No. y fecha)",
+        "Fecha de término contractual / pronosticada en este corte / pronosticada en el corte anterior",
+        "Variación del término contra el corte anterior y contra la línea base (días)",
+        "Hitos contractuales: fecha meta, fecha pronosticada y variación",
+        "Actividades iniciadas en el periodo con fecha real de inicio",
+        "Actividades terminadas en el periodo con fecha real de fin",
+        "Actividades en proceso: % físico medido (del 'Corte semanal de avance') y duración restante en días",
+        "Ruta crítica de este corte (actividades) y diferencia contra la del corte anterior",
+        "Rutas casi críticas (holgura total menor o igual a 10 días hábiles)",
+        "Traspasos entre contratistas u oficios: fecha prometida y fecha real",
+        "Cambios de lógica, duraciones, restricciones o calendarios (qué, por qué y quién lo autorizó)",
+        "Actividades nuevas o eliminadas (extraordinarios, cambios de alcance)",
+        "Trabajo fuera de secuencia y cómo se resolvió (lógica retenida o relación modificada)",
+        "Eventos de demora del periodo (folios del 'Registro diario de demoras' y notas de bitácora)",
+        "Opciones del software usadas (lógica retenida o progress override, criterio de criticidad) y si cambiaron",
+        "Plan de recuperación si el término se movió (acciones, responsable, fecha)",
+        "Archivo nativo entregado (.mpp / .xml / .pod) y PDF, con nombre y fecha",
+        "Elaboró / programador o residente",
+        "Revisó / superintendente",
+        "Recibió / cliente o supervisión (firma, fecha y respuesta por escrito)"
+      ],
+      "items": [
+        "Toda la actualización usa una sola fecha de corte y la misma para todas las actividades",
+        "Ninguna actividad tiene fecha real de inicio o de fin posterior a la fecha de corte",
+        "No queda trabajo pendiente programado antes de la fecha de corte (lo no hecho se movió a después del corte)",
+        "Las actividades en proceso tienen duración restante estimada en campo, no calculada solo con el %",
+        "El % de avance viene del corte medido en obra, no del % que reporta el contratista",
+        "Hay al menos una actividad crítica en proceso; si no, la lógica está débil y se revisó",
+        "El trabajo fuera de secuencia está identificado y la lógica se corrigió o se documentó",
+        "No se cambiaron duraciones, lógica ni restricciones sin anotarlo en la narrativa",
+        "No se agregaron restricciones de fecha para 'acomodar' la fecha de término",
+        "La ruta crítica se comparó contra la del corte anterior y contra la línea base",
+        "Se volvió a correr la prueba 'Calidad del programa (DCMA)' y sigue con 9 de 10 puntos o más",
+        "La narrativa cubre los 6 puntos: hitos y término, traspasos, cambios de fechas, cambios de lógica, ruta crítica y casi críticas, opciones del software",
+        "Si el término se movió, se anexó plan de recuperación con responsable y fecha",
+        "Se entregó el archivo nativo además del PDF y se guardó copia con fecha (no se sobrescribe la actualización anterior)",
+        "La entrega se anotó en bitácora y se pidió respuesta por escrito del cliente con plazo"
+      ],
+      "como_usar": [
+        "Fija la fecha de corte (ej. último viernes de la quincena o del mes) y hazla coincidir con el 'Corte semanal de avance'; ese día nadie mueve el archivo del programa salvo el que actualiza. Guarda copia del archivo anterior con su número.",
+        "En ProjectLibre o MS Project define la fecha de estado, captura fechas reales de inicio y fin, % físico medido y duración restante de lo que está en proceso; recalcula con lógica retenida y mueve después del corte todo lo pendiente que quedó en el pasado.",
+        "Revisa la lista: fechas reales en el futuro, trabajo fuera de secuencia, restricciones nuevas y ruta crítica contra el corte anterior. Corre la prueba DCMA de ObraLab y, si el término se movió, alimenta 'Programa ganado' y 'Consumo del colchón'.",
+        "Escribe la narrativa de una hoja con los 6 puntos (puedes dictarla y pasarla por el asistente de IA, revisando cada número) y anexa los folios de demoras de la quincena.",
+        "Entrega al cliente el archivo nativo y el PDF, anótalo en bitácora y pide respuesta por escrito con plazo; si no responde, déjalo asentado: es tu soporte para un 'Análisis de impacto (TIA)'.",
+        "Indicador: diferencia entre la fecha de término pronosticada en cada corte y la real, y número de errores de la lista por actualización. Prueba 2 cortes; adopta si los errores bajan a cero y el cliente recibe la narrativa sin pedir aclaraciones."
+      ],
+      "fuentes": [
+        {
+          "titulo": "GAO Schedule Assessment Guide – Schedule Narrative: lo mínimo que debe explicar cada actualización (hitos y fecha de término, traspasos entre responsables, cambios de fechas clave, cambios de lógica, ruta crítica y casi críticas contra el periodo anterior, opciones del software)",
+          "url": "https://gaoinnovations.gov/schedule-guide/schedule-narrative.html"
+        },
+        {
+          "titulo": "GAO Schedule Assessment Guide – Best Practice 9: actualizar con lógica y avance (fecha de corte, fechas reales, duración restante; sin fechas reales en el futuro ni trabajo pendiente en el pasado; trabajo fuera de secuencia)",
+          "url": "https://gaoinnovations.gov/schedule-guide/best-practice-9-updating-the-schedule-using-logic-and-progress.html"
+        },
+        {
+          "titulo": "AACE International, Source – Getting Back to Basics: Update Schedule Review by the Numbers (RP 53R-06 y 49R-06): revisar el archivo nativo y no solo el PDF, comparar contra la actualización anterior aceptada y responder por escrito",
+          "url": "https://source.aacei.org/2022/08/03/getting-back-to-basics-update-schedule-review-by-the-numbers/"
+        },
+        {
+          "titulo": "ASCE Civil Engineering Source, M. Sanders (30-sep-2026) – Fork in the road: two divergent trends emerging in construction project schedule management (compartir archivo nativo y datos del programa reduce disputas)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/10/01/fork-in-the-road-two-divergent-trends-emerging-in-construction-project-schedule-management"
         }
       ]
     }

@@ -1,6 +1,48 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-07",
+      "titulo": "Avance y programa: curva de aprendizaje medida con tus propias unidades repetidas y actualización del programa con narrativa para el cliente",
+      "resumen": "Dos causas comunes de programas que nadie cree. 1) 'Curva de aprendizaje' mide con la duración real de la unidad 1 y de una posterior cuánto aprende tu cuadrilla y pronostica las unidades que faltan. Ejemplo verificado: 12 niveles, nivel 1 en 10 días y nivel 4 en 7.3 días = tasa de 85.4 %; con meseta en el nivel 8 (6.24 días), los 8 niveles que faltan suman 51.2 días contra 56 del programa (7 días por nivel) y 58.4 si proyectas el ritmo actual: el atraso del arranque se absorbe solo en el nivel 5. No usa una tasa de libro porque los estudios muestran que varía mucho: en block de vivienda masiva en México la cuadrilla llega a su productividad máxima desde el 2º día dentro de la misma vivienda, y en prefabricados hay actividades que se estabilizan en 10 días y otras en más de 100. 2) 'Actualización del programa y narrativa' convierte en lista la guía de programas de la GAO (una sola fecha de corte, sin fechas reales en el futuro, duración restante medida, trabajo fuera de secuencia) y la revisión de AACE (archivo nativo, comparar contra la actualización anterior, respuesta por escrito), con la narrativa de 6 puntos. Mejoras: 'Línea de balance' ahora pide la duración de meseta y la 'Prueba DCMA' se registra en cada actualización.",
+      "herramientas": [
+        "calc-curva-aprendizaje",
+        "fmt-actualizacion-programa",
+        "calc-linea-balance",
+        "calc-calidad-programa"
+      ],
+      "como_aplicarlo": "1) Hoy saca de bitácora inicio y fin reales de las unidades que ya repetiste (niveles, viviendas o departamentos) y captura la 1 y la última en 'Curva de aprendizaje'; si el pronóstico sale positivo contra el programa, decide esta semana cuadrilla o resecuencia. 2) Fija la fecha de corte de la actualización (ej. viernes 18 de diciembre, antes del paro de fin de año) y llena el formato con el archivo del programa y el corte de avance. 3) Entrega al cliente archivo nativo, PDF y narrativa, anótalo en bitácora y pide respuesta escrita; mide en el siguiente corte si el término pronosticado se movió menos.",
+      "fuentes": [
+        {
+          "titulo": "Baeza, Arcudia y Corona – Modelo estocástico del aprendizaje de la mano de obra en colocación de muros de block en vivienda masiva en México (Revista Ingeniería de Construcción 19(1), 2004): en una misma vivienda la cuadrilla llega a su productividad máxima desde el 2º día",
+          "url": "https://ojs.uc.cl/index.php/ric/article/download/17299/14143/36061"
+        },
+        {
+          "titulo": "Tai, Chen, Cheng et al. – Learning curve for precast component production in construction (Int. J. Civil Engineering 19, 2021): 14 actividades, 4,352 trabajadores; unas se estabilizan en 10 días y otras en más de 100; la tasa de aprendizaje no es un valor fijo",
+          "url": "https://ira.lib.polyu.edu.hk/bitstream/10397/97363/1/Hsu_Learning_Curve_Precast.pdf"
+        },
+        {
+          "titulo": "Pellegrino y Costantino – An empirical investigation of the learning effect in concrete operations (ECAM 25(3), 2018): el aprendizaje del equipo en el proyecto aparece en pocas semanas, el individual tarda 1 a 2 años",
+          "url": "https://emerald.com/insight/content/doi/10.1108/ECAM-02-2017-0036/full/html"
+        },
+        {
+          "titulo": "GAO Schedule Assessment Guide – Schedule Narrative: lo mínimo que debe explicar cada actualización (hitos y fecha de término, traspasos entre responsables, cambios de fechas clave, cambios de lógica, ruta crítica y casi críticas contra el periodo anterior, opciones del software)",
+          "url": "https://gaoinnovations.gov/schedule-guide/schedule-narrative.html"
+        },
+        {
+          "titulo": "GAO Schedule Assessment Guide – Best Practice 9: actualizar con lógica y avance (fecha de corte, fechas reales, duración restante; sin fechas reales en el futuro ni trabajo pendiente en el pasado; trabajo fuera de secuencia)",
+          "url": "https://gaoinnovations.gov/schedule-guide/best-practice-9-updating-the-schedule-using-logic-and-progress.html"
+        },
+        {
+          "titulo": "AACE International, Source – Getting Back to Basics: Update Schedule Review by the Numbers (RP 53R-06 y 49R-06): revisar el archivo nativo y no solo el PDF, comparar contra la actualización anterior aceptada y responder por escrito",
+          "url": "https://source.aacei.org/2022/08/03/getting-back-to-basics-update-schedule-review-by-the-numbers/"
+        },
+        {
+          "titulo": "ASCE Civil Engineering Source, M. Sanders (30-sep-2026) – Fork in the road: two divergent trends emerging in construction project schedule management (compartir archivo nativo y datos del programa reduce disputas)",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/10/01/fork-in-the-road-two-divergent-trends-emerging-in-construction-project-schedule-management"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-06",
       "titulo": "Normatividad: carpeta del Programa Específico de Construcción (PEC) para Protección Civil de Tijuana y calculadora de multa, plazos y costo de cumplir antes de la visita",
       "resumen": "Protección Civil de Tijuana revisó 8 obras en el primer trimestre de 2026 en el operativo 'Obra Verificada' e infraccionó 6 (sin unidad interna, sin capacitación, salidas obstruidas, sin extintores); según lo publicado, las multas van de 500 a 1,000 UMA y puede haber clausura. 'Carpeta del PEC' convierte en lista de campo los 19 requisitos de la cédula oficial con que la dirección admite el programa (carta de corresponsabilidad del DRO, certificado vigente de Bomberos, permiso de construcción, instructores registrados en la CEPC y no en STPS, constancias de 4 cursos que vencen al año) más 6 puntos que el inspector revisa en campo. 'Visita de Protección Civil' calcula: con UMA de $117.31, multa de $58,655 a $117,310; con 10 días clausurada a $15,000 diarios de indirectos el peor caso es $267,310, 5.1 veces lo que cuesta cumplir en el ejemplo ($52,000, cotizaciones ilustrativas). Mejoras: el 'Recorrido de seguridad semanal' ahora revisa el PEC y la vigencia de las constancias, y el 'Expediente de cierre' enlaza la carpeta. El reglamento municipal de protección civil está en actualización desde julio de 2026 (trabajos en altura); no se encontró su publicación al 6 de diciembre: los montos se confirman en el reglamento vigente (reforma 2022) o en tu acta.",
