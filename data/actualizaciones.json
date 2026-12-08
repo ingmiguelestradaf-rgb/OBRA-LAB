@@ -1,6 +1,53 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-08",
+      "titulo": "Calidad: traslapes de varilla que sí alcanzan y humedad del firme antes de colocar piso",
+      "resumen": "Dos fallas de calidad que se ven tarde. 1) 'Traslape y anclaje de varilla' calcula con la ecuación general de ACI 318-19 (25.4.2.4, Ktr = 0) la longitud de anclaje en tensión y el traslape Clase B (1.3 ld) con el número de varilla, f'c, fy, recubrimiento y separación, y compara contra lo medido en obra. Ejemplo verificado: #4, f'c 250, recubrimiento libre 4 cm, separación 15 cm → traslape de 400 mm (31.5 db); la misma #4 en lecho superior de trabe peraltada → 520 mm, y una #8 a 10 cm con 4 cm de recubrimiento → 1,269 mm (50 db): la regla de 40 diámetros se queda corta en varilla gruesa y lechos superiores. ACI 318-25 (2025) cambió sobre todo ganchos y barras con cabeza; el plano estructural siempre manda. 2) 'Humedad del firme antes de piso' y su formato aplican ASTM F2170-19a: 3 sondas en los primeros 93 m² más 1 por cada 93 m², perforación al 40 % del espesor (20 % si seca por dos caras), lectura a 24 h con el clima final funcionando y liberación solo con la lectura más alta dentro del límite del fabricante (75 % HR es lo típico). Mejoras: el checklist 'Columnas, trabes y losas' ahora pide medir traslapes y 'Pisos y recubrimientos cerámicos' pide la prueba de humedad cuando el piso es sensible.",
+      "herramientas": [
+        "calc-traslape-varilla",
+        "calc-humedad-firme-piso",
+        "fmt-humedad-firme-piso",
+        "qc-estructura",
+        "qc-pisos"
+      ],
+      "como_aplicarlo": "1) En la próxima liberación de armado mide 3 traslapes por columna y por lecho superior de trabe, y captura el más corto en la calculadora; lo que salga en rojo se corrige antes de colar. 2) Pide hoy al proveedor de piso vinílico, laminado o epóxico el límite de % HR por escrito y calcula sondas y profundidad para la primera zona que vaya a recibir piso. 3) Con el área cerrada y ventilada, coloca las sondas, lee a las 24 h y llena el formato; no se instala con lectura arriba del límite.",
+      "fuentes": [
+        {
+          "titulo": "ideCAD – Development of Reinforcement per ACI 318-19: Tabla 25.4.2.5 de factores (λ = 0.75 ligero; ψe 1.5 / 1.2 epóxico; ψt = 1.3 con más de 300 mm de concreto fresco abajo; ψs = 0.8 en #6 y menores; ψg = 1.0 grado 42, 1.15 grado 56, 1.3 grado 70) y ld nunca menor que 300 mm",
+          "url": "https://idecad.atlassian.net/wiki/spaces/IKP/pages/1547601194"
+        },
+        {
+          "titulo": "CMC – Engineering Bulletin #8 (cita textual de ACI 318-19): √f'c para anclaje no mayor de 100 psi (f'c ≈ 700 kg/cm²), (cb + Ktr)/db no mayor que 2.5 y se permite Ktr = 0",
+          "url": "https://www.cmc.com/getmedia/7973c256-d627-4f66-86f0-810ab801c920/8_Rebar_Splicing_Solutions-NEW.pdf"
+        },
+        {
+          "titulo": "SENCICO / CIP – Propuesta de Norma E.060 Concreto Armado 2019 (adaptación de ACI 318): ecuación general de anclaje en MPa con 1.1 en el denominador, ld ≥ 300 mm y traslape Clase B = 1.3 ld",
+          "url": "https://www.cip.org.pe/publicaciones/2021/enero/portal/e.060-concreto-armado-sencico.pdf"
+        },
+        {
+          "titulo": "STRUCTURE magazine, K. McBride (31-mar-2025) – ACI 318-25 changes to anchorage and reinforcing bar provisions: los cambios de 318-25 se concentran en ganchos (factor por tamaño de barra) y barras con cabeza (~17 % más cortas)",
+          "url": "https://www.structuremag.org/article/aci-318-25-changes-to-anchorage-and-reinforcing-bar-provisions/"
+        },
+        {
+          "titulo": "Floor Covering News, J. Spangler / Wagner Meters (7-abr-2026) – A deep dive into concrete moisture measurement: sonda in situ a 40 % del espesor (20 % si seca por dos caras), lectura a las 24 h, 75 % HR o lo que diga el fabricante",
+          "url": "https://www.fcnews.net/2026/04/a-deep-dive-into-concrete-moisture-measurement"
+        },
+        {
+          "titulo": "Hoja técnica 03 'RH in-situ testing' (fabricante de recubrimientos, sin fecha): 3 pruebas en los primeros 1000 ft² (93 m²) + 1 por cada 1000 ft² adicionales, espacio acondicionado con el clima final encendido, mayoría de recubrimientos ≤ 75–80 % HR",
+          "url": "https://cdn11.bigcommerce.com/s-iv703ni7hu/content/resources/technical-guidelines/rh-in-situ-testing.pdf"
+        },
+        {
+          "titulo": "NIH Office of Research Facilities – Technical Bulletin 'Vapor Pressure and Flooring Installation' (ene-2021): el límite lo pone el fabricante del piso; probar con el clima operando y la losa aclimatada; cloruro de calcio solo mide cerca de la superficie",
+          "url": "https://www.orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/21TB/Vapor%20Pressure%20and%20Flooring%20Installation%20-January%202021%20Technical%20Bulletin_508.pdf"
+        },
+        {
+          "titulo": "ASTM International – F2170-19a, Standard Test Method for Determining Relative Humidity in Concrete Floor Slabs Using in situ Probes (edición activa en la tienda ASTM, 76 USD)",
+          "url": "https://store.astm.org/standards/f2170"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-07",
       "titulo": "Avance y programa: curva de aprendizaje medida con tus propias unidades repetidas y actualización del programa con narrativa para el cliente",
       "resumen": "Dos causas comunes de programas que nadie cree. 1) 'Curva de aprendizaje' mide con la duración real de la unidad 1 y de una posterior cuánto aprende tu cuadrilla y pronostica las unidades que faltan. Ejemplo verificado: 12 niveles, nivel 1 en 10 días y nivel 4 en 7.3 días = tasa de 85.4 %; con meseta en el nivel 8 (6.24 días), los 8 niveles que faltan suman 51.2 días contra 56 del programa (7 días por nivel) y 58.4 si proyectas el ritmo actual: el atraso del arranque se absorbe solo en el nivel 5. No usa una tasa de libro porque los estudios muestran que varía mucho: en block de vivienda masiva en México la cuadrilla llega a su productividad máxima desde el 2º día dentro de la misma vivienda, y en prefabricados hay actividades que se estabilizan en 10 días y otras en más de 100. 2) 'Actualización del programa y narrativa' convierte en lista la guía de programas de la GAO (una sola fecha de corte, sin fechas reales en el futuro, duración restante medida, trabajo fuera de secuencia) y la revisión de AACE (archivo nativo, comparar contra la actualización anterior, respuesta por escrito), con la narrativa de 6 puntos. Mejoras: 'Línea de balance' ahora pide la duración de meseta y la 'Prueba DCMA' se registra en cada actualización.",

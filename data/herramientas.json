@@ -3268,6 +3268,7 @@
         "Ejes y niveles de cimbra verificados con topografía",
         "Cimbra a plomo, apuntalada y contraflechada si se especifica",
         "Acero longitudinal, estribos y bastones conforme a despiece",
+        "Traslapes medidos con flexómetro contra la longitud del plano o la calculadora 'Traslape y anclaje de varilla', fuera de zonas confinadas y alternados si el plano lo pide",
         "Zona confinada de estribos con la separación indicada",
         "Recubrimientos garantizados con separadores",
         "Juntas de colado ubicadas y tratadas según proyecto",
@@ -3552,6 +3553,7 @@
       ],
       "items": [
         "Firme nivelado y curado antes de colocar",
+        "Para piso vinílico, laminado, madera o epóxico: prueba de humedad del firme (ASTM F2170) con lectura igual o menor al límite del fabricante, formato firmado",
         "Material del lote y tono aprobados",
         "Adhesivo especificado y llenado completo (sin piezas huecas al golpeteo)",
         "Junta uniforme, alineada y con separadores",
@@ -16081,6 +16083,324 @@
         {
           "titulo": "ASCE Civil Engineering Source, M. Sanders (30-sep-2026) – Fork in the road: two divergent trends emerging in construction project schedule management (compartir archivo nativo y datos del programa reduce disputas)",
           "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/10/01/fork-in-the-road-two-divergent-trends-emerging-in-construction-project-schedule-management"
+        }
+      ]
+    },
+    {
+      "id": "calc-traslape-varilla",
+      "tipo": "calculadora",
+      "categoria": "Acero",
+      "titulo": "Traslape y anclaje recto de varilla en tensión: longitud mínima por número de varilla, f'c, recubrimiento y separación (ACI 318-19, ec. 25.4.2.4), y si el traslape que ves en obra alcanza",
+      "resumen": "Para revisar en campo, antes del colado, traslapes de columnas, trabes, muros y losas cuando el plano no los acota o los acota con una regla general (40 o 50 diámetros). Con el número de varilla, f'c, fy, recubrimiento libre y separación entre varillas calcula la longitud de anclaje recto en tensión con la ecuación general de ACI 318-19 (25.4.2.4, Ktr = 0, del lado seguro), el traslape Clase B (1.3 ld) y compara contra lo que mediste con flexómetro. Ejemplo verificado: varilla #4, f'c 250, fy 4200, recubrimiento libre 4 cm, separación 15 cm, varilla inferior: ld = 307 mm, traslape Clase B = 400 mm (31.5 db); la misma varilla como lecho superior de una trabe peraltada (ψt 1.3) pide 520 mm (41 db), y una #8 con 4 cm de recubrimiento y separación de 10 cm pide 1,269 mm de traslape (50 db): el '40 diámetros' se queda corto. El plano estructural y las notas del corresponsable mandan; si piden más, vale lo del plano.",
+      "agregada": "2026-12-08",
+      "entradas": [
+        {
+          "id": "n",
+          "label": "Número de varilla (#3, #4, #5, #6, #8 …; diámetro = n × 3.175 mm)",
+          "unidad": "#",
+          "valor": 4
+        },
+        {
+          "id": "fc",
+          "label": "f'c especificado del concreto",
+          "unidad": "kg/cm²",
+          "valor": 250
+        },
+        {
+          "id": "fy",
+          "label": "fy del acero (4200 grado 42; 5600 grado 56)",
+          "unidad": "kg/cm²",
+          "valor": 4200
+        },
+        {
+          "id": "rec",
+          "label": "Recubrimiento libre medido a la cara de la varilla traslapada (el menor: lateral, inferior o superior)",
+          "unidad": "cm",
+          "valor": 4
+        },
+        {
+          "id": "sep",
+          "label": "Separación centro a centro entre varillas traslapadas o anclándose",
+          "unidad": "cm",
+          "valor": 15
+        },
+        {
+          "id": "sup",
+          "label": "¿Varilla horizontal con más de 30 cm de concreto colado debajo (lecho superior de trabe peraltada, losa gruesa)? 1 = sí, 0 = no",
+          "unidad": "0/1",
+          "valor": 0
+        },
+        {
+          "id": "epx",
+          "label": "¿Varilla con recubrimiento epóxico o galvanizada? 1 = sí, 0 = no",
+          "unidad": "0/1",
+          "valor": 0
+        },
+        {
+          "id": "lig",
+          "label": "¿Concreto ligero? 1 = sí, 0 = peso normal",
+          "unidad": "0/1",
+          "valor": 0
+        },
+        {
+          "id": "med",
+          "label": "Traslape medido en obra (de punta a punta de la parte que se empalma)",
+          "unidad": "cm",
+          "valor": 40
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Diámetro nominal de la varilla (db)",
+          "formula": "(n*25.4/8)",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Factor de confinamiento (cb + Ktr)/db usado (máximo 2.5; Ktr = 0)",
+          "formula": "Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5)",
+          "unidad": "",
+          "decimales": 2
+        },
+        {
+          "label": "Producto de factores ψt·ψe·ψs·ψg",
+          "formula": "Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)",
+          "unidad": "",
+          "decimales": 2
+        },
+        {
+          "label": "Longitud de anclaje recto en tensión ld (mínimo 300 mm)",
+          "formula": "Math.max(300, fy*Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)/(3.512*(lig?0.75:1)*Math.sqrt(Math.min(fc,700))*Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5))*(n*25.4/8))",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "ld expresada en diámetros",
+          "formula": "Math.max(300, fy*Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)/(3.512*(lig?0.75:1)*Math.sqrt(Math.min(fc,700))*Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5))*(n*25.4/8))/(n*25.4/8)",
+          "unidad": "db",
+          "decimales": 1
+        },
+        {
+          "label": "Traslape en tensión Clase B = 1.3 ld (mínimo 300 mm)",
+          "formula": "Math.max(300, 1.3*fy*Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)/(3.512*(lig?0.75:1)*Math.sqrt(Math.min(fc,700))*Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5))*(n*25.4/8))",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Traslape Clase B expresado en diámetros",
+          "formula": "Math.max(300, 1.3*fy*Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)/(3.512*(lig?0.75:1)*Math.sqrt(Math.min(fc,700))*Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5))*(n*25.4/8))/(n*25.4/8)",
+          "unidad": "db",
+          "decimales": 1
+        },
+        {
+          "label": "Lo que dirías con la regla de 40 diámetros (para comparar)",
+          "formula": "40*(n*25.4/8)",
+          "unidad": "mm",
+          "decimales": 0
+        },
+        {
+          "label": "Margen del traslape medido sobre el Clase B (negativo = falta)",
+          "formula": "med*10-Math.max(300, 1.3*fy*Math.min((sup?1.3:1)*(epx?(rec<3*(n*25.4/8)/10||sep-(n*25.4/8)/10<6*(n*25.4/8)/10?1.5:1.2):1), 1.7)*(n<=6?0.8:1)*(fy<=4200?1:fy<=5600?1.15:1.3)/(3.512*(lig?0.75:1)*Math.sqrt(Math.min(fc,700))*Math.min(Math.min(rec+(n*25.4/8)/20, sep/2)/((n*25.4/8)/10), 2.5))*(n*25.4/8))",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            50,
+            0
+          ]
+        }
+      ],
+      "como_usar": [
+        "Antes de la liberación del armado toma del plano el f'c, fy, recubrimiento y la separación; captura el número de varilla del elemento que vas a revisar (empieza por columnas y lechos superiores de trabes, donde más se acortan los traslapes para ahorrar varilla).",
+        "Mide con flexómetro 3 traslapes por elemento y captura el más corto en 'Traslape medido'. Rojo = falta longitud: se agrega un tramo de varilla o se recorre el traslape antes de colar; amarillo (menos de 5 cm de holgura) = revisa los demás traslapes de ese elemento.",
+        "Si el plano o la nota del corresponsable en seguridad estructural indica una longitud mayor, vale la del plano. Si indica una menor que la calculadora, anótalo como pregunta (RFI) al calculista antes de colar; no lo resuelvas en campo.",
+        "Revisa también dónde están los traslapes: fuera de la zona confinada de estribos de columnas y nudos, y alternados cuando el plano lo pide. Varillas mayores de #11 no se traslapan: llevan conector mecánico o soldadura según proyecto.",
+        "Anota el resultado en el checklist 'Columnas, trabes y losas' (renglón de traslapes) y en la liberación de colado con foto del flexómetro.",
+        "Indicador: % de traslapes medidos que cumplen en cada liberación y kg de varilla agregada por corrección. Meta: 100 % antes de colar en 4 semanas; si un habilitador repite fallas, entrégale la tabla impresa de su elemento."
+      ],
+      "fuentes": [
+        {
+          "titulo": "ideCAD – Development of Reinforcement per ACI 318-19: Tabla 25.4.2.5 de factores (λ = 0.75 ligero; ψe 1.5 / 1.2 epóxico; ψt = 1.3 con más de 300 mm de concreto fresco abajo; ψs = 0.8 en #6 y menores; ψg = 1.0 grado 42, 1.15 grado 56, 1.3 grado 70) y ld nunca menor que 300 mm",
+          "url": "https://idecad.atlassian.net/wiki/spaces/IKP/pages/1547601194"
+        },
+        {
+          "titulo": "CMC – Engineering Bulletin #8 (cita textual de ACI 318-19): √f'c para anclaje no mayor de 100 psi (f'c ≈ 700 kg/cm²), (cb + Ktr)/db no mayor que 2.5 y se permite Ktr = 0",
+          "url": "https://www.cmc.com/getmedia/7973c256-d627-4f66-86f0-810ab801c920/8_Rebar_Splicing_Solutions-NEW.pdf"
+        },
+        {
+          "titulo": "SENCICO / CIP – Propuesta de Norma E.060 Concreto Armado 2019 (adaptación de ACI 318): ecuación general de anclaje en MPa con 1.1 en el denominador, ld ≥ 300 mm y traslape Clase B = 1.3 ld",
+          "url": "https://www.cip.org.pe/publicaciones/2021/enero/portal/e.060-concreto-armado-sencico.pdf"
+        },
+        {
+          "titulo": "STRUCTURE magazine, K. McBride (31-mar-2025) – ACI 318-25 changes to anchorage and reinforcing bar provisions: los cambios de 318-25 se concentran en ganchos (factor por tamaño de barra) y barras con cabeza (~17 % más cortas)",
+          "url": "https://www.structuremag.org/article/aci-318-25-changes-to-anchorage-and-reinforcing-bar-provisions/"
+        },
+        {
+          "titulo": "Nota de alcance: la ecuación usada es la general de ACI 318-19 (25.4.2.4) con Ktr = 0 y traslape Clase B. No revisé el texto completo de ACI 318-25 para barra recta en tensión ni la tabla de Clase A; usa Clase A (1.0 ld) solo si el calculista la indica en plano.",
+          "url": "https://www.concrete.org/Portals/0/Files/PDF/Seminar_318-25_ConcreteDesignStandard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-humedad-firme-piso",
+      "tipo": "calculadora",
+      "categoria": "Acabados",
+      "titulo": "Humedad del firme antes de piso vinílico, laminado, madera, epóxico o adhesivo: cuántas sondas de humedad relativa poner, a qué profundidad y si la lectura ya pasa el límite del fabricante (ASTM F2170)",
+      "resumen": "El piso vinílico, laminado, de madera o el recubrimiento epóxico que se levanta o hace burbujas a los meses casi siempre se colocó sobre un firme o losa que no había secado. Esta calculadora dice cuántas pruebas de humedad relativa in situ hacer según el área (3 en los primeros 93 m² y 1 más por cada 93 m² adicionales), a qué profundidad perforar (40 % del espesor si seca solo hacia arriba, 20 % si seca por las dos caras), y con la lectura más alta a las 24 h te dice si ya puedes instalar contra el límite que da la ficha técnica del piso o del adhesivo (75 % HR es el valor típico; algunos productos o primarios aceptan más). Ejemplo: departamento de 180 m² con firme de 10 cm sobre terreno → 4 sondas a 4.0 cm; lectura máxima 82 % contra límite de 75 % = 7 puntos arriba: todavía no se coloca.",
+      "agregada": "2026-12-08",
+      "entradas": [
+        {
+          "id": "area",
+          "label": "Área del piso por instalar en esa zona",
+          "unidad": "m²",
+          "valor": 180
+        },
+        {
+          "id": "esp",
+          "label": "Espesor del firme o losa",
+          "unidad": "cm",
+          "valor": 10
+        },
+        {
+          "id": "dos",
+          "label": "¿Seca por las dos caras (losa elevada sin lámina ni cimbra metálica abajo)? 1 = sí, 0 = firme sobre terreno, sobre plástico o losacero",
+          "unidad": "0/1",
+          "valor": 0
+        },
+        {
+          "id": "lim",
+          "label": "Límite de humedad relativa de la ficha técnica del piso o adhesivo",
+          "unidad": "% HR",
+          "valor": 75
+        },
+        {
+          "id": "lect",
+          "label": "Lectura más alta de todas las sondas a las 24 h (0 si aún no mides)",
+          "unidad": "% HR",
+          "valor": 82
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Número mínimo de sondas de humedad relativa",
+          "formula": "(3+Math.ceil(Math.max(0,area-92.9)/92.9))",
+          "unidad": "pruebas",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Profundidad de perforación (40 % o 20 % del espesor)",
+          "formula": "esp*(dos?0.2:0.4)",
+          "unidad": "cm",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Horas de espera entre colocar la sonda y leer",
+          "formula": "24",
+          "unidad": "h",
+          "decimales": 0
+        },
+        {
+          "label": "Margen de la lectura contra el límite (negativo = no instalar)",
+          "formula": "lect>0?lim-lect:0",
+          "unidad": "puntos de HR",
+          "decimales": 1,
+          "destacar": true,
+          "semaforo": [
+            3,
+            0
+          ]
+        }
+      ],
+      "como_usar": [
+        "Pide al proveedor la ficha técnica del piso y del adhesivo y anota el límite de humedad relativa (% HR) por ASTM F2170; si la ficha solo da cloruro de calcio (ASTM F1869) o no da límite, pídeselo por escrito antes de comprar.",
+        "Prueba solo con el espacio cerrado y en condición de uso (ventanas y puertas puestas, clima o ventilación final funcionando); captura área y espesor, y perfora el número de sondas que marca la calculadora a la profundidad indicada, repartidas en zonas distintas (junto a muros exteriores, centro, baños).",
+        "Coloca las sondas, sella, espera 24 h y lee. Captura la lectura más alta: verde = se puede instalar; amarillo = a 3 puntos o menos del límite, repite en una semana o usa el primario que el fabricante acepte; rojo = no se instala.",
+        "Si sale rojo: más ventilación o deshumidificación y nueva lectura cada semana; si la fecha no da, cotiza el primario o barrera contra humedad que el fabricante del piso autorice (con su límite de HR por escrito).",
+        "Registra todo en el formato 'Prueba de humedad del firme antes de colocar piso' con foto de cada lectura: es la evidencia para la garantía del piso.",
+        "Indicador: m² de piso reclamados o levantados por humedad por obra y días de espera por humedad; compara la siguiente obra donde midas antes contra la anterior."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Floor Covering News, J. Spangler / Wagner Meters (7-abr-2026) – A deep dive into concrete moisture measurement: sonda in situ a 40 % del espesor (20 % si seca por dos caras), lectura a las 24 h, 75 % HR o lo que diga el fabricante",
+          "url": "https://www.fcnews.net/2026/04/a-deep-dive-into-concrete-moisture-measurement"
+        },
+        {
+          "titulo": "Hoja técnica 03 'RH in-situ testing' (fabricante de recubrimientos, sin fecha): 3 pruebas en los primeros 1000 ft² (93 m²) + 1 por cada 1000 ft² adicionales, espacio acondicionado con el clima final encendido, mayoría de recubrimientos ≤ 75–80 % HR",
+          "url": "https://cdn11.bigcommerce.com/s-iv703ni7hu/content/resources/technical-guidelines/rh-in-situ-testing.pdf"
+        },
+        {
+          "titulo": "NIH Office of Research Facilities – Technical Bulletin 'Vapor Pressure and Flooring Installation' (ene-2021): el límite lo pone el fabricante del piso; probar con el clima operando y la losa aclimatada; cloruro de calcio solo mide cerca de la superficie",
+          "url": "https://www.orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/21TB/Vapor%20Pressure%20and%20Flooring%20Installation%20-January%202021%20Technical%20Bulletin_508.pdf"
+        },
+        {
+          "titulo": "ASTM International – F2170-19a, Standard Test Method for Determining Relative Humidity in Concrete Floor Slabs Using in situ Probes (edición activa en la tienda ASTM, 76 USD)",
+          "url": "https://store.astm.org/standards/f2170"
+        }
+      ]
+    },
+    {
+      "id": "fmt-humedad-firme-piso",
+      "tipo": "formato",
+      "categoria": "Acabados",
+      "titulo": "Prueba de humedad del firme antes de colocar piso vinílico, laminado, madera o epóxico: condiciones, ubicación de sondas, lecturas a 24 h y liberación (ASTM F2170)",
+      "resumen": "Liberación por zona para que ningún piso sensible a humedad se coloque sobre un firme mojado: límite del fabricante por escrito, condiciones del espacio, ubicación y profundidad de cada sonda, lecturas a las 24 h, decisión y firmas del residente, el instalador y el proveedor. Sirve como evidencia si después hay reclamo de garantía.",
+      "agregada": "2026-12-08",
+      "campos": [
+        "Obra",
+        "Zona / nivel / departamento y área (m²)",
+        "Tipo de piso, marca, modelo y adhesivo",
+        "Límite de humedad del fabricante (% HR, ASTM F2170) y documento donde lo dice",
+        "Espesor del firme o losa (cm) y si seca por una o dos caras",
+        "Fecha de colado del firme o losa",
+        "Profundidad de perforación (40 % o 20 % del espesor)",
+        "Medidor y sondas usados (marca, número de serie, fecha de calibración)",
+        "Fecha y hora de colocación de sondas",
+        "Fecha y hora de lectura (24 h o más después)",
+        "Lecturas por sonda: ubicación en croquis, % HR y temperatura",
+        "Lectura más alta y diferencia contra el límite",
+        "Decisión: se instala / se espera y se repite (fecha) / primario o barrera autorizado por el fabricante",
+        "Residente, instalador y proveedor (nombre y firma)"
+      ],
+      "items": [
+        "Ficha técnica del piso y del adhesivo con el límite de humedad por escrito, en la carpeta de la obra",
+        "Espacio cerrado: ventanas, puertas y cubierta terminadas; sin agua de otros trabajos (curado, lavado, pruebas de tubería) en el área",
+        "Clima o ventilación final funcionando y el área en condición de uso antes de probar",
+        "Número de sondas: 3 en los primeros 93 m² y 1 más por cada 93 m² adicionales",
+        "Sondas repartidas: junto a muros exteriores, centro del área, baños y cocinas, zonas sombreadas",
+        "Perforación a la profundidad correcta (40 % del espesor; 20 % si la losa seca por arriba y por abajo), limpia de polvo y con la sonda sellada",
+        "Lectura tomada a las 24 h o más de colocar la sonda, con el mismo medidor para todas",
+        "Medidor de superficie (ASTM F2659) usado solo como revisión previa, nunca como liberación",
+        "Lectura más alta igual o menor al límite del fabricante antes de liberar",
+        "Si se usa primario o barrera contra humedad: producto y límite autorizados por el fabricante del piso por escrito",
+        "Fotografía de cada lectura con su ubicación y fecha",
+        "Liberación firmada por residente e instalador antes de iniciar la colocación"
+      ],
+      "como_usar": [
+        "Llénalo por zona en cuanto el área quede cerrada y con clima o ventilación final, una o dos semanas antes de la fecha de piso del programa, para tener tiempo de esperar si sale húmedo.",
+        "Usa la calculadora 'Humedad del firme antes de piso' para sacar número de sondas, profundidad y margen; dibuja la ubicación de cada sonda en el croquis.",
+        "No liberes con ningún renglón en 'No': si la lectura más alta supera el límite, anota la fecha de la siguiente lectura y avisa al programa.",
+        "Archiva el formato firmado con las fotos en el expediente de entrega: es lo que te pide el fabricante si hay reclamo de garantía."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Floor Covering News, J. Spangler / Wagner Meters (7-abr-2026) – A deep dive into concrete moisture measurement: sonda in situ a 40 % del espesor (20 % si seca por dos caras), lectura a las 24 h, 75 % HR o lo que diga el fabricante",
+          "url": "https://www.fcnews.net/2026/04/a-deep-dive-into-concrete-moisture-measurement"
+        },
+        {
+          "titulo": "Hoja técnica 03 'RH in-situ testing' (fabricante de recubrimientos, sin fecha): 3 pruebas en los primeros 1000 ft² (93 m²) + 1 por cada 1000 ft² adicionales, espacio acondicionado con el clima final encendido, mayoría de recubrimientos ≤ 75–80 % HR",
+          "url": "https://cdn11.bigcommerce.com/s-iv703ni7hu/content/resources/technical-guidelines/rh-in-situ-testing.pdf"
+        },
+        {
+          "titulo": "NIH Office of Research Facilities – Technical Bulletin 'Vapor Pressure and Flooring Installation' (ene-2021): el límite lo pone el fabricante del piso; probar con el clima operando y la losa aclimatada; cloruro de calcio solo mide cerca de la superficie",
+          "url": "https://www.orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/21TB/Vapor%20Pressure%20and%20Flooring%20Installation%20-January%202021%20Technical%20Bulletin_508.pdf"
+        },
+        {
+          "titulo": "ASTM International – F2170-19a, Standard Test Method for Determining Relative Humidity in Concrete Floor Slabs Using in situ Probes (edición activa en la tienda ASTM, 76 USD)",
+          "url": "https://store.astm.org/standards/f2170"
         }
       ]
     }
