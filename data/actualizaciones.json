@@ -1,6 +1,47 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-09",
+      "titulo": "Seguridad: viento de Santa Ana en izajes, plataformas elevadoras y trabajos en altura",
+      "resumen": "Temporada de Santa Ana y frentes fríos. 1) 'Viento en obra: ¿se puede izar este panel…?' lleva el viento a 10 m a la altura de trabajo (ráfaga de 3 s, perfil de Liebherr), lo compara con el límite de la plataforma elevadora (45 km/h en equipos de exterior según EN 280; 0 en los 'solo interior') y calcula el viento permitido para la carga con la regla de EN 13000 / FEM 5.016: la tabla de carga supone 1.2 m² de área de viento por tonelada; un panel de cimbra de 1.5 t y 12 m² tiene 9.6 m²/t, y con una tabla de 40 km/h solo se puede izar hasta 14 km/h. 2) 'Control de viento en la obra' deja por escrito los límites de cada equipo según su manual, las lecturas de anemómetro en altura, el paro y la reanudación; la NOM-009-STPS 7.13 obliga a interrumpir con viento fuerte pero no da número. Mejora: 'Izaje con grúa: ángulo y tensión de eslingas' ahora remite al cálculo de viento antes de izar piezas con mucha área.",
+      "herramientas": [
+        "calc-viento-izaje",
+        "fmt-control-viento",
+        "calc-eslingas-izaje"
+      ],
+      "como_aplicarlo": "1) Hoy busca en el manual de la grúa y en la placa de cada plataforma elevadora su límite de viento y anótalos en el formato; consigue un anemómetro de mano para la obra. 2) Calcula el viento permitido para el próximo izaje de paneles de cimbra, lámina o precolados; si sale menor que la ráfaga pronosticada, prográmalo a primera hora o en piezas más chicas. 3) El próximo día con aviso de Santa Ana llena el formato con lecturas cada hora y registra las horas paradas en bitácora.",
+      "fuentes": [
+        {
+          "titulo": "Liebherr-Werk Ehingen – 'Influence of wind on crane operation' (ed. 10/2025): carga de viento FW = AP · cD · p con p = ½ρv²; cD de placa 1.1 a 2.0; valor de referencia de EN 13000 = 1.2 m² por tonelada; si la carga tiene más área, el viento permitido se reduce con v_tabla × √(1.2·m / (AP·cD)) (ejemplo: 65 t con 280 m² → de 11.2 a 5.9 m/s); toda velocidad es ráfaga de 3 s y crece con la altura (factor 1.181 a 50 m y 1.272 a 100 m respecto a 10 m)",
+          "url": "https://assets-cdn.liebherr.com/assets/api/493d727f-e030-4c6d-8974-21d7678e1a8a/Original"
+        },
+        {
+          "titulo": "FEM 5.016 (European Materials Handling Federation, abr-2017) – Valores estándar de las tablas de carga: 1 m² por tonelada y cw = 1.2; viento permitido = v_tabla × √(1.2·m/(AP·cw)) y nunca mayor que el de la tabla; la ráfaga de 3 s puede ser el doble del viento medio; duplicar el viento cuadruplica la carga",
+          "url": "https://www.fem-eur.com/wp-content/uploads/2016/02/CLE-5016-EN-2017.pdf"
+        },
+        {
+          "titulo": "IPAF – ¿Con qué viento puede trabajar una plataforma elevadora (MEWP)?: máximo de diseño 12.5 m/s (45 km/h) según EN 280, marcado en la máquina; el viento crece con la altura y puede ser 50 % mayor a 20 m; medir con anemómetro; láminas, paneles y tableros actúan como vela; prohibido colgar letreros",
+          "url": "https://www.ipaf.org/en/node/5848"
+        },
+        {
+          "titulo": "IPAF – Wind Rating Guidance (TE-1092): el límite se mide en la canastilla, no en el piso; equipo 'INDOOR ONLY' = 0 m/s y no se usa en edificios en construcción con viento; mallas, porta-paneles y cubiertas pueden restringir el equipo a interior",
+          "url": "https://www.ipaf.org/sites/default/files/2021-12/IPAF%20Wind%20Rating%20Guidance%20%28TE-1092-0620-1-en-US%29.pdf"
+        },
+        {
+          "titulo": "Genie (Terex) – Wind rating requirements: plataformas de tijera clasificadas para 0 o 28 mph (12.5 m/s) bajo normas alineadas a ISO (ANSI A92, CSA B354, EN 280); no aumentar el área de la plataforma ni la carga",
+          "url": "https://www.genielift.com/en/aerialpros/wind-rating-requirements"
+        },
+        {
+          "titulo": "NOM-009-STPS-2011 Trabajos en altura (DOF): 7.13 evitar o interrumpir actividades en altura con lluvia intensa, tormentas eléctricas y vientos fuertes sostenidos; 5.6 interrumpir cuando las condiciones climáticas pongan en riesgo; no fija un número de km/h: manda la especificación del fabricante del equipo",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5188396"
+        },
+        {
+          "titulo": "Florida Building Commission / Universidad de Florida – Best Practices for Hurricane Season Utilization of Tower Cranes (reporte preliminar, 28-feb-2026): los límites de viento son los del fabricante y cambian por modelo y configuración (ej. 72 km/h de operación en una grúa torre Liebherr)",
+          "url": "https://www.floridabuilding.org/fbc/commission/FBC_0426/HRAC/Crane_Interim_Report.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-08",
       "titulo": "Calidad: traslapes de varilla que sí alcanzan y humedad del firme antes de colocar piso",
       "resumen": "Dos fallas de calidad que se ven tarde. 1) 'Traslape y anclaje de varilla' calcula con la ecuación general de ACI 318-19 (25.4.2.4, Ktr = 0) la longitud de anclaje en tensión y el traslape Clase B (1.3 ld) con el número de varilla, f'c, fy, recubrimiento y separación, y compara contra lo medido en obra. Ejemplo verificado: #4, f'c 250, recubrimiento libre 4 cm, separación 15 cm → traslape de 400 mm (31.5 db); la misma #4 en lecho superior de trabe peraltada → 520 mm, y una #8 a 10 cm con 4 cm de recubrimiento → 1,269 mm (50 db): la regla de 40 diámetros se queda corta en varilla gruesa y lechos superiores. ACI 318-25 (2025) cambió sobre todo ganchos y barras con cabeza; el plano estructural siempre manda. 2) 'Humedad del firme antes de piso' y su formato aplican ASTM F2170-19a: 3 sondas en los primeros 93 m² más 1 por cada 93 m², perforación al 40 % del espesor (20 % si seca por dos caras), lectura a 24 h con el clima final funcionando y liberación solo con la lectura más alta dentro del límite del fabricante (75 % HR es lo típico). Mejoras: el checklist 'Columnas, trabes y losas' ahora pide medir traslapes y 'Pisos y recubrimientos cerámicos' pide la prueba de humedad cuando el piso es sensible.",

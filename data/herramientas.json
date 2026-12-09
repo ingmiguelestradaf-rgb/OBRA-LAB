@@ -7628,7 +7628,7 @@
         "Mide la longitud de la pierna y la altura del gancho sobre los puntos de amarre con la eslinga tensada; si el ángulo sale abajo de 30° no se iza: usa eslingas más largas o un balancín.",
         "Captura la WLL de la etiqueta de la eslinga (sin etiqueta legible, la eslinga se retira) y la capacidad de la tabla de la grúa al radio real de la maniobra, no la capacidad nominal de la grúa.",
         "Si la pierna queda sin capacidad restante o la grúa pasa del límite de maniobra crítica, cambia aparejo, acerca la grúa o elabora un plan de izaje por escrito con el operador antes de levantar.",
-        "Acordona el radio de acción, asigna un solo señalero, revisa la distancia a líneas eléctricas con 'Bomba pluma, grúa, retro o andamio junto a cables de CFE' (NOM-031 Tabla 7: 3.10 m hasta 50 kV, contando el alcance de la pluma y el balanceo de la carga) y suspende con lluvia o viento fuerte; indicador: izajes con cálculo previo (meta 100 %) y eslingas retiradas por daño o sin etiqueta por semana."
+        "Acordona el radio de acción, asigna un solo señalero, revisa la distancia a líneas eléctricas con 'Bomba pluma, grúa, retro o andamio junto a cables de CFE' (NOM-031 Tabla 7: 3.10 m hasta 50 kV, contando el alcance de la pluma y el balanceo de la carga) y con viento revisa antes el viento permitido para la pieza con 'Viento en obra: ¿se puede izar este panel…?' (las piezas con mucha área por tonelada, como paneles de cimbra o lámina, se paran mucho antes que el límite de la tabla); indicador: izajes con cálculo previo (meta 100 %) y eslingas retiradas por daño o sin etiqueta por semana."
       ],
       "fuentes": [
         {
@@ -7646,6 +7646,10 @@
         {
           "titulo": "NOM-031-STPS-2011 Construcción – Condiciones de seguridad y salud en el trabajo (DOF): numeral 11.2 y Tabla 6 de taludes, Tabla 7 de distancias a líneas eléctricas",
           "url": "https://dof.gob.mx/normasOficiales/4376/stps/stps.htm"
+        },
+        {
+          "titulo": "Liebherr-Werk Ehingen – 'Influence of wind on crane operation' (ed. 10/2025): carga de viento FW = AP · cD · p con p = ½ρv²; cD de placa 1.1 a 2.0; valor de referencia de EN 13000 = 1.2 m² por tonelada; si la carga tiene más área, el viento permitido se reduce con v_tabla × √(1.2·m / (AP·cD)) (ejemplo: 65 t con 280 m² → de 11.2 a 5.9 m/s); toda velocidad es ráfaga de 3 s y crece con la altura (factor 1.181 a 50 m y 1.272 a 100 m respecto a 10 m)",
+          "url": "https://assets-cdn.liebherr.com/assets/api/493d727f-e030-4c6d-8974-21d7678e1a8a/Original"
         }
       ]
     },
@@ -16401,6 +16405,217 @@
         {
           "titulo": "ASTM International – F2170-19a, Standard Test Method for Determining Relative Humidity in Concrete Floor Slabs Using in situ Probes (edición activa en la tienda ASTM, 76 USD)",
           "url": "https://store.astm.org/standards/f2170"
+        }
+      ]
+    },
+    {
+      "id": "calc-viento-izaje",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Viento en obra: ¿se puede izar este panel o subir la plataforma elevadora hoy? Ráfaga a la altura de trabajo, viento permitido para la carga y fuerza sobre ella (Santa Ana)",
+      "resumen": "La tabla de carga de la grúa supone una carga 'compacta' (1.2 m² de área de viento por tonelada, EN 13000 / FEM 5.016). Un panel de cimbra, una lámina, un muro precolado o un tablero de anuncio tienen 5 a 10 veces más área por tonelada y el viento permitido baja mucho. Esta calculadora toma el viento pronosticado o medido a 10 m, lo lleva a la altura de trabajo (ráfaga de 3 s, perfil de Liebherr ≈ (h/10)^0.10; si capturas viento promedio lo multiplica por 1.4), lo compara con el límite de la plataforma elevadora (12.5 m/s = 45 km/h en equipos de exterior; 0 en los 'solo interior') y calcula el viento permitido para tu carga con v_tabla × √(1.2·m/(A·cw)), la fuerza horizontal del viento sobre la carga (½ρv²·A·cw) y qué % de su peso representa. Ejemplo verificado: ráfaga de 35 km/h a 10 m, trabajo a 30 m → 39 km/h; panel de cimbra de 1.5 t y 12 m² con cw 1.2 → 9.6 m²/t; la tabla permite 40 km/h pero para este panel solo 14 km/h: no se iza; el viento lo empuja con 106 kgf (7 % de su peso). La NOM-009-STPS (7.13) obliga a suspender con viento fuerte pero no da número: manda el manual del fabricante.",
+      "agregada": "2026-12-09",
+      "entradas": [
+        {
+          "id": "v10",
+          "label": "Viento a 10 m de altura: pronóstico (app del clima, aviso del SMN o NWS San Diego) o anemómetro",
+          "unidad": "km/h",
+          "valor": 35
+        },
+        {
+          "id": "raf",
+          "label": "¿Ese dato es ráfaga? 1 = ráfaga / anemómetro en pico; 0 = viento promedio del pronóstico (se multiplica por 1.4)",
+          "unidad": "1/0",
+          "valor": 1
+        },
+        {
+          "id": "h",
+          "label": "Altura de trabajo: canastilla de la plataforma o punta de la pluma con la carga arriba",
+          "unidad": "m",
+          "valor": 30
+        },
+        {
+          "id": "vmewp",
+          "label": "Límite de viento de la plataforma elevadora (placa del equipo; exterior típico 45 km/h, 'solo interior' = 0)",
+          "unidad": "km/h",
+          "valor": 45
+        },
+        {
+          "id": "m",
+          "label": "Peso de la carga a izar (con su aparejo si es grande)",
+          "unidad": "t",
+          "valor": 1.5
+        },
+        {
+          "id": "Ap",
+          "label": "Área de la cara más grande de la carga (largo × alto del panel, lámina, muro, tablero)",
+          "unidad": "m²",
+          "valor": 12
+        },
+        {
+          "id": "cw",
+          "label": "Coeficiente de arrastre cw (placa o panel 1.2 a 2.0; tubo o cilindro 0.6 a 1.0; usa 1.2 si no lo sabes y no es placa curva)",
+          "unidad": "",
+          "valor": 1.2
+        },
+        {
+          "id": "vtab",
+          "label": "Viento máximo de la tabla de carga de la grúa para esa configuración (manual del fabricante; 11.2 m/s = 40 km/h)",
+          "unidad": "km/h",
+          "valor": 40
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Ráfaga estimada a la altura de trabajo",
+          "formula": "v10*(raf>=1?1:1.4)*Math.pow(Math.max(h,10)/10,0.10)",
+          "unidad": "km/h",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Margen de la plataforma elevadora (≤ 0: no se sube; menos de 10 km/h: medir con anemómetro en la canastilla)",
+          "formula": "vmewp-v10*(raf>=1?1:1.4)*Math.pow(Math.max(h,10)/10,0.10)",
+          "unidad": "km/h",
+          "decimales": 0,
+          "semaforo": [
+            10,
+            0
+          ]
+        },
+        {
+          "label": "Área de viento por tonelada de la carga (la tabla supone 1.2 m²/t)",
+          "formula": "Ap*cw/m",
+          "unidad": "m²/t",
+          "decimales": 2
+        },
+        {
+          "label": "Viento máximo permitido para ESTA carga",
+          "formula": "vtab*Math.min(1,Math.sqrt(1.2*m/(Ap*cw)))",
+          "unidad": "km/h",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Margen del izaje (≤ 0: no se iza; menos de 10 km/h: solo con anemómetro en la pluma y vientos de mano)",
+          "formula": "vtab*Math.min(1,Math.sqrt(1.2*m/(Ap*cw)))-v10*(raf>=1?1:1.4)*Math.pow(Math.max(h,10)/10,0.10)",
+          "unidad": "km/h",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            10,
+            0
+          ]
+        },
+        {
+          "label": "Fuerza horizontal del viento sobre la carga a esa altura",
+          "formula": "0.613*Math.pow(v10*(raf>=1?1:1.4)*Math.pow(Math.max(h,10)/10,0.10)/3.6,2)*Ap*cw/9.81",
+          "unidad": "kgf",
+          "decimales": 0
+        },
+        {
+          "label": "Esa fuerza como % del peso de la carga (con más de 5 % la carga gira y jala; controla con vientos de mano)",
+          "formula": "100*0.613*Math.pow(v10*(raf>=1?1:1.4)*Math.pow(Math.max(h,10)/10,0.10)/3.6,2)*Ap*cw/9.81/(m*1000)",
+          "unidad": "%",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "La tarde anterior y a las 7:00 revisa el pronóstico de viento y ráfagas para la obra (con Santa Ana el aviso de viento del NWS San Diego o el SMN); captura la ráfaga a 10 m o el viento promedio con raf = 0.",
+        "Captura la altura real de trabajo y el límite de la placa de la plataforma elevadora; si es 'solo interior' (0 km/h) no se usa en un edificio abierto aunque parezca que no hay viento.",
+        "Para cada izaje con área grande (panel de cimbra, lámina, muro precolado, vidrio, tablero) captura peso, área de la cara mayor y el viento de la tabla de carga del manual de la grúa; si el margen del izaje sale en rojo, no se iza hoy o se cambia la maniobra (paneles más chicos, horario de la mañana con menos viento).",
+        "Antes de iniciar y cada hora, mide con anemómetro de mano en la canastilla o en la pluma (la grúa con anemómetro propio manda); si la lectura pasa el viento permitido, se baja la carga y se para, y se anota en 'Control de viento en la obra'.",
+        "Indicador: izajes de piezas con área grande con cálculo de viento previo (meta 100 %) y paros por viento registrados con lectura de anemómetro, contra 'sustos' de carga girando o plataformas oscilando reportados por mes (meta 0)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Liebherr-Werk Ehingen – 'Influence of wind on crane operation' (ed. 10/2025): carga de viento FW = AP · cD · p con p = ½ρv²; cD de placa 1.1 a 2.0; valor de referencia de EN 13000 = 1.2 m² por tonelada; si la carga tiene más área, el viento permitido se reduce con v_tabla × √(1.2·m / (AP·cD)) (ejemplo: 65 t con 280 m² → de 11.2 a 5.9 m/s); toda velocidad es ráfaga de 3 s y crece con la altura (factor 1.181 a 50 m y 1.272 a 100 m respecto a 10 m)",
+          "url": "https://assets-cdn.liebherr.com/assets/api/493d727f-e030-4c6d-8974-21d7678e1a8a/Original"
+        },
+        {
+          "titulo": "FEM 5.016 (European Materials Handling Federation, abr-2017) – Valores estándar de las tablas de carga: 1 m² por tonelada y cw = 1.2; viento permitido = v_tabla × √(1.2·m/(AP·cw)) y nunca mayor que el de la tabla; la ráfaga de 3 s puede ser el doble del viento medio; duplicar el viento cuadruplica la carga",
+          "url": "https://www.fem-eur.com/wp-content/uploads/2016/02/CLE-5016-EN-2017.pdf"
+        },
+        {
+          "titulo": "IPAF – ¿Con qué viento puede trabajar una plataforma elevadora (MEWP)?: máximo de diseño 12.5 m/s (45 km/h) según EN 280, marcado en la máquina; el viento crece con la altura y puede ser 50 % mayor a 20 m; medir con anemómetro; láminas, paneles y tableros actúan como vela; prohibido colgar letreros",
+          "url": "https://www.ipaf.org/en/node/5848"
+        },
+        {
+          "titulo": "IPAF – Wind Rating Guidance (TE-1092): el límite se mide en la canastilla, no en el piso; equipo 'INDOOR ONLY' = 0 m/s y no se usa en edificios en construcción con viento; mallas, porta-paneles y cubiertas pueden restringir el equipo a interior",
+          "url": "https://www.ipaf.org/sites/default/files/2021-12/IPAF%20Wind%20Rating%20Guidance%20%28TE-1092-0620-1-en-US%29.pdf"
+        },
+        {
+          "titulo": "NOM-009-STPS-2011 Trabajos en altura (DOF): 7.13 evitar o interrumpir actividades en altura con lluvia intensa, tormentas eléctricas y vientos fuertes sostenidos; 5.6 interrumpir cuando las condiciones climáticas pongan en riesgo; no fija un número de km/h: manda la especificación del fabricante del equipo",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5188396"
+        },
+        {
+          "titulo": "Florida Building Commission / Universidad de Florida – Best Practices for Hurricane Season Utilization of Tower Cranes (reporte preliminar, 28-feb-2026): los límites de viento son los del fabricante y cambian por modelo y configuración (ej. 72 km/h de operación en una grúa torre Liebherr)",
+          "url": "https://www.floridabuilding.org/fbc/commission/FBC_0426/HRAC/Crane_Interim_Report.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-control-viento",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Control de viento en la obra: pronóstico, lectura de anemómetro y paro de izajes, plataformas elevadoras, andamios y trabajos en altura (NOM-009-STPS 7.13)",
+      "resumen": "Registro diario para los días de Santa Ana y de frentes fríos (diciembre a marzo en Tijuana). Fija antes de empezar los límites de viento de cada equipo según su manual (grúa, plataforma elevadora, andamio, bomba pluma), deja por escrito quién mide, cada cuánto y con qué anemómetro, y quién decide el paro. La NOM-009-STPS-2011 (7.13) obliga a interrumpir los trabajos en altura con vientos fuertes sostenidos pero no da un número, así que el formato toma el del fabricante y lo deja firmado. Incluye la revisión de lo que el viento tira: láminas, cimbra suelta, lonas y mallas en andamios, tapiales y material en losas. Liga 'Viento en obra: ¿se puede izar este panel…?'.",
+      "agregada": "2026-12-09",
+      "campos": [
+        "Obra, fecha, frente y residente responsable",
+        "Pronóstico del día: viento promedio y ráfaga máxima (km/h), hora pico y fuente (aviso del NWS San Diego, SMN o app del clima)",
+        "Anemómetro: marca, ubicación (azotea, canastilla, pluma) y quién lee",
+        "Límites del día por equipo según manual: grúa (km/h y para cargas con área grande), plataforma elevadora (placa), andamio con malla o lona, bomba pluma",
+        "Lecturas: hora, lugar, km/h medido y quién leyó (mínimo al inicio y cada hora con aviso de viento)",
+        "Izajes de piezas con área grande del día con su viento permitido calculado",
+        "Hora de paro, actividades suspendidas y quién lo ordenó",
+        "Hora de reanudación, lectura que la justificó y revisión hecha antes de reanudar",
+        "Hallazgos con responsable y fecha compromiso",
+        "Firmas: residente, encargado de seguridad, operador de grúa y señalero"
+      ],
+      "items": [
+        "Pronóstico de viento y ráfagas revisado la tarde anterior y a primera hora; aviso de Santa Ana o frente frío comunicado en la plática de 5 minutos",
+        "Límite de viento de cada grúa, plataforma elevadora y bomba pluma tomado de su manual o placa y anotado en este formato (no de memoria)",
+        "Plataformas elevadoras 'solo interior' (0 km/h) identificadas y fuera de zonas expuestas al viento, aunque estén dentro del edificio en construcción",
+        "Anemómetro de mano disponible, con pila, y lecturas a la altura de trabajo (canastilla, azotea o pluma), no a nivel de piso",
+        "Viento permitido calculado para cada izaje de paneles de cimbra, lámina, vidrio, muros precolados o tableros (área grande por tonelada)",
+        "Vientos de mano (cuerdas guía) colocados en cargas de área grande; nadie se coloca bajo la carga ni entre la carga y la estructura",
+        "Nada se fija a la canastilla de la plataforma elevadora que aumente su área: letreros, lonas, tableros o paneles sin autorización del fabricante",
+        "Andamios con malla o lona revisados: amarres al edificio completos y suficientes para el área de viento adicional (ver 'Andamio tubular…'); con viento fuerte se recoge la lona",
+        "Trabajos en altura en bordes, losas y andamios suspendidos interrumpidos con vientos fuertes sostenidos, lluvia intensa o tormenta eléctrica (NOM-009-STPS 7.13 y 5.6)",
+        "Láminas, triplay, cimbra suelta, poliestireno, costales vacíos y basura ligera amarrados, lastrados o retirados de losas, azoteas y bordes antes del viento",
+        "Tapiales, lonas de malla en el perímetro, letreros de obra y señalamiento revisados y bien sujetos; vía pública protegida bajo frentes con material suelto",
+        "Grúa torre en giro libre (veleta) al terminar la jornada con aviso de viento, sin carga en el gancho y según manual; grúa móvil con pluma recogida",
+        "Polvo levantado por el viento controlado con riego en caminos y acopios, y lentes de seguridad en el frente",
+        "Reanudación solo después de lectura de anemómetro dentro del límite y revisión de amarres, andamios, cimbra y material en altura"
+      ],
+      "como_usar": [
+        "Al inicio de la temporada de Santa Ana llena los límites por equipo con el manual de cada uno y pégalos en la caseta y en la cabina de la grúa.",
+        "Los días con aviso de viento abre el formato a las 7:00, anota el pronóstico y la primera lectura de anemómetro en altura, y calcula con 'Viento en obra…' los izajes de piezas grandes del día.",
+        "Lee cada hora; cuando una lectura pase el límite de un equipo, para esa actividad, anota la hora y avisa por radio; recorre losas y bordes para amarrar o bajar material suelto.",
+        "Reanuda solo con una lectura dentro del límite y la revisión de amarres y andamios firmada; súbelo al 'Recorrido de seguridad semanal'.",
+        "Indicador: horas paradas por viento por mes (para justificar el atraso en bitácora) y eventos de material o lámina volando (meta 0)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-009-STPS-2011 Trabajos en altura (DOF): 7.13 evitar o interrumpir actividades en altura con lluvia intensa, tormentas eléctricas y vientos fuertes sostenidos; 5.6 interrumpir cuando las condiciones climáticas pongan en riesgo; no fija un número de km/h: manda la especificación del fabricante del equipo",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5188396"
+        },
+        {
+          "titulo": "IPAF – ¿Con qué viento puede trabajar una plataforma elevadora (MEWP)?: máximo de diseño 12.5 m/s (45 km/h) según EN 280, marcado en la máquina; el viento crece con la altura y puede ser 50 % mayor a 20 m; medir con anemómetro; láminas, paneles y tableros actúan como vela; prohibido colgar letreros",
+          "url": "https://www.ipaf.org/en/node/5848"
+        },
+        {
+          "titulo": "IPAF – Wind Rating Guidance (TE-1092): el límite se mide en la canastilla, no en el piso; equipo 'INDOOR ONLY' = 0 m/s y no se usa en edificios en construcción con viento; mallas, porta-paneles y cubiertas pueden restringir el equipo a interior",
+          "url": "https://www.ipaf.org/sites/default/files/2021-12/IPAF%20Wind%20Rating%20Guidance%20%28TE-1092-0620-1-en-US%29.pdf"
+        },
+        {
+          "titulo": "Liebherr-Werk Ehingen – 'Influence of wind on crane operation' (ed. 10/2025): carga de viento FW = AP · cD · p con p = ½ρv²; cD de placa 1.1 a 2.0; valor de referencia de EN 13000 = 1.2 m² por tonelada; si la carga tiene más área, el viento permitido se reduce con v_tabla × √(1.2·m / (AP·cD)) (ejemplo: 65 t con 280 m² → de 11.2 a 5.9 m/s); toda velocidad es ráfaga de 3 s y crece con la altura (factor 1.181 a 50 m y 1.272 a 100 m respecto a 10 m)",
+          "url": "https://assets-cdn.liebherr.com/assets/api/493d727f-e030-4c6d-8974-21d7678e1a8a/Original"
+        },
+        {
+          "titulo": "Genie (Terex) – Wind rating requirements: plataformas de tijera clasificadas para 0 o 28 mph (12.5 m/s) bajo normas alineadas a ISO (ANSI A92, CSA B354, EN 280); no aumentar el área de la plataforma ni la carga",
+          "url": "https://www.genielift.com/en/aerialpros/wind-rating-requirements"
         }
       ]
     }
