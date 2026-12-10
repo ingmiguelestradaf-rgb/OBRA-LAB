@@ -1,6 +1,49 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-10",
+      "titulo": "Costos: insumos en dólares y material importado con los aranceles 2026 (país sin tratado contra origen T-MEC)",
+      "resumen": "Con el dólar cerca de 19.76 (FIX del 9-dic-2026) y los aranceles de 5 a 50 % a países sin tratado vigentes desde el 1-ene-2026 (ajustados a 5–35 % en 185 fracciones el 23-abr-2026), en Tijuana pega directo a cancelería, HVAC, elevadores y acero. 1) 'Insumo cotizado en dólares' mide la desviación contra presupuesto, el margen que queda y el tipo de cambio que lo deja en cero, y dice si conviene comprar hoy los dólares del saldo: en el ejemplo, US$45,000 presupuestados a 18.50 cuestan $73,350 de más con saldo a 20.50 y el margen baja de 16.8 % a 9.4 %. 2) 'Material importado puesto en obra' suma arancel, DTA (8 al millar), agente aduanal, cruce y el costo financiero del IVA de importación, y compara contra la cotización nacional y contra el mismo material originario T-MEC: en el ejemplo, sin prueba de origen se pagan ≈ $147,000 de más. 3) 'Pedido en dólares o importado' es la lista para revisar antes de soltar el anticipo. Mejora: el 'Cuadro comparativo de cotizaciones' ahora pide moneda, tipo de cambio y país de fabricación. Las tasas arancelarias por fracción no se verificaron una por una: confírmalas con tu agente aduanal en la Tarifa vigente.",
+      "herramientas": [
+        "calc-insumo-dolares",
+        "calc-costo-importacion",
+        "fmt-pedido-dolares-importado",
+        "fmt-cuadro-comparativo-cotizaciones",
+        "calc-costo-puesto-obra"
+      ],
+      "como_aplicarlo": "1) Hoy saca la lista de partidas cotizadas en dólares que faltan por pagar y corre la calculadora con un tipo de cambio de estrés; marca las que queden en amarillo o rojo. 2) Para cualquier material que vaya a cruzar la frontera esta semana, pide al proveedor el país de fabricación y la certificación de origen T-MEC, y al agente aduanal la fracción y la tasa por escrito. 3) No sueltes ningún anticipo en dólares sin el formato de pedido firmado.",
+      "fuentes": [
+        {
+          "titulo": "EY México – Nuevos aranceles de importación (2-ene-2026): decreto publicado en el DOF el 29-dic-2025, vigente desde el 1-ene-2026 sin reglas de transición; no aplica a mercancía originaria de un país con tratado si hay prueba de origen válida y se declara en el pedimento (identificador TL); IMMEX solo difiere el arancel, no lo exenta",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/nuevos-aranceles-importacion"
+        },
+        {
+          "titulo": "UnoTV – Así se aplicarán los aranceles a países sin tratado (29-dic-2025): tasas de 5 a 50 % en más de 1,400 fracciones; aceros, tubos, chapas y clavos, puertas y vidrio 35 % en la lista publicada; algunas fracciones de laminados, varillas, perfiles y tubos llegan a 50 %",
+          "url": "https://www.unotv.com/negocios/asi-se-aplicaran-los-aranceles-a-paises-sin-tratados-de-libre-comercio-con-mexico-en-2026/"
+        },
+        {
+          "titulo": "IDC Online – Segunda reforma arancelaria (24-abr-2026): decreto del DOF del 23-abr-2026 modifica 185 fracciones (acero, manufacturas de aluminio, material eléctrico, entre otras) con tasas de 5 a 35 % y exenta vía PROSEC ciertas fracciones de acero solo para empresas productoras",
+          "url": "https://idconline.mx/comercio-exterior/2026/04/24/segunda-reforma-arancelaria-el-impacto-de-la-reduccion-en-prosec"
+        },
+        {
+          "titulo": "Ley Federal de Derechos, art. 49 (texto compilado en mLey; la página advierte que no certifica vigencia): DTA de 8 al millar sobre el valor en importación definitiva; cuota de $461.61 por operación en exentas y otros casos",
+          "url": "https://mley.mx/LFD/articulo/49/"
+        },
+        {
+          "titulo": "Banco de México – Tipo de cambio FIX (consulta oficial diaria; el FIX se publica en el DOF el día hábil siguiente y es el que sirve para pagar en pesos obligaciones en dólares)",
+          "url": "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html"
+        },
+        {
+          "titulo": "El Comercio – Precio del dólar 9-dic-2026: FIX de Banxico 19.7590 y cierre de 19.77 pesos por dólar (en la semana osciló aprox. entre 19.61 y 19.92; confirma el dato del día en Banxico)",
+          "url": "https://elcomercio.pe/mag/respuestas/mx/precio-del-dolar-en-mexico-hoy-miercoles-9-de-diciembre-de-2026-tipo-de-cambio-usd-a-mxn-cuanto-vale-y-cotizacion-de-banxico-fix-nnda-nnrt-noticia/"
+        },
+        {
+          "titulo": "CMIC / CEICO – Variación de precios de materiales (12-feb-2026, ene-2025 a ene-2026 con datos INEGI): inflación de la construcción 3.95 %; edificación residencial 4.59 %; alambres y cables con aislamiento 17.16 %; tubos de cobre 8.66 %; bloques y tabiques de concreto 7.45 %",
+          "url": "https://www.cmic.org.mx/ceico/registros/carrusel/portadas/CEICO_Informe_Febrero_2026_Variacion_precio_materiales2.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-09",
       "titulo": "Seguridad: viento de Santa Ana en izajes, plataformas elevadoras y trabajos en altura",
       "resumen": "Temporada de Santa Ana y frentes fríos. 1) 'Viento en obra: ¿se puede izar este panel…?' lleva el viento a 10 m a la altura de trabajo (ráfaga de 3 s, perfil de Liebherr), lo compara con el límite de la plataforma elevadora (45 km/h en equipos de exterior según EN 280; 0 en los 'solo interior') y calcula el viento permitido para la carga con la regla de EN 13000 / FEM 5.016: la tabla de carga supone 1.2 m² de área de viento por tonelada; un panel de cimbra de 1.5 t y 12 m² tiene 9.6 m²/t, y con una tabla de 40 km/h solo se puede izar hasta 14 km/h. 2) 'Control de viento en la obra' deja por escrito los límites de cada equipo según su manual, las lecturas de anemómetro en altura, el paro y la reanudación; la NOM-009-STPS 7.13 obliga a interrumpir con viento fuerte pero no da número. Mejora: 'Izaje con grúa: ángulo y tensión de eslingas' ahora remite al cálculo de viento antes de izar piezas con mucha área.",

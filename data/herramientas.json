@@ -13484,6 +13484,7 @@
         "Especificación mínima: norma o calidad (ej. varilla NOM-251-SE-2025 y NMX-B-506, cemento con designación NMX-C-414, block con resistencia mínima, concreto f'c, revenimiento y TMA)",
         "Proveedor 1 / 2 / 3: razón social, RFC, contacto, domicilio fiscal (¿dentro de la región fronteriza norte?)",
         "Precio unitario sin IVA y unidad de la cotización (convertida a la unidad del catálogo)",
+        "Moneda de la cotización (MXN / USD), tipo de cambio usado para comparar y país de fabricación si es importado",
         "Qué incluye: flete, descarga o maniobra, bombeo, horas de espera, armado, retiro de sobrantes",
         "Unidades por viaje / costo de flete por viaje si va aparte",
         "Merma o rechazo esperado (%) según historial con el proveedor",
@@ -13501,6 +13502,7 @@
         "Hay al menos 3 cotizaciones por escrito (correo o PDF) o se justifica por qué no (proveedor único, urgencia)",
         "Todas cotizan la misma especificación, cantidad y unidad (sin 'similar' ni 'equivalente' sin aprobación)",
         "Precios comparados sin IVA y convertidos a la misma unidad del catálogo",
+        "Cotizaciones en dólares o de material importado: se convirtieron con el mismo tipo de cambio, se revisó el país de fabricación y el arancel 2026, y se llenó el formato de pedido en dólares o importado",
         "Se sumó flete, descarga y maniobra a las que no los incluyen",
         "Se aplicó la merma o rechazo histórico de cada proveedor",
         "Se valoró anticipo y crédito con el costo del dinero de la empresa",
@@ -16616,6 +16618,395 @@
         {
           "titulo": "Genie (Terex) – Wind rating requirements: plataformas de tijera clasificadas para 0 o 28 mph (12.5 m/s) bajo normas alineadas a ISO (ANSI A92, CSA B354, EN 280); no aumentar el área de la plataforma ni la carga",
           "url": "https://www.genielift.com/en/aerialpros/wind-rating-requirements"
+        }
+      ]
+    },
+    {
+      "id": "calc-insumo-dolares",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Insumo cotizado en dólares (cancelería, HVAC, elevador, acero de San Diego): cuánto te pega el tipo de cambio entre el presupuesto y el pago, a qué tipo de cambio pierdes todo el margen y si conviene comprar los dólares hoy",
+      "resumen": "En Tijuana muchas partidas se cotizan en dólares y el contrato con el cliente está en pesos. Captura el monto en USD, el tipo de cambio con el que presupuestaste, el FIX de hoy, el tipo de cambio que esperas al pagar el saldo y el anticipo. Te da la desviación contra presupuesto hoy y en el escenario, el margen que le queda al concepto, el tipo de cambio que te deja en cero y cuánto te cuesta comprar hoy los dólares del saldo (costo del dinero) contra la pérdida que te evitas. Ejemplo: US$45,000 presupuestados a 18.50 (=$832,500) y vendidos al cliente en $1,000,000; FIX hoy 19.76 (≈ FIX del 9-dic-2026); 50 % de anticipo hoy y saldo en 3 meses a 20.50 → costo $905,850, $73,350 sobre presupuesto y el margen baja de 16.8 % a 9.4 %. Comprar hoy los US$22,500 del saldo cuesta ≈ $20,007 de financiamiento (1.5 % mensual) y evita $16,650: solo conviene si esperas un tipo de cambio arriba de 20.65.",
+      "agregada": "2026-12-10",
+      "entradas": [
+        {
+          "id": "U",
+          "label": "Monto del insumo o subcontrato en dólares (sin IVA)",
+          "unidad": "USD",
+          "valor": 45000
+        },
+        {
+          "id": "TCp",
+          "label": "Tipo de cambio con el que se presupuestó",
+          "unidad": "$/USD",
+          "valor": 18.5
+        },
+        {
+          "id": "TCh",
+          "label": "Tipo de cambio de hoy (FIX de Banxico o el de tu banco)",
+          "unidad": "$/USD",
+          "valor": 19.76
+        },
+        {
+          "id": "TCe",
+          "label": "Tipo de cambio que esperas (o de estrés) el día que pagues el saldo",
+          "unidad": "$/USD",
+          "valor": 20.5
+        },
+        {
+          "id": "An",
+          "label": "Anticipo que pagas hoy en dólares",
+          "unidad": "%",
+          "valor": 50
+        },
+        {
+          "id": "Vc",
+          "label": "Lo que cobras al cliente por ese concepto, en pesos (sin IVA)",
+          "unidad": "$",
+          "valor": 1000000
+        },
+        {
+          "id": "i",
+          "label": "Costo del dinero de la empresa",
+          "unidad": "% mensual",
+          "valor": 1.5
+        },
+        {
+          "id": "m",
+          "label": "Meses entre hoy y el pago del saldo",
+          "unidad": "meses",
+          "valor": 3
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Costo presupuestado en pesos",
+          "formula": "U*TCp",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo con el tipo de cambio de hoy",
+          "formula": "U*TCh",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Desviación contra presupuesto hoy",
+          "formula": "U*(TCh-TCp)",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo en el escenario (anticipo a TC de hoy + saldo a TC esperado)",
+          "formula": "U*(An/100*TCh+(1-An/100)*TCe)",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Desviación contra presupuesto en el escenario",
+          "formula": "U*(An/100*TCh+(1-An/100)*TCe)-U*TCp",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Margen presupuestado del concepto",
+          "formula": "(Vc-U*TCp)/Vc*100",
+          "unidad": "%",
+          "decimales": 1
+        },
+        {
+          "label": "Margen que queda en el escenario (verde ≥ 10 %, amarillo ≥ 5 %)",
+          "formula": "(Vc-U*(An/100*TCh+(1-An/100)*TCe))/Vc*100",
+          "unidad": "%",
+          "decimales": 1,
+          "destacar": true,
+          "semaforo": [
+            10,
+            5
+          ]
+        },
+        {
+          "label": "Tipo de cambio del saldo con el que el margen llega a cero",
+          "formula": "An>=100 ? 0 : (Vc/U-An/100*TCh)/(1-An/100)",
+          "unidad": "$/USD",
+          "decimales": 2
+        },
+        {
+          "label": "Costo de comprar hoy los dólares del saldo (financiamiento hasta el pago)",
+          "formula": "U*(1-An/100)*TCh*i/100*m",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Pérdida que te evitas si el tipo de cambio llega al esperado",
+          "formula": "U*(1-An/100)*(TCe-TCh)",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Tipo de cambio arriba del cual conviene comprar hoy los dólares",
+          "formula": "TCh*(1+i/100*m)",
+          "unidad": "$/USD",
+          "decimales": 2
+        }
+      ],
+      "como_usar": [
+        "Junta las partidas cotizadas en dólares (cancelería, aire acondicionado, elevador, acero estructural, equipos) con el tipo de cambio que usaste en el presupuesto y lo que cobras al cliente por cada una.",
+        "Captura el FIX del día (banxico.org.mx) o el tipo de cambio que te da tu banco para comprar, y un tipo de cambio de estrés para el pago del saldo (por ejemplo, el más alto de los últimos 12 meses).",
+        "Revisa el margen en el escenario: si queda en amarillo o rojo, negocia con el proveedor el precio en pesos o un tipo de cambio fijo, o adelanta el pago si te dan descuento.",
+        "Compara el costo de comprar hoy los dólares contra la pérdida evitada; si tu tipo de cambio esperado no pasa del 'tipo de cambio arriba del cual conviene', no inmovilices el dinero (pregunta a tu banco por una cobertura o forward como alternativa).",
+        "Si el contrato con el cliente lo permite, documenta la diferencia cambiaria con el formato de pedido en dólares e importado y llévala al cierre mensual de costos."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Banco de México – Tipo de cambio FIX (consulta oficial diaria; el FIX se publica en el DOF el día hábil siguiente y es el que sirve para pagar en pesos obligaciones en dólares)",
+          "url": "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html"
+        },
+        {
+          "titulo": "El Comercio – Precio del dólar 9-dic-2026: FIX de Banxico 19.7590 y cierre de 19.77 pesos por dólar (en la semana osciló aprox. entre 19.61 y 19.92; confirma el dato del día en Banxico)",
+          "url": "https://elcomercio.pe/mag/respuestas/mx/precio-del-dolar-en-mexico-hoy-miercoles-9-de-diciembre-de-2026-tipo-de-cambio-usd-a-mxn-cuanto-vale-y-cotizacion-de-banxico-fix-nnda-nnrt-noticia/"
+        },
+        {
+          "titulo": "CMIC / CEICO – Variación de precios de materiales (12-feb-2026, ene-2025 a ene-2026 con datos INEGI): inflación de la construcción 3.95 %; edificación residencial 4.59 %; alambres y cables con aislamiento 17.16 %; tubos de cobre 8.66 %; bloques y tabiques de concreto 7.45 %",
+          "url": "https://www.cmic.org.mx/ceico/registros/carrusel/portadas/CEICO_Informe_Febrero_2026_Variacion_precio_materiales2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-costo-importacion",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Material importado puesto en obra con aranceles 2026: país sin tratado (hasta 35–50 %) contra origen T-MEC (0 %), DTA, agente aduanal y flete de cruce, comparado con la cotización nacional",
+      "resumen": "Desde el 1-ene-2026 México cobra aranceles de 5 a 50 % a más de 1,400 fracciones de países sin tratado (acero, tubos, clavos, puertas y vidrio aparecen en 35 %; la reforma del 23-abr-2026 ajustó 185 fracciones a 5–35 %). Comprar en San Diego no basta: el arancel depende de dónde se fabricó el material y de que tengas prueba de origen T-MEC. Captura factura en USD, flete a la frontera, tipo de cambio, tasa arancelaria de la fracción, DTA (8 al millar), honorarios y maniobras del agente aduanal y flete de cruce; te da el costo puesto en obra con el costo financiero del IVA de importación, la diferencia contra la cotización nacional, el mismo cálculo si el material es originario T-MEC y el tipo de cambio en que importar y comprar aquí empatan. Ejemplo (precios de ejemplo, no de mercado): perfiles de US$20,000 + US$1,200 de flete, TC 19.76, arancel 35 % → $585,748 puesto en obra contra $480,000 nacional (+$105,748); si son originarios T-MEC → $438,777 (−$41,223).",
+      "agregada": "2026-12-10",
+      "entradas": [
+        {
+          "id": "V",
+          "label": "Valor de la factura del proveedor (sin impuestos)",
+          "unidad": "USD",
+          "valor": 20000
+        },
+        {
+          "id": "Fl",
+          "label": "Flete y seguro hasta la aduana (si no vienen en la factura)",
+          "unidad": "USD",
+          "valor": 1200
+        },
+        {
+          "id": "TC",
+          "label": "Tipo de cambio (el que publica el DOF para el día del pedimento)",
+          "unidad": "$/USD",
+          "valor": 19.76
+        },
+        {
+          "id": "ar",
+          "label": "Arancel (IGI) de la fracción arancelaria para ese origen (0 si es originario T-MEC con prueba de origen)",
+          "unidad": "%",
+          "valor": 35
+        },
+        {
+          "id": "dta",
+          "label": "DTA (8 al millar en importación definitiva)",
+          "unidad": "al millar",
+          "valor": 8
+        },
+        {
+          "id": "Hag",
+          "label": "Honorarios del agente aduanal, prevalidación, maniobras y almacenaje",
+          "unidad": "$",
+          "valor": 9500
+        },
+        {
+          "id": "Fc",
+          "label": "Flete de cruce y de la aduana a la obra",
+          "unidad": "$",
+          "valor": 6000
+        },
+        {
+          "id": "iva",
+          "label": "IVA de importación (confirma la tasa con tu agente aduanal)",
+          "unidad": "%",
+          "valor": 16
+        },
+        {
+          "id": "i",
+          "label": "Costo del dinero de la empresa",
+          "unidad": "% mensual",
+          "valor": 1.5
+        },
+        {
+          "id": "mi",
+          "label": "Meses para acreditar o recuperar el IVA de importación",
+          "unidad": "meses",
+          "valor": 1
+        },
+        {
+          "id": "N",
+          "label": "Cotización nacional del mismo material puesta en obra (sin IVA)",
+          "unidad": "$",
+          "valor": 480000
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Valor en aduana",
+          "formula": "(V+Fl)*TC",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Arancel (IGI)",
+          "formula": "(V+Fl)*TC*ar/100",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "DTA",
+          "formula": "(V+Fl)*TC*dta/1000",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "IVA de importación que desembolsas (recuperable)",
+          "formula": "(V+Fl)*TC*(1+ar/100+dta/1000)*iva/100",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo importado puesto en obra (sin IVA, con costo financiero del IVA)",
+          "formula": "(V+Fl)*TC*(1+ar/100+dta/1000)*(1+iva/100*i/100*mi)+Hag+Fc",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Diferencia contra la cotización nacional (+ = importar sale más caro)",
+          "formula": "(V+Fl)*TC*(1+ar/100+dta/1000)*(1+iva/100*i/100*mi)+Hag+Fc-N",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Ahorro o sobrecosto de importar contra nacional (verde ≥ 5 % de ahorro, amarillo ≥ 0)",
+          "formula": "(N-((V+Fl)*TC*(1+ar/100+dta/1000)*(1+iva/100*i/100*mi)+Hag+Fc))/N*100",
+          "unidad": "%",
+          "decimales": 1,
+          "semaforo": [
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Mismo material originario T-MEC (arancel 0) puesto en obra",
+          "formula": "(V+Fl)*TC*(1+dta/1000)*(1+iva/100*i/100*mi)+Hag+Fc",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Lo que cuesta no tener prueba de origen (diferencia por arancel)",
+          "formula": "(V+Fl)*TC*ar/100*(1+iva/100*i/100*mi)",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Tipo de cambio en el que importar y comprar nacional empatan",
+          "formula": "(N-Hag-Fc)/((V+Fl)*(1+ar/100+dta/1000)*(1+iva/100*i/100*mi))",
+          "unidad": "$/USD",
+          "decimales": 2
+        }
+      ],
+      "como_usar": [
+        "Pide al proveedor extranjero la factura proforma con país de fabricación (no de venta) y, si es de EUA, Canadá o México, si emite certificación de origen T-MEC; pide a tu agente aduanal la fracción arancelaria y la tasa vigente para ese origen.",
+        "Captura factura, flete, tipo de cambio del DOF, arancel, honorarios y fletes de cruce; usa la misma cantidad y especificación que la cotización nacional (puesta en obra, sin IVA).",
+        "Lee la diferencia: si importar ahorra menos de 5 %, no compensa el riesgo de retraso en aduana y de tipo de cambio; compra nacional.",
+        "Revisa la línea 'lo que cuesta no tener prueba de origen': si es grande, condiciona el pedido a recibir la certificación de origen antes de embarcar.",
+        "Usa el tipo de cambio de empate para decidir hasta cuándo sostienes la decisión; si el dólar lo rebasa antes del pedimento, vuelve a comparar."
+      ],
+      "fuentes": [
+        {
+          "titulo": "EY México – Nuevos aranceles de importación (2-ene-2026): decreto publicado en el DOF el 29-dic-2025, vigente desde el 1-ene-2026 sin reglas de transición; no aplica a mercancía originaria de un país con tratado si hay prueba de origen válida y se declara en el pedimento (identificador TL); IMMEX solo difiere el arancel, no lo exenta",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/nuevos-aranceles-importacion"
+        },
+        {
+          "titulo": "UnoTV – Así se aplicarán los aranceles a países sin tratado (29-dic-2025): tasas de 5 a 50 % en más de 1,400 fracciones; aceros, tubos, chapas y clavos, puertas y vidrio 35 % en la lista publicada; algunas fracciones de laminados, varillas, perfiles y tubos llegan a 50 %",
+          "url": "https://www.unotv.com/negocios/asi-se-aplicaran-los-aranceles-a-paises-sin-tratados-de-libre-comercio-con-mexico-en-2026/"
+        },
+        {
+          "titulo": "IDC Online – Segunda reforma arancelaria (24-abr-2026): decreto del DOF del 23-abr-2026 modifica 185 fracciones (acero, manufacturas de aluminio, material eléctrico, entre otras) con tasas de 5 a 35 % y exenta vía PROSEC ciertas fracciones de acero solo para empresas productoras",
+          "url": "https://idconline.mx/comercio-exterior/2026/04/24/segunda-reforma-arancelaria-el-impacto-de-la-reduccion-en-prosec"
+        },
+        {
+          "titulo": "Cámara de Diputados – Tarifa de la LIGIE con la reforma del 23-abr-2026 (consulta aquí la tasa vigente de la fracción arancelaria de tu material)",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/ligie_2022/LIGIE_2022_tarifa15_23abr26.pdf"
+        },
+        {
+          "titulo": "Ley Federal de Derechos, art. 49 (texto compilado en mLey; la página advierte que no certifica vigencia): DTA de 8 al millar sobre el valor en importación definitiva; cuota de $461.61 por operación en exentas y otros casos",
+          "url": "https://mley.mx/LFD/articulo/49/"
+        },
+        {
+          "titulo": "Banco de México – Tipo de cambio FIX (consulta oficial diaria; el FIX se publica en el DOF el día hábil siguiente y es el que sirve para pagar en pesos obligaciones en dólares)",
+          "url": "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html"
+        }
+      ]
+    },
+    {
+      "id": "fmt-pedido-dolares-importado",
+      "tipo": "formato",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Pedido de insumo en dólares o importado: tipo de cambio pactado, país de fabricación y prueba de origen T-MEC, fracción arancelaria y pedimento antes de pagar el anticipo",
+      "resumen": "Lista para revisar antes de soltar el anticipo de un insumo cotizado en dólares o que cruza la frontera: con qué tipo de cambio se paga (FIX del DOF, el del banco o fijo), quién absorbe la variación, de dónde viene realmente el material, si trae certificación de origen T-MEC, qué fracción y arancel 2026 le tocan, quién es el importador y cómo llega a obra con pedimento y factura que soporten la estimación y la deducción.",
+      "agregada": "2026-12-10",
+      "campos": [
+        "Obra / partida / concepto del catálogo / cantidad y unidad",
+        "Proveedor: razón social, país, contacto; ¿vende en dólares desde México o desde el extranjero?",
+        "Monto en USD sin impuestos / anticipo % / fecha de pago del saldo",
+        "Tipo de cambio presupuestado / FIX del día del pedido / tipo de cambio pactado para el pago (FIX DOF del día anterior, el del banco o fijo)",
+        "Margen del concepto en el escenario de estrés (calculadora 'Insumo cotizado en dólares')",
+        "País de fabricación del material (no el país donde se compra) y certificación de origen T-MEC (sí / no / en trámite)",
+        "Fracción arancelaria (8 dígitos) y tasa de arancel vigente para ese origen según el agente aduanal",
+        "Importador de registro (el proveedor, el agente o la constructora) e Incoterm (EXW, FCA, DAP, DDP)",
+        "Agente aduanal: nombre, patente, cotización de honorarios y tiempo de despacho",
+        "Costo importado puesto en obra y diferencia contra la cotización nacional (calculadora 'Material importado puesto en obra')",
+        "Fecha requerida en obra y holgura para cruce y revisión aduanera",
+        "Elaboró (compras) / Revisó (superintendente) / Autorizó (gerente o cliente)"
+      ],
+      "items": [
+        "La cotización dice en qué moneda se factura y con qué tipo de cambio se paga si se liquida en pesos (sin esa cláusula, una deuda en dólares pagadera en México se liquida en pesos al tipo de cambio que publica el Banco de México en el DOF)",
+        "Quedó escrito quién absorbe la variación cambiaria entre el pedido y el pago (proveedor, constructora o cliente) y el contrato con el cliente lo permite",
+        "El margen del concepto sigue en verde con un tipo de cambio de estrés; si no, se negoció precio en pesos, tipo de cambio fijo o pago anticipado",
+        "Se confirmó el país de fabricación (no solo el de venta): material chino o de otro país sin tratado comprado en EUA paga el arancel de 2026",
+        "Si es de EUA o Canadá, el proveedor entrega certificación de origen T-MEC antes de embarcar y el agente la declara en el pedimento",
+        "El agente aduanal dio por escrito la fracción arancelaria, la tasa vigente (revisada con la reforma del 23-abr-2026), DTA, IVA y si el material pide NOM o permiso (ej. varilla con NOM, material eléctrico)",
+        "El costo importado puesto en obra ahorra al menos 5 % contra la cotización nacional o se justificó la compra (especificación sin equivalente nacional, tiempo de entrega)",
+        "El Incoterm deja claro quién paga flete, seguro, cruce y maniobras y quién corre el riesgo hasta la obra",
+        "Se pidió copia del pedimento y la factura con los datos de la constructora para soportar el costo, el IVA acreditable y la estimación",
+        "El anticipo se paga solo con cotización firmada, fecha de entrega y, en montos altos, con garantía o pago contra documentos",
+        "La diferencia cambiaria o arancelaria real se registró en el cierre mensual de costos de la partida"
+      ],
+      "como_usar": [
+        "Llénalo con compras cada vez que una cotización venga en dólares o el material cruce la frontera, antes de autorizar el anticipo.",
+        "Corre las dos calculadoras ('Insumo cotizado en dólares' y 'Material importado puesto en obra') y anota sus resultados en los campos del formato.",
+        "Manda al agente aduanal la factura proforma con país de fabricación y pídele por escrito fracción, tasa y requisitos; no pagues hasta tener esa respuesta.",
+        "Firma con superintendente y gerente; archívalo con la orden de compra, la certificación de origen y el pedimento para la estimación y el cierre de costos."
+      ],
+      "fuentes": [
+        {
+          "titulo": "EY México – Nuevos aranceles de importación (2-ene-2026): decreto publicado en el DOF el 29-dic-2025, vigente desde el 1-ene-2026 sin reglas de transición; no aplica a mercancía originaria de un país con tratado si hay prueba de origen válida y se declara en el pedimento (identificador TL); IMMEX solo difiere el arancel, no lo exenta",
+          "url": "https://www.ey.com/es_mx/technical/tax/boletines-fiscales/nuevos-aranceles-importacion"
+        },
+        {
+          "titulo": "UnoTV – Así se aplicarán los aranceles a países sin tratado (29-dic-2025): tasas de 5 a 50 % en más de 1,400 fracciones; aceros, tubos, chapas y clavos, puertas y vidrio 35 % en la lista publicada; algunas fracciones de laminados, varillas, perfiles y tubos llegan a 50 %",
+          "url": "https://www.unotv.com/negocios/asi-se-aplicaran-los-aranceles-a-paises-sin-tratados-de-libre-comercio-con-mexico-en-2026/"
+        },
+        {
+          "titulo": "IDC Online – Segunda reforma arancelaria (24-abr-2026): decreto del DOF del 23-abr-2026 modifica 185 fracciones (acero, manufacturas de aluminio, material eléctrico, entre otras) con tasas de 5 a 35 % y exenta vía PROSEC ciertas fracciones de acero solo para empresas productoras",
+          "url": "https://idconline.mx/comercio-exterior/2026/04/24/segunda-reforma-arancelaria-el-impacto-de-la-reduccion-en-prosec"
+        },
+        {
+          "titulo": "Banco de México – Tipo de cambio FIX (consulta oficial diaria; el FIX se publica en el DOF el día hábil siguiente y es el que sirve para pagar en pesos obligaciones en dólares)",
+          "url": "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html"
         }
       ]
     }
