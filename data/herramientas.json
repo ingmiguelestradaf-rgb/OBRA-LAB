@@ -11007,13 +11007,15 @@
         "Las fotos se subieron el mismo día a la carpeta de la estimación correspondiente, sin editar ni recortar el sello",
         "La foto se cita en el generador o en la nota de bitácora con su nombre de archivo",
         "Las fotos de condiciones no imputables (lluvia, falta de frente, cambios del cliente) se guardan aparte para el análisis de impacto en el programa",
-        "Se conserva el archivo original con sus metadatos (no se mandan solo por mensajería que los borra)"
+        "Se conserva el archivo original con sus metadatos (no se mandan solo por mensajería que los borra)",
+        "Fotos del día subidas a la carpeta de la obra el mismo día (no solo guardadas en el teléfono)"
       ],
       "como_usar": [
         "Instala Open Camera en los teléfonos Android de residentes y cabos (gratis, código abierto) y activa en sus ajustes el sello de fecha, hora y coordenadas en la foto (y el geoetiquetado); en iPhone usa una app de cámara con sello y verifica que no recorte la imagen.",
         "Crea en la nube una carpeta por estimación con subcarpetas por concepto, y comparte la regla de nombre de archivo en la junta diaria.",
         "Cada tarde el residente llena este formato por concepto estimable: revisa sello, referencia de eje, escala y las tres etapas; lo que falte se toma al día siguiente antes de que se tape.",
         "Al integrar la estimación liga cada foto al generador y a la nota de bitácora; exporta el CSV del formato como índice fotográfico.",
+        "Si las fotos no se suben el mismo día por falta de datos, corre '¿Cuántos datos gasta tu obra al mes?' y, si hace falta internet en la caseta, configura la subida automática solo con Wi-Fi (formato 'Internet y respaldo de evidencias en la caseta').",
         "Indicador: conceptos rechazados u observados por falta de evidencia por estimación y días de retraso en su autorización; meta 0 observaciones por evidencia en 2 estimaciones."
       ],
       "fuentes": [
@@ -17007,6 +17009,263 @@
         {
           "titulo": "Banco de México – Tipo de cambio FIX (consulta oficial diaria; el FIX se publica en el DOF el día hábil siguiente y es el que sirve para pagar en pesos obligaciones en dólares)",
           "url": "https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html"
+        }
+      ]
+    },
+    {
+      "id": "calc-datos-obra",
+      "tipo": "calculadora",
+      "categoria": "Herramientas digitales",
+      "titulo": "¿Cuántos datos gasta tu obra al mes? Fotos, videos, recorridos 360°, dron y juntas en línea contra el plan del celular, e internet en la caseta (costo por GB y horas de subida)",
+      "resumen": "Las herramientas digitales (evidencia fotográfica, recorridos 360°, dron, time-lapse, minutas con IA, planos en la nube) fallan en obra por una razón simple: el residente se queda sin datos a media quincena y la evidencia se queda en el teléfono. Con lo que realmente toma cada persona al día, esta calculadora da los GB al mes de la obra, cuánto consume cada residente contra los GB a velocidad completa de su plan (los planes 'ilimitados' bajan la velocidad después de 10 a 200 GB según la compañía), el costo por GB y por usuario de poner internet en la caseta, y cuántas horas al mes se van subiendo archivos con la velocidad que mediste. MB por foto y por minuto de video: mídelos en tus propios teléfonos (varían por modelo y ajustes).",
+      "agregada": "2026-12-11",
+      "entradas": [
+        {
+          "id": "N",
+          "label": "Personas que suben evidencia desde su celular (residentes, sobrestantes, supervisión)",
+          "unidad": "personas",
+          "valor": 4
+        },
+        {
+          "id": "fot",
+          "label": "Fotos por persona por día de trabajo",
+          "unidad": "fotos",
+          "valor": 40
+        },
+        {
+          "id": "mbf",
+          "label": "Tamaño de cada foto (mídelo: MB de una carpeta ÷ número de fotos)",
+          "unidad": "MB",
+          "valor": 3
+        },
+        {
+          "id": "vid",
+          "label": "Minutos de video por persona por día",
+          "unidad": "min",
+          "valor": 5
+        },
+        {
+          "id": "mbv",
+          "label": "Tamaño de 1 minuto de video en tu celular (mídelo; 1080p suele rondar 100 MB)",
+          "unidad": "MB/min",
+          "valor": 100
+        },
+        {
+          "id": "vc",
+          "label": "Horas de videollamada o junta en línea al día (toda la obra)",
+          "unidad": "h",
+          "valor": 1
+        },
+        {
+          "id": "gbh",
+          "label": "Datos por hora de videollamada (mídelo en las estadísticas de datos del celular)",
+          "unidad": "GB/h",
+          "valor": 1
+        },
+        {
+          "id": "r360",
+          "label": "Datos de los recorridos 360° por semana (todos los recorridos)",
+          "unidad": "GB",
+          "valor": 2
+        },
+        {
+          "id": "dron",
+          "label": "Datos de vuelos de dron que subes a la nube por mes (0 si los procesas en la oficina)",
+          "unidad": "GB",
+          "valor": 10
+        },
+        {
+          "id": "pla",
+          "label": "Planos, modelos y archivos que se descargan en obra por mes",
+          "unidad": "GB",
+          "valor": 5
+        },
+        {
+          "id": "dl",
+          "label": "Días de trabajo por semana",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "plan",
+          "label": "GB a velocidad completa del plan de cada celular (revisa la política de uso justo de tu compañía)",
+          "unidad": "GB",
+          "valor": 15
+        },
+        {
+          "id": "cint",
+          "label": "Costo mensual del internet en la caseta (Starlink Residencial $1,050; Itinerante 100 GB $950 — Selectra 7-dic-2026)",
+          "unidad": "$/mes",
+          "valor": 1050
+        },
+        {
+          "id": "up",
+          "label": "Velocidad de subida medida en la caseta (prueba de velocidad a media mañana)",
+          "unidad": "Mbps",
+          "valor": 10
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Datos de evidencia por persona al mes (fotos + video)",
+          "formula": "(fot*mbf+vid*mbv)*dl*52/12/1024",
+          "unidad": "GB",
+          "decimales": 1
+        },
+        {
+          "label": "Margen del plan del celular de cada persona (verde ≥ 20 %; amarillo 0 a 20 %: se acaba a fin de mes; rojo: se queda sin velocidad a media quincena)",
+          "formula": "(plan-(fot*mbf+vid*mbv)*dl*52/12/1024)/plan*100",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            20,
+            0
+          ]
+        },
+        {
+          "label": "Día del mes en que cada persona agota los GB de su plan (si sale más de 30, le alcanza)",
+          "formula": "plan/((fot*mbf+vid*mbv)*dl/7/1024)",
+          "unidad": "día",
+          "decimales": 0
+        },
+        {
+          "label": "Datos totales de la obra al mes",
+          "formula": "N*(fot*mbf+vid*mbv)*dl*52/12/1024+vc*gbh*dl*52/12+r360*52/12+dron+pla",
+          "unidad": "GB",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Costo por GB con internet en la caseta",
+          "formula": "cint/(N*(fot*mbf+vid*mbv)*dl*52/12/1024+vc*gbh*dl*52/12+r360*52/12+dron+pla)",
+          "unidad": "$/GB",
+          "decimales": 2
+        },
+        {
+          "label": "Costo del internet de caseta por persona al mes",
+          "formula": "cint/N",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Horas al mes transfiriendo archivos a la velocidad medida (si pasa de 1 h por día de trabajo, programa las subidas fuera de horario)",
+          "formula": "(N*(fot*mbf+vid*mbv)*dl*52/12/1024+vc*gbh*dl*52/12+r360*52/12+dron+pla)*8192/up/3600",
+          "unidad": "h",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "Pide a 2 residentes que revisen hoy en su celular cuántas fotos y minutos de video tomaron ayer y cuánto pesan (Galería → detalles); captura los promedios y el tamaño real por foto y por minuto.",
+        "Revisa en la factura o app de cada línea cuántos GB son a velocidad completa: en los planes 'ilimitados' es el límite de uso justo (Bait 15 GB, Movistar ~10 GB, Telcel Ultra 200 GB según Expansión, sep-2026).",
+        "Si el margen sale rojo, primero baja lo que no sirve como evidencia (videos largos, fotos repetidas, envíos por WhatsApp que se duplican) y vuelve a calcular; si sigue rojo, evalúa internet en la caseta con el costo por persona contra subir el plan de cada línea.",
+        "Mide la subida de la caseta con una prueba de velocidad a las 10:00 y a las 13:00; si las horas de transferencia pasan de 1 h por día de trabajo, programa la subida automática de fotos a la nube solo con Wi-Fi y después de las 17:00.",
+        "Indicador PDCA (4 semanas): días por persona con fotos que no se subieron el mismo día y días sin datos antes del corte; meta 0. Si se cumple, mete el costo en '¿Vale la pena esta herramienta digital?' para decidir si se queda."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Selectra México – Starlink: planes y precios actualizados al 7-dic-2026 (IVA incluido): Residencial $1,050/mes (bajada limitada a 100 Mbps, sin tope de datos), Residencial Max $1,350, Itinerante 100 GB $950 (después de 100 GB baja la velocidad, no se corta), Itinerante Ilimitado $2,150; kit Estándar $7,599, Mini $2,999 de lista o $399 con plan residencial de 12 meses (comparador con enlaces de afiliado)",
+          "url": "https://selectra.mx/companias/starlink"
+        },
+        {
+          "titulo": "Expansión (7-sep-2026) – Planes 'ilimitados' de celular en México: Bait baja la velocidad después de 15 GB, Movistar después de ~10 GB (política de uso justo), Telcel Ultra Ilimitado $1,349/mes con uso justo de 200 GB, AT&T Pro Ilimitado $1,449/mes",
+          "url": "https://expansion.mx/empresas/2026/09/07/telcel-bait-movistar-att-plan-datos-ilimitados-diferencia"
+        },
+        {
+          "titulo": "The Home Depot México – Kit Starlink Mini (SKU 232101): $2,099 en oferta (lista $2,999), consumo de energía 40 W, 1.1 kg, IP67, garantía de 1 año (datos del distribuidor; consultado 11-dic-2026)",
+          "url": "https://www.homedepot.com.mx/p/starlink-starlink-kit-de-internet-satelital-mini-blanco-850049670302-232101"
+        }
+      ]
+    },
+    {
+      "id": "dig-starlink-obra",
+      "tipo": "recurso",
+      "categoria": "Herramientas digitales",
+      "titulo": "Internet satelital Starlink en la caseta de obra (Mini o Estándar): Wi-Fi para subir evidencias, planos y juntas donde no hay fibra ni buena señal celular",
+      "resumen": "En obras nuevas en las orillas de Tijuana, Rosarito o Tecate muchas veces no hay fibra y la señal celular no alcanza para subir fotos, recorridos 360° o vuelos de dron. Una antena Starlink en el techo de la caseta da Wi-Fi para toda la oficina de obra y se lleva a la siguiente obra. El Starlink Mini es compacto (1.1 kg, 40 W según el distribuidor) y se puede alimentar con la instalación provisional o una batería; el Estándar es el kit fijo. Para una obra que cambia de ubicación el plan adecuado es el Itinerante; el Residencial queda ligado a la dirección registrada (confirma condiciones al contratar).",
+      "agregada": "2026-12-11",
+      "beneficio": "Fotos, generadores, minutas y planos se suben el mismo día desde la caseta y los residentes dejan de gastar su plan del celular; los recorridos 360° y los vuelos de dron se procesan sin llevar la memoria a la oficina. Indicador: días con evidencia subida el mismo día / días de trabajo (meta ≥ 95 %) y GB que bajan en los celulares de la obra, antes y después, medidos con la calculadora '¿Cuántos datos gasta tu obra al mes?'.",
+      "plataforma": "Antena satelital con router Wi-Fi (Mini con Wi-Fi integrado); app Starlink para iOS y Android para orientar la antena y revisar obstrucciones; necesita cielo despejado (sin edificios ni árboles al norte) y corriente eléctrica",
+      "costo": "NO verificado en el sitio oficial hoy: starlink.com solo muestra el precio al capturar la dirección. Referencias de 2026: planes Residencial $1,050/mes (100 Mbps), Residencial Max $1,350, Itinerante 100 GB $950 e Itinerante Ilimitado $2,150; kit Estándar $7,599 y Mini $2,999 de lista o $399 con plan residencial de 12 meses en zonas seleccionadas (Selectra, 7-dic-2026); Mini $2,099 en oferta en Home Depot México (11-dic-2026). En zonas saturadas puede aparecer un recargo por demanda único de $17,000 + $475 de envío, más cargo regulatorio de $55/mes (Xataka ago-2026; El CEO may-2026). Alternativa sin costo de equipo: hotspot del celular con el plan de más GB o fibra en la caseta si llega a la obra.",
+      "url": "https://www.starlink.com/mx",
+      "como_usar": [
+        "Corre primero '¿Cuántos datos gasta tu obra al mes?': si el margen de los celulares sale verde, no necesitas Starlink; si sale rojo, sigue.",
+        "Captura la dirección de la obra en starlink.com/mx y revisa el precio final del kit, el plan Itinerante y si aparece recargo por demanda; si aparece, compáralo contra fibra o contra subir el plan de 3 o 4 líneas.",
+        "Antes de comprar, abre la app de Starlink en la azotea de la caseta y usa 'Revisar obstrucciones'; coloca la antena donde la grúa, el edificio en construcción y los árboles no la tapen en los próximos meses.",
+        "Conéctala a un contacto con tierra y respaldo (no a la extensión de la revolvedora), ponle contraseña al Wi-Fi y llena el formato 'Internet y respaldo de evidencias en la caseta'.",
+        "A las 4 semanas compara días con evidencia subida el mismo día y GB de los celulares contra el mes anterior; si no mejora, cancela antes del siguiente ciclo y mete el resultado en '¿Vale la pena esta herramienta digital?'."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Starlink México – sitio oficial (contratación, cobertura y disponibilidad por domicilio; el precio final y el posible recargo por demanda se ven al capturar la dirección de la obra)",
+          "url": "https://www.starlink.com/mx"
+        },
+        {
+          "titulo": "Selectra México – Starlink: planes y precios actualizados al 7-dic-2026 (IVA incluido): Residencial $1,050/mes (bajada limitada a 100 Mbps, sin tope de datos), Residencial Max $1,350, Itinerante 100 GB $950 (después de 100 GB baja la velocidad, no se corta), Itinerante Ilimitado $2,150; kit Estándar $7,599, Mini $2,999 de lista o $399 con plan residencial de 12 meses (comparador con enlaces de afiliado)",
+          "url": "https://selectra.mx/companias/starlink"
+        },
+        {
+          "titulo": "Xataka México (10-ago-2026) – Starlink Mini a $399 con plan residencial de 12 meses solo en zonas seleccionadas; en zonas saturadas Starlink cobra un 'recargo por demanda' único de $17,000 más $475 de envío (caso documentado en CDMX)",
+          "url": "https://www.xataka.com.mx/telecomunicaciones/starlink-barato-que-nunca-mexico-399-pesos-puedes-contratar-internet-elon-musk"
+        },
+        {
+          "titulo": "El CEO (26-may-2026) – Starlink aumenta tarifas y recargos en México: kit Estándar $7,599, recargo por demanda de $17,000 + $475 de envío en zonas saturadas y cargo regulatorio mensual de $55",
+          "url": "https://elceo.com/negocios/starlink-de-elon-musk-aumenta-tarifas-y-recargos-en-mexico-kits-superan-los-22000-pesos/"
+        },
+        {
+          "titulo": "The Home Depot México – Kit Starlink Mini (SKU 232101): $2,099 en oferta (lista $2,999), consumo de energía 40 W, 1.1 kg, IP67, garantía de 1 año (datos del distribuidor; consultado 11-dic-2026)",
+          "url": "https://www.homedepot.com.mx/p/starlink-starlink-kit-de-internet-satelital-mini-blanco-850049670302-232101"
+        }
+      ]
+    },
+    {
+      "id": "fmt-internet-caseta",
+      "tipo": "formato",
+      "categoria": "Herramientas digitales",
+      "titulo": "Internet y respaldo de evidencias en la caseta de obra: antena o módem, energía, red Wi-Fi segura, subida automática y respaldo semanal",
+      "resumen": "Checklist para instalar y revisar cada semana el internet de la caseta (Starlink, fibra o módem 4G/5G) de modo que sirva para lo que se pagó: que la evidencia fotográfica, los generadores, las minutas y los recorridos 360° lleguen a la nube el mismo día, que la red no la use cualquiera que pasa por la obra y que exista un respaldo de la obra fuera de los teléfonos. Se llena al instalar y cada viernes.",
+      "agregada": "2026-12-11",
+      "campos": [
+        "Obra",
+        "Fecha y hora de la revisión",
+        "Tipo de revisión (instalación / semanal / cambio de ubicación / retiro)",
+        "Servicio (Starlink Mini o Estándar / fibra / módem 4G-5G) y número de cuenta o servicio",
+        "Ubicación de la antena o módem (azotea de caseta, poste, contenedor)",
+        "Velocidad de bajada y subida medidas (Mbps) y hora de la prueba",
+        "Datos usados en el mes (GB) y GB del plan",
+        "Circuito eléctrico que la alimenta y respaldo (no-break, batería)",
+        "Carpeta en la nube de la obra y responsable del respaldo",
+        "Fecha del último respaldo completo y dónde está (disco externo / segunda nube)",
+        "Fallas de la semana (horas sin servicio y causa)",
+        "Responsable del internet de la caseta",
+        "Revisó (residente o superintendente)"
+      ],
+      "items": [
+        "Antena o módem en el punto sin obstrucciones (revisado con la app o con prueba de velocidad); la grúa, el edificio que crece y los árboles no la tapan en los próximos meses",
+        "Montaje firme contra viento Santa Ana (base con lastre o soporte atornillado, no sobre una cubeta suelta) y cable protegido del paso de carretillas y del sol",
+        "Alimentación desde un contacto con tierra y protección del tablero provisional, separado de revolvedora, cortadoras y soldadoras; no-break o batería si hay cortes",
+        "Red Wi-Fi con nombre de la obra y contraseña fuerte; contraseña cambiada al terminar un subcontrato o al salir personal; red de invitados separada para contratistas si el equipo lo permite",
+        "Velocidad de subida medida esta semana igual o mayor que la usada en la calculadora '¿Cuántos datos gasta tu obra al mes?'",
+        "Subida automática de fotos a la carpeta de la obra configurada solo con Wi-Fi en los celulares de residentes (sin gastar su plan)",
+        "Evidencia de la semana subida: fotos de conceptos estimables, generadores, minutas y recorridos 360° en su carpeta con el nombre acordado",
+        "Respaldo completo semanal de la carpeta de la obra en un segundo lugar (disco externo guardado fuera de la caseta o segunda nube) comprobado al abrir un archivo",
+        "Consumo del mes revisado contra el plan: sin recargos por exceso ni baja de velocidad antes del corte",
+        "Equipo inventariado (número de serie) y asegurado contra robo; en cambio de obra, ubicación actualizada en la cuenta del servicio"
+      ],
+      "como_usar": [
+        "Al instalar el internet, llena el formato completo con la prueba de velocidad y la foto de la antena o módem; guarda la contraseña del Wi-Fi solo con el residente y el superintendente.",
+        "Cada viernes, antes de la junta de producción, el responsable revisa los 10 puntos en 10 minutos desde su celular y anota las horas sin servicio de la semana.",
+        "Lo que salga 'No cumple' se corrige el mismo día (contraseña, respaldo, subida automática) o se anota con responsable y fecha si requiere material (soporte, no-break).",
+        "Indicador PDCA (4 semanas): días con evidencia subida el mismo día / días de trabajo (meta ≥ 95 %) y semanas con respaldo completo comprobado (meta 4 de 4)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Starlink México – sitio oficial (contratación, cobertura y disponibilidad por domicilio; el precio final y el posible recargo por demanda se ven al capturar la dirección de la obra)",
+          "url": "https://www.starlink.com/mx"
+        },
+        {
+          "titulo": "The Home Depot México – Kit Starlink Mini (SKU 232101): $2,099 en oferta (lista $2,999), consumo de energía 40 W, 1.1 kg, IP67, garantía de 1 año (datos del distribuidor; consultado 11-dic-2026)",
+          "url": "https://www.homedepot.com.mx/p/starlink-starlink-kit-de-internet-satelital-mini-blanco-850049670302-232101"
         }
       ]
     }

@@ -1,6 +1,44 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-11",
+      "titulo": "Herramientas digitales: cuántos datos gasta tu obra e internet satelital en la caseta para que la evidencia se suba el mismo día",
+      "resumen": "Las herramientas digitales de ObraLab (evidencia fotográfica con GPS, recorridos 360°, dron, time-lapse, minutas con IA) dependen de algo que casi nadie calcula: los datos. 1) '¿Cuántos datos gasta tu obra al mes?' suma fotos, videos, videollamadas, recorridos 360°, dron y planos: en el ejemplo (4 residentes, 40 fotos y 5 min de video al día) cada residente sube ≈ 15.7 GB al mes y agota un plan de 15 GB el día 29; la obra mueve ≈ 113 GB al mes, ≈ $9.3 por GB con internet en la caseta de $1,050 y ≈ 26 h de transferencia a 10 Mbps de subida. 2) Starlink en la caseta: referencias 2026 de planes ($950 a $2,150/mes) y kits (Mini desde $399 con plan de 12 meses hasta $2,999), con aviso del recargo por demanda de $17,000 en zonas saturadas; el precio oficial no se pudo verificar hoy porque el sitio solo lo muestra al capturar la dirección de la obra. 3) Formato semanal de internet y respaldo de la caseta. Mejora: 'Evidencia fotográfica' ahora pide que las fotos del día queden subidas a la nube el mismo día y remite a la calculadora de datos.",
+      "herramientas": [
+        "calc-datos-obra",
+        "dig-starlink-obra",
+        "fmt-internet-caseta",
+        "fmt-evidencia-fotografica"
+      ],
+      "como_aplicarlo": "1) Hoy pide a 2 residentes sus fotos y minutos de video de ayer y los GB de su plan, y corre la calculadora. 2) Si el margen sale rojo, captura la dirección de la obra en starlink.com/mx (y pregunta por fibra) para ver el precio real y si hay recargo por demanda. 3) Con o sin Starlink, configura esta semana la subida automática de fotos solo con Wi-Fi y el respaldo de los viernes con el formato de la caseta.",
+      "fuentes": [
+        {
+          "titulo": "Starlink México – sitio oficial (contratación, cobertura y disponibilidad por domicilio; el precio final y el posible recargo por demanda se ven al capturar la dirección de la obra)",
+          "url": "https://www.starlink.com/mx"
+        },
+        {
+          "titulo": "Selectra México – Starlink: planes y precios actualizados al 7-dic-2026 (IVA incluido): Residencial $1,050/mes (bajada limitada a 100 Mbps, sin tope de datos), Residencial Max $1,350, Itinerante 100 GB $950 (después de 100 GB baja la velocidad, no se corta), Itinerante Ilimitado $2,150; kit Estándar $7,599, Mini $2,999 de lista o $399 con plan residencial de 12 meses (comparador con enlaces de afiliado)",
+          "url": "https://selectra.mx/companias/starlink"
+        },
+        {
+          "titulo": "Xataka México (10-ago-2026) – Starlink Mini a $399 con plan residencial de 12 meses solo en zonas seleccionadas; en zonas saturadas Starlink cobra un 'recargo por demanda' único de $17,000 más $475 de envío (caso documentado en CDMX)",
+          "url": "https://www.xataka.com.mx/telecomunicaciones/starlink-barato-que-nunca-mexico-399-pesos-puedes-contratar-internet-elon-musk"
+        },
+        {
+          "titulo": "El CEO (26-may-2026) – Starlink aumenta tarifas y recargos en México: kit Estándar $7,599, recargo por demanda de $17,000 + $475 de envío en zonas saturadas y cargo regulatorio mensual de $55",
+          "url": "https://elceo.com/negocios/starlink-de-elon-musk-aumenta-tarifas-y-recargos-en-mexico-kits-superan-los-22000-pesos/"
+        },
+        {
+          "titulo": "The Home Depot México – Kit Starlink Mini (SKU 232101): $2,099 en oferta (lista $2,999), consumo de energía 40 W, 1.1 kg, IP67, garantía de 1 año (datos del distribuidor; consultado 11-dic-2026)",
+          "url": "https://www.homedepot.com.mx/p/starlink-starlink-kit-de-internet-satelital-mini-blanco-850049670302-232101"
+        },
+        {
+          "titulo": "Expansión (7-sep-2026) – Planes 'ilimitados' de celular en México: Bait baja la velocidad después de 15 GB, Movistar después de ~10 GB (política de uso justo), Telcel Ultra Ilimitado $1,349/mes con uso justo de 200 GB, AT&T Pro Ilimitado $1,449/mes",
+          "url": "https://expansion.mx/empresas/2026/09/07/telcel-bait-movistar-att-plan-datos-ilimitados-diferencia"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-10",
       "titulo": "Costos: insumos en dólares y material importado con los aranceles 2026 (país sin tratado contra origen T-MEC)",
       "resumen": "Con el dólar cerca de 19.76 (FIX del 9-dic-2026) y los aranceles de 5 a 50 % a países sin tratado vigentes desde el 1-ene-2026 (ajustados a 5–35 % en 185 fracciones el 23-abr-2026), en Tijuana pega directo a cancelería, HVAC, elevadores y acero. 1) 'Insumo cotizado en dólares' mide la desviación contra presupuesto, el margen que queda y el tipo de cambio que lo deja en cero, y dice si conviene comprar hoy los dólares del saldo: en el ejemplo, US$45,000 presupuestados a 18.50 cuestan $73,350 de más con saldo a 20.50 y el margen baja de 16.8 % a 9.4 %. 2) 'Material importado puesto en obra' suma arancel, DTA (8 al millar), agente aduanal, cruce y el costo financiero del IVA de importación, y compara contra la cotización nacional y contra el mismo material originario T-MEC: en el ejemplo, sin prueba de origen se pagan ≈ $147,000 de más. 3) 'Pedido en dólares o importado' es la lista para revisar antes de soltar el anticipo. Mejora: el 'Cuadro comparativo de cotizaciones' ahora pide moneda, tipo de cambio y país de fabricación. Las tasas arancelarias por fracción no se verificaron una por una: confírmalas con tu agente aduanal en la Tarifa vigente.",
