@@ -4973,7 +4973,8 @@
         "Dibuja el tren en una sábana (zonas en filas, semanas en columnas) y pégala en la oficina de obra; en la junta semanal de Last Planner cada contratista revisa que su zona siguiente esté libre de restricciones.",
         "Cada día el residente marca en la sábana si cada vagón terminó su zona en el takt; un vagón atrasado se ataca ese mismo día (takt control), sin dejar que el siguiente oficio entre a una zona incompleta.",
         "Indicador: % de entregas de zona a tiempo y días ganados reales contra el programa. Prueba 4 semanas en un solo frente y adopta si la entrega a tiempo supera 80 %.",
-        "Toma la duración de cada vagón del rendimiento medido en la 'Primera ejecución' (no del tabulador) y revisa con 'Frentes abiertos y tiempo de ciclo' que no tengas más zonas abiertas de las que el tren necesita."
+        "Toma la duración de cada vagón del rendimiento medido en la 'Primera ejecución' (no del tabulador) y revisa con 'Frentes abiertos y tiempo de ciclo' que no tengas más zonas abiertas de las que el tren necesita.",
+        "Antes de arrancar el tren, revisa cada vagón con 'Balance de la cuadrilla contra el takt': si un trabajador rebasa el takt, la duración real del vagón es la de él, no la del rendimiento promedio de la cuadrilla."
       ],
       "fuentes": [
         {
@@ -17266,6 +17267,244 @@
         {
           "titulo": "The Home Depot México – Kit Starlink Mini (SKU 232101): $2,099 en oferta (lista $2,999), consumo de energía 40 W, 1.1 kg, IP67, garantía de 1 año (datos del distribuidor; consultado 11-dic-2026)",
           "url": "https://www.homedepot.com.mx/p/starlink-starlink-kit-de-internet-satelital-mini-blanco-850049670302-232101"
+        }
+      ]
+    },
+    {
+      "id": "calc-balance-cuadrilla",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Balance de la cuadrilla contra el takt (yamazumi): quién es el cuello de botella, cuántos trabajadores necesitas de verdad y cuántas horas-hombre se pagan esperando",
+      "resumen": "El takt dice cuánto tiempo tiene la cuadrilla en cada zona (un nivel, un departamento, una vivienda). Si a un trabajador le toca más carga que el takt, toda la cuadrilla se atrasa por él; si a los demás les toca menos, se pagan horas esperando. Capturas la carga real de cada integrante en una zona (horas cronometradas o del rendimiento medido, hasta 6 personas; deja en 0 los que no hay) y la calculadora te da la carga del más cargado contra el takt, la eficiencia de balance, cuántos trabajadores bastan si repartes bien las tareas y el dinero que hoy se va en espera en lo que falta de obra. Es el 'yamazumi' de manufactura llevado a la cuadrilla: barras apiladas por persona contra una línea de takt.",
+      "agregada": "2026-12-12",
+      "entradas": [
+        {
+          "id": "T",
+          "label": "Takt: tiempo disponible de la cuadrilla por zona (de 'Plan takt'; 1 jornada = 8 h)",
+          "unidad": "h",
+          "valor": 8
+        },
+        {
+          "id": "W1",
+          "label": "Carga del trabajador 1 en la zona (ej. oficial fierrero: armar y amarrar)",
+          "unidad": "h",
+          "valor": 9.5
+        },
+        {
+          "id": "W2",
+          "label": "Carga del trabajador 2",
+          "unidad": "h",
+          "valor": 7
+        },
+        {
+          "id": "W3",
+          "label": "Carga del trabajador 3",
+          "unidad": "h",
+          "valor": 5
+        },
+        {
+          "id": "W4",
+          "label": "Carga del trabajador 4",
+          "unidad": "h",
+          "valor": 6
+        },
+        {
+          "id": "W5",
+          "label": "Carga del trabajador 5 (0 si no hay)",
+          "unidad": "h",
+          "valor": 4
+        },
+        {
+          "id": "W6",
+          "label": "Carga del trabajador 6 (0 si no hay)",
+          "unidad": "h",
+          "valor": 0
+        },
+        {
+          "id": "CH",
+          "label": "Costo real por hora-hombre (de 'Factor de salario real')",
+          "unidad": "$/h",
+          "valor": 95
+        },
+        {
+          "id": "Z",
+          "label": "Zonas que faltan con esta cuadrilla",
+          "unidad": "zonas",
+          "valor": 20
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Trabajadores en la cuadrilla",
+          "formula": "(W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0)",
+          "unidad": "personas",
+          "decimales": 0
+        },
+        {
+          "label": "Carga total de la zona",
+          "formula": "(W1+W2+W3+W4+W5+W6)",
+          "unidad": "h-h",
+          "decimales": 1
+        },
+        {
+          "label": "Carga del más cargado (cuello de botella)",
+          "formula": "Math.max(W1,W2,W3,W4,W5,W6)",
+          "unidad": "h",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Holgura del más cargado contra el takt (negativo = la cuadrilla no cumple el takt)",
+          "formula": "100*(T-Math.max(W1,W2,W3,W4,W5,W6))/T",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Duración real de la zona con el reparto actual",
+          "formula": "Math.max(T,Math.max(W1,W2,W3,W4,W5,W6))/8",
+          "unidad": "jornadas",
+          "decimales": 2
+        },
+        {
+          "label": "Eficiencia de balance (carga total ÷ personas × tiempo de zona)",
+          "formula": "100*(W1+W2+W3+W4+W5+W6)/(((W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0))*Math.max(T,Math.max(W1,W2,W3,W4,W5,W6)))",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            85,
+            70
+          ],
+          "destacar": true
+        },
+        {
+          "label": "Horas-hombre pagadas en espera por zona",
+          "formula": "((W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0))*Math.max(T,Math.max(W1,W2,W3,W4,W5,W6))-(W1+W2+W3+W4+W5+W6)",
+          "unidad": "h-h",
+          "decimales": 1
+        },
+        {
+          "label": "Trabajadores necesarios si repartes bien las tareas",
+          "formula": "Math.ceil((W1+W2+W3+W4+W5+W6)/T)",
+          "unidad": "personas",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Carga por persona con ese reparto",
+          "formula": "(W1+W2+W3+W4+W5+W6)/Math.ceil((W1+W2+W3+W4+W5+W6)/T)",
+          "unidad": "h",
+          "decimales": 1
+        },
+        {
+          "label": "Horas-hombre liberadas por zona al rebalancear",
+          "formula": "((W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0))*Math.max(T,Math.max(W1,W2,W3,W4,W5,W6))-Math.ceil((W1+W2+W3+W4+W5+W6)/T)*T",
+          "unidad": "h-h",
+          "decimales": 1
+        },
+        {
+          "label": "Dinero que hoy se va en espera en lo que falta de obra",
+          "formula": "(((W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0))*Math.max(T,Math.max(W1,W2,W3,W4,W5,W6))-(W1+W2+W3+W4+W5+W6))*CH*Z",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Ahorro en lo que falta de obra al rebalancear",
+          "formula": "(((W1>0)+(W2>0)+(W3>0)+(W4>0)+(W5>0)+(W6>0))*Math.max(T,Math.max(W1,W2,W3,W4,W5,W6))-Math.ceil((W1+W2+W3+W4+W5+W6)/T)*T)*CH*Z",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días ganados en lo que falta si el cuello de botella hoy rebasa el takt",
+          "formula": "Math.max(0,Math.max(W1,W2,W3,W4,W5,W6)-T)/8*Z",
+          "unidad": "jornadas",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "Elige una cuadrilla de un frente repetitivo (fierreros de losa, cimbra de muros, tablaroca por departamento) y toma el takt de la zona del 'Plan takt' o del programa (ej. 1 zona por jornada = 8 h).",
+        "Durante una zona completa, anota con el cabo qué tareas hace cada integrante y cuánto le toma (cronómetro del celular o video). Suma las horas por persona y captúralas; deja en 0 los lugares vacíos.",
+        "Dibuja el yamazumi en el pizarrón de la caseta: una barra por trabajador con sus tareas apiladas y una línea horizontal en el takt. La barra que pasa la línea es tu cuello de botella; las cortas son espera.",
+        "Rebalancea con el cabo: pasa tareas del más cargado a los que tienen holgura (acarreo, habilitado, limpieza, marcado), quita pasos que no agregan valor y, si 'Trabajadores necesarios' sale menor, manda a la persona que sobra a otro frente en lugar de despedirla.",
+        "Escribe el nuevo reparto en la 'Hoja de trabajo estándar de la cuadrilla', pruébalo 1 semana y vuelve a medir. Adopta si la eficiencia de balance sube arriba de 85 % y la cuadrilla termina sus zonas dentro del takt 4 de 5 días."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Enterprise Institute – Lexicon: Yamazumi Board ('pila' o 'montón' en japonés) y Operator Balance Chart: barras apiladas con la carga de cada trabajador contra el takt",
+          "url": "https://www.lean.org/lexicon-terms/yamazumi-board/"
+        },
+        {
+          "titulo": "Lean Construction Journal 2026, pp. 108-130 (aceptado 23-abr-2026) – Ben Moummad, Lamdouar y Abdelhamid: 'Defining Crew Choreography in Construction Operations'. Propone usar el takt para fijar el ritmo y crear una rutina de operación estándar, repartir la carga para que nadie quede sobrecargado, y reconoce que 'there is a lack of definitions and metrics to measure crew-level synchronization' (estudio conceptual, sin validación en obra)",
+          "url": "https://leanconstruction.org/wp-content/uploads/2026/04/LCJ-25-007-1.pdf"
+        },
+        {
+          "titulo": "Lean Construction Institute – Handbook of Production Improvement Methods for Trade Contractors (Leicht, Messner y Asadian, Penn State, V1.0 2022; vigente en el sitio de LCI): 'Standard work is the identification of repetitive processes…'; primer paso: 'Identify your work sequence and Takt time'; balancear y nivelar el trabajo con equipo, herramienta y material requiere planes semanales detallados",
+          "url": "https://leanconstruction.org/handbook-of-production-improvement"
+        },
+        {
+          "titulo": "BCG – Building Better with Lean Construction (publicado 19-mar-2026, actualizado 28-oct-2026): con grandes contratistas, ahorros de ≈10 % a 15 % en muchas actividades; la espera ('waiting': cuadrillas sin material, sin aprobación o sin frente) es uno de los 8 desperdicios; retrabajo ≈4 % a 6 % del valor del contrato (dato que BCG cita de AXA XL)",
+          "url": "https://www.bcg.com/publications/2026/building-better-with-lean-construction"
+        }
+      ]
+    },
+    {
+      "id": "fmt-trabajo-estandar",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Hoja de trabajo estándar de la cuadrilla: secuencia, quién hace qué, tiempo de cada paso contra el takt, puntos clave de calidad y seguridad (una por actividad repetitiva)",
+      "resumen": "Cuando una actividad se repite (armado de losa, cimbra de muro, colocación de block, tablaroca por departamento), la mejor forma de hacerla debe quedar escrita en una hoja que el cabo pegue en el frente: la secuencia de pasos, quién hace cada uno, su tiempo, el material y la herramienta que deben estar a la mano y los puntos clave de calidad y de seguridad. Así la cuadrilla nueva o el ayudante que llega el lunes trabaja igual que la mejor, se puede medir contra el takt y cada mejora del kaizen queda incorporada en vez de perderse. Sale de la 'Primera ejecución' y del 'Balance de la cuadrilla contra el takt'.",
+      "agregada": "2026-12-12",
+      "campos": [
+        "Obra",
+        "Actividad repetitiva y unidad (losa por nivel, muro por tablero, departamento, vivienda)",
+        "Zona / nivel donde se validó",
+        "Takt de la zona (h o jornadas) y ritmo meta (m², m³, kg o piezas por jornada)",
+        "Integrantes de la cuadrilla y su puesto (cabo, oficial, ayudante)",
+        "Secuencia de pasos: N° · paso · quién · tiempo (min) · punto clave",
+        "Carga total por persona (h) y cuello de botella",
+        "Material, herramienta y equipo que deben estar en el frente antes de iniciar (kit)",
+        "Puntos clave de calidad (tolerancias, recubrimientos, plomeo, niveles) y cómo se revisan",
+        "Puntos clave de seguridad (EPP, línea de vida, AST del día) por paso",
+        "Versión y fecha (V1, V2… cada vez que se adopta una mejora)",
+        "Elaboró (cabo / residente) y aprobó (superintendente)",
+        "Resultado medido: tiempo real de la zona contra el takt y retrabajos"
+      ],
+      "items": [
+        "La hoja se elaboró con la cuadrilla que hace el trabajo, a partir de una zona medida (no del tabulador ni de memoria)",
+        "Cada paso tiene un responsable y un tiempo; ninguna persona rebasa el takt con su carga",
+        "La secuencia respeta el orden constructivo y las liberaciones (topografía, instalaciones, supervisión) que deben ocurrir antes",
+        "El kit de material y herramienta está listo en el frente al arranque de la jornada (nadie sale a buscar)",
+        "Los puntos clave de calidad están dibujados o fotografiados (foto de cómo se ve bien y cómo se ve mal)",
+        "Los puntos clave de seguridad coinciden con el AST de la actividad y el EPP está disponible",
+        "La hoja está pegada en el frente, en tamaño legible, y el cabo la explicó en la junta de arranque",
+        "El ayudante o la cuadrilla nueva fue capacitada con la hoja antes de entrar a la zona",
+        "Se midió el tiempo real de al menos 3 zonas con la hoja y se comparó con el takt",
+        "Las ideas del tablero kaizen que se adoptaron quedaron incorporadas en una nueva versión de la hoja",
+        "La versión anterior se retiró del frente para que no convivan dos formas de trabajar"
+      ],
+      "como_usar": [
+        "Escoge la actividad que más se repite en los próximos 2 meses y valida la primera zona con la 'Primera ejecución'.",
+        "En la siguiente zona, con el cabo, escribe la secuencia de pasos, quién hace cada uno y su tiempo medido; captura las cargas en 'Balance de la cuadrilla contra el takt' y corrige el reparto hasta que nadie pase el takt.",
+        "Completa el kit de material y herramienta y los puntos clave de calidad y seguridad (con fotos de bien y mal), firma la versión V1 y pégala en el frente.",
+        "Explícala en la junta de arranque y úsala para capacitar a todo el que entre a la cuadrilla.",
+        "Mide 3 zonas seguidas: tiempo real contra takt y retrabajos. Cada mejora que funcione se vuelve V2, V3…; adopta la hoja en otros frentes si 4 de 5 zonas terminan dentro del takt."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Handbook of Production Improvement Methods for Trade Contractors (Leicht, Messner y Asadian, Penn State, V1.0 2022; vigente en el sitio de LCI): 'Standard work is the identification of repetitive processes…'; primer paso: 'Identify your work sequence and Takt time'; balancear y nivelar el trabajo con equipo, herramienta y material requiere planes semanales detallados",
+          "url": "https://leanconstruction.org/handbook-of-production-improvement"
+        },
+        {
+          "titulo": "Lean Construction Journal 2026, pp. 108-130 (aceptado 23-abr-2026) – Ben Moummad, Lamdouar y Abdelhamid: 'Defining Crew Choreography in Construction Operations'. Propone usar el takt para fijar el ritmo y crear una rutina de operación estándar, repartir la carga para que nadie quede sobrecargado, y reconoce que 'there is a lack of definitions and metrics to measure crew-level synchronization' (estudio conceptual, sin validación en obra)",
+          "url": "https://leanconstruction.org/wp-content/uploads/2026/04/LCJ-25-007-1.pdf"
+        },
+        {
+          "titulo": "Lean Enterprise Institute – Lexicon: Yamazumi Board ('pila' o 'montón' en japonés) y Operator Balance Chart: barras apiladas con la carga de cada trabajador contra el takt",
+          "url": "https://www.lean.org/lexicon-terms/yamazumi-board/"
         }
       ]
     }

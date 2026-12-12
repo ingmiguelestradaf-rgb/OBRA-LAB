@@ -1,6 +1,35 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-12",
+      "titulo": "Lean: balance de la cuadrilla contra el takt (yamazumi) y hoja de trabajo estándar para que nadie sea el cuello de botella ni nadie espere pagado",
+      "resumen": "Ya tienes Plan takt, línea de balance y curva de aprendizaje a nivel de zona; faltaba ver adentro de la cuadrilla. 1) 'Balance de la cuadrilla contra el takt' compara la carga real de cada integrante contra el takt: en el ejemplo (takt 8 h, cargas de 9.5, 7, 5, 6 y 4 h) el fierrero más cargado rebasa el takt 19 %, la zona dura 1.19 jornadas, la eficiencia de balance es 66 % y se pagan 16 h-h de espera por zona; con 4 personas bien repartidas (7.9 h cada una) se liberan 15.5 h-h por zona, ≈ $29,450 en 20 zonas, y se ganan ≈ 3.8 jornadas. 2) 'Hoja de trabajo estándar de la cuadrilla': secuencia, quién hace qué, tiempo por paso, kit de material, puntos clave de calidad y seguridad y versiones que incorporan el kaizen. Mejora: 'Plan takt' ahora pide revisar el balance de cada vagón antes de arrancar el tren. Nota: la literatura de Lean Construction 2026 reconoce que todavía no hay métricas estándar de sincronización de cuadrilla; la eficiencia de balance es la de manufactura (yamazumi) aplicada a obra.",
+      "herramientas": [
+        "calc-balance-cuadrilla",
+        "fmt-trabajo-estandar",
+        "calc-takt"
+      ],
+      "como_aplicarlo": "1) El lunes, con el cabo de la cuadrilla más repetitiva, cronometra una zona completa por persona y corre la calculadora. 2) Dibuja el yamazumi en el pizarrón y rebalancea tareas hasta que nadie pase el takt; la persona que sobre va a otro frente. 3) Escribe el reparto en la hoja de trabajo estándar, pégala en el frente y mide 3 zonas: adopta si 4 de 5 terminan dentro del takt.",
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Journal 2026, pp. 108-130 (aceptado 23-abr-2026) – Ben Moummad, Lamdouar y Abdelhamid: 'Defining Crew Choreography in Construction Operations'. Propone usar el takt para fijar el ritmo y crear una rutina de operación estándar, repartir la carga para que nadie quede sobrecargado, y reconoce que 'there is a lack of definitions and metrics to measure crew-level synchronization' (estudio conceptual, sin validación en obra)",
+          "url": "https://leanconstruction.org/wp-content/uploads/2026/04/LCJ-25-007-1.pdf"
+        },
+        {
+          "titulo": "Lean Construction Institute – Handbook of Production Improvement Methods for Trade Contractors (Leicht, Messner y Asadian, Penn State, V1.0 2022; vigente en el sitio de LCI): 'Standard work is the identification of repetitive processes…'; primer paso: 'Identify your work sequence and Takt time'; balancear y nivelar el trabajo con equipo, herramienta y material requiere planes semanales detallados",
+          "url": "https://leanconstruction.org/handbook-of-production-improvement"
+        },
+        {
+          "titulo": "BCG – Building Better with Lean Construction (publicado 19-mar-2026, actualizado 28-oct-2026): con grandes contratistas, ahorros de ≈10 % a 15 % en muchas actividades; la espera ('waiting': cuadrillas sin material, sin aprobación o sin frente) es uno de los 8 desperdicios; retrabajo ≈4 % a 6 % del valor del contrato (dato que BCG cita de AXA XL)",
+          "url": "https://www.bcg.com/publications/2026/building-better-with-lean-construction"
+        },
+        {
+          "titulo": "Lean Enterprise Institute – Lexicon: Yamazumi Board ('pila' o 'montón' en japonés) y Operator Balance Chart: barras apiladas con la carga de cada trabajador contra el takt",
+          "url": "https://www.lean.org/lexicon-terms/yamazumi-board/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-11",
       "titulo": "Herramientas digitales: cuántos datos gasta tu obra e internet satelital en la caseta para que la evidencia se suba el mismo día",
       "resumen": "Las herramientas digitales de ObraLab (evidencia fotográfica con GPS, recorridos 360°, dron, time-lapse, minutas con IA) dependen de algo que casi nadie calcula: los datos. 1) '¿Cuántos datos gasta tu obra al mes?' suma fotos, videos, videollamadas, recorridos 360°, dron y planos: en el ejemplo (4 residentes, 40 fotos y 5 min de video al día) cada residente sube ≈ 15.7 GB al mes y agota un plan de 15 GB el día 29; la obra mueve ≈ 113 GB al mes, ≈ $9.3 por GB con internet en la caseta de $1,050 y ≈ 26 h de transferencia a 10 Mbps de subida. 2) Starlink en la caseta: referencias 2026 de planes ($950 a $2,150/mes) y kits (Mini desde $399 con plan de 12 meses hasta $2,999), con aviso del recargo por demanda de $17,000 en zonas saturadas; el precio oficial no se pudo verificar hoy porque el sitio solo lo muestra al capturar la dirección de la obra. 3) Formato semanal de internet y respaldo de la caseta. Mejora: 'Evidencia fotográfica' ahora pide que las fotos del día queden subidas a la nube el mismo día y remite a la calculadora de datos.",
