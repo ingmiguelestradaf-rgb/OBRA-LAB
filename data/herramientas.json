@@ -2752,6 +2752,7 @@
         "Aviso de terminación presentado al municipio por el DRO para obtener la constancia (Reglamento de Edificaciones de Tijuana, art. 17)",
         "Planos as-built (estructurales, arquitectónicos e instalaciones) firmados y entregados",
         "Informes de laboratorio (concreto, acero, compactación) y pruebas de instalaciones (hermeticidad, presión, aislamiento) integrados al expediente",
+        "Dictamen de verificación de la UVIE (NOM-001-SEDE-2012) entregado a CFE con acuse y un ejemplar en el expediente, con unifilar final y pruebas de aislamiento y tierras — ver 'Verificación UVIE antes de la conexión de CFE'",
         "Punch list del checklist 'Entrega final y punch list' cerrado o con fechas compromiso firmadas",
         "Obra pública: aviso de conclusión en bitácora electrónica y verificación dentro del plazo pactado",
         "Obra pública: acta de recepción física levantada dentro de 15 días naturales tras la verificación",
@@ -2805,6 +2806,10 @@
         {
           "titulo": "Ley para la Prevención, Gestión Integral y Economía Circular de los Residuos del Estado de Baja California (POE 26-03-2021, última reforma 17-10-2025): art. 11 d) gran generador ≥ 10 t/año; art. 14 plan de manejo ante la Secretaría de Medio Ambiente y Desarrollo Sustentable, bitácora física y electrónica, informe anual y manifiestos; art. 17 residuos de construcción a sitios autorizados y valorizar al menos 50 % cuando la infraestructura local lo permita; art. 51 prohibiciones",
           "url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VII/20251017_LEYRESIDUOS.PDF"
+        },
+        {
+          "titulo": "DOF – Procedimiento para la Evaluación de la Conformidad (PEC) de la NOM-001-SEDE-2012, Instalaciones eléctricas (utilización), en vigor desde el 1-oct-2014: 5.2 la evaluación la hace una UVIE 'a petición de parte'; 6.3 y 7.1 menos de 100 kW: diagrama unifilar, relación de cargas y lista de materiales y equipo; 7.2 de 100 kW o más: unifilar (acometida, subestación, alimentadores y protecciones), cuadro de distribución de cargas por circuito, plano eléctrico, listas de materiales y equipos, croquis de localización y memoria técnica (cortocircuito trifásico, falla a tierra, malla de tierra cuando aplique y caída de tensión); 6.6 pruebas en sitio: resistencia de aislamiento, continuidad de envolventes, resistencia de tierra y polaridad de contactos; 6.7 dictamen sólo si cumple; 6.9 un ejemplar al suministrador y otro se conserva; 6.11 áreas peligrosas: dictamen cada 5 años. Ojo: el PEC cita la ley eléctrica anterior (Ley del Servicio Público de Energía Eléctrica)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5349154"
         }
       ]
     },
@@ -15896,6 +15901,211 @@
         {
           "titulo": "Reglamento de Protección Civil del Municipio de Tijuana (última reforma P.O. 2-jun-2022) – sanciones arts. 108 y 110 (multa de 500 a 1,000 UMA por el programa interno, art. 58; plazos de 5 a 30 días naturales para corregir, art. 104). Montos leídos de un resumen, no del texto literal: confírmalos en el PDF",
           "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_2022613145039692_wp.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-paquete-uvie",
+      "tipo": "calculadora",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Dictamen UVIE de la instalación eléctrica (NOM-001-SEDE-2012): demanda, corriente de la acometida, ¿menos de 100 kW o 100 kW y más?, paquete de documentos que te va a pedir la UVIE y caída de tensión del alimentador antes de que la revise",
+      "resumen": "Con la carga instalada del cuadro de cargas, el factor de demanda, el factor de potencia, la tensión entre fases y el alimentador principal (largo, sección y conductores por fase) calcula la demanda máxima, la corriente de la acometida, si la UVIE te va a pedir el paquete corto (menos de 100 kW: unifilar, relación de cargas y lista de materiales, PEC 7.1) o el completo (100 kW o más: además plano eléctrico, croquis y memoria técnica con cortocircuito, falla a tierra, malla y caída de tensión, PEC 7.2), y la caída de tensión del alimentador principal con su semáforo. Ejemplo: local comercial de 120 kW instalados, demanda 70 %, fp 0.9, 220 V, alimentador de 40 m en 4/0 AWG (107 mm²) un conductor por fase: demanda 84 kW, 245 A, paquete completo (2) y caída de 1.5 % (verde). Sirve para que el dictamen no se atore el día que CFE va a conectar: sin dictamen, en lugares de concentración pública o alta tensión no hay conexión (Reglamento LSE art. 264; PEC 6.9). La NOM-001-SEDE-2012 sigue vigente (no se encontró edición nueva publicada en DOF). La caída es solo resistiva (cobre a 75 °C, 0.021 Ω·mm²/m); con alimentadores muy largos o de aluminio pide al proyectista la memoria con reactancia. El umbral de 100 kW del PEC no dice si es carga instalada o demanda: aquí se usa la carga instalada (lo conservador); confírmalo con tu UVIE.",
+      "agregada": "2026-12-13",
+      "entradas": [
+        {
+          "id": "Ci",
+          "label": "Carga instalada total (suma del cuadro de cargas: alumbrado, contactos, motores, aire acondicionado, elevador, bombas)",
+          "unidad": "kW",
+          "valor": 120
+        },
+        {
+          "id": "fd",
+          "label": "Factor de demanda del proyecto (si el proyectista no lo da: 60 a 80 % comercial; 100 % si todo trabaja a la vez)",
+          "unidad": "%",
+          "valor": 70
+        },
+        {
+          "id": "fp",
+          "label": "Factor de potencia de diseño (0.9 típico)",
+          "unidad": "",
+          "valor": 0.9
+        },
+        {
+          "id": "V",
+          "label": "Tensión entre fases del servicio (220 trifásico baja tensión; 480 si hay transformador propio)",
+          "unidad": "V",
+          "valor": 220
+        },
+        {
+          "id": "L",
+          "label": "Largo del alimentador principal, del interruptor general (o del transformador) al tablero general",
+          "unidad": "m",
+          "valor": 40
+        },
+        {
+          "id": "S",
+          "label": "Sección de cada conductor de fase (2 AWG 33.6; 1/0 53.5; 2/0 67.4; 3/0 85; 4/0 107; 250 kcmil 127; 350 kcmil 177; 500 kcmil 253)",
+          "unidad": "mm²",
+          "valor": 107
+        },
+        {
+          "id": "n",
+          "label": "Conductores en paralelo por fase",
+          "unidad": "pzas",
+          "valor": 1
+        },
+        {
+          "id": "cp",
+          "label": "¿Es lugar de concentración pública (escuela, hospital, plaza comercial, salón de eventos, templo, hotel, oficinas con atención al público)? 1 = sí, 0 = no",
+          "unidad": "",
+          "valor": 0
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Demanda máxima estimada",
+          "formula": "Ci*fd/100",
+          "unidad": "kW",
+          "decimales": 1
+        },
+        {
+          "label": "Corriente de la demanda en el alimentador principal (trifásico)",
+          "formula": "Ci*fd/100*1000/(Math.sqrt(3)*V*fp)",
+          "unidad": "A",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Paquete de documentos para la UVIE (1 = menos de 100 kW, PEC 7.1: unifilar, relación de cargas y lista de materiales y equipo; 2 = 100 kW o más, PEC 7.2: además cuadro de distribución por circuito, plano eléctrico, croquis y memoria técnica)",
+          "formula": "Ci>=100?2:1",
+          "unidad": "",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "¿Conexión condicionada al dictamen por ser concentración pública? (1 = sí, Reglamento LSE art. 264; 0 = pregunta a CFE en la solicitud de servicio)",
+          "formula": "cp>=1?1:0",
+          "unidad": "",
+          "decimales": 0
+        },
+        {
+          "label": "Caída de tensión del alimentador principal (solo resistencia, cobre a 75 °C)",
+          "formula": "Math.sqrt(3)*(Ci*fd/100*1000/(Math.sqrt(3)*V*fp))*L*0.021/(S*n)/V*100",
+          "unidad": "%",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Semáforo 3 − caída del alimentador (verde: caída ≤ 2 %; amarillo 2 a 3 %; rojo: más de 3 %, el alimentador deja poco para los circuitos derivados dentro del 5 % total)",
+          "formula": "3-Math.sqrt(3)*(Ci*fd/100*1000/(Math.sqrt(3)*V*fp))*L*0.021/(S*n)/V*100",
+          "unidad": "%",
+          "decimales": 2,
+          "semaforo": [
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Largo máximo del alimentador con esta sección para quedar en 2 %",
+          "formula": "0.02*V*S*n/(Math.sqrt(3)*(Ci*fd/100*1000/(Math.sqrt(3)*V*fp))*0.021)",
+          "unidad": "m",
+          "decimales": 0
+        },
+        {
+          "label": "Sección mínima por conductor para quedar en 2 % con este largo y conductores por fase (compárala con la tabla y redondea hacia arriba; la ampacidad la revisa el proyectista)",
+          "formula": "Math.sqrt(3)*(Ci*fd/100*1000/(Math.sqrt(3)*V*fp))*L*0.021/(0.02*V*n)",
+          "unidad": "mm²",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Pide al proyectista eléctrico el cuadro de cargas y el unifilar vigentes; suma la carga instalada y toma su factor de demanda (si no lo trae, ya es la primera observación que te hará la UVIE).",
+        "Captura los datos del alimentador principal tal como se va a instalar (largo real medido en obra, calibre y conductores por fase de la orden de compra, no los del proyecto si cambiaron).",
+        "Si el paquete sale 2, junta desde ahora el plano eléctrico, el croquis de localización y la memoria técnica firmada; si la caída sale en amarillo o rojo, revísalo con el proyectista antes de cablear, no después de la verificación.",
+        "Contrata la UVIE con al menos 4 semanas antes de la fecha de conexión de CFE (aprobada por SENER y acreditada por la EMA; pide copia de su aprobación vigente) y llena el formato 'Verificación UVIE antes de la conexión de CFE'.",
+        "Indicador: días entre la terminación de la instalación y el dictamen emitido, y número de anomalías del reporte de la UVIE por obra; meta: dictamen en la primera visita."
+      ],
+      "fuentes": [
+        {
+          "titulo": "DOF – Procedimiento para la Evaluación de la Conformidad (PEC) de la NOM-001-SEDE-2012, Instalaciones eléctricas (utilización), en vigor desde el 1-oct-2014: 5.2 la evaluación la hace una UVIE 'a petición de parte'; 6.3 y 7.1 menos de 100 kW: diagrama unifilar, relación de cargas y lista de materiales y equipo; 7.2 de 100 kW o más: unifilar (acometida, subestación, alimentadores y protecciones), cuadro de distribución de cargas por circuito, plano eléctrico, listas de materiales y equipos, croquis de localización y memoria técnica (cortocircuito trifásico, falla a tierra, malla de tierra cuando aplique y caída de tensión); 6.6 pruebas en sitio: resistencia de aislamiento, continuidad de envolventes, resistencia de tierra y polaridad de contactos; 6.7 dictamen sólo si cumple; 6.9 un ejemplar al suministrador y otro se conserva; 6.11 áreas peligrosas: dictamen cada 5 años. Ojo: el PEC cita la ley eléctrica anterior (Ley del Servicio Público de Energía Eléctrica)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5349154"
+        },
+        {
+          "titulo": "Reglamento de la Ley del Sector Eléctrico (DOF 3-oct-2025), texto vigente en Cámara de Diputados: art. 260 las instalaciones deben cumplir las NOM y pueden inspeccionarse mediante unidades de inspección y verificación; art. 262 en Alta Tensión (más de 35 kV) se avisa a la usuaria con 24 h y, si hay riesgo a la vida o bienes, se puede suspender el suministro; art. 264 la certificación es la inspección de una unidad aprobada por la Secretaría y aplica a conexiones en Alta Tensión, servicios en lugares de concentración pública e inspección de instalaciones eléctricas (la Secretaría emite el acuerdo de lugares de concentración pública). No fija umbral en kW ni vigencia general del dictamen",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LSE.pdf"
+        },
+        {
+          "titulo": "Calcele – Guía NOM-001-SEDE-2012 (11-feb-2026, guía técnica de terceros): la NOM-001-SEDE-2012 sigue siendo la versión vigente en el Catálogo Nacional de Normas (DOF 29-nov-2012, en vigor 29-may-2013); errores comunes: pedir la verificación tarde, usar versiones no vigentes de la norma; la UVIE es acreditada por la EMA y aprobada por SENER",
+          "url": "https://www.calcele.com/guias/normativa-nom/nom-001-sede-guia/"
+        },
+        {
+          "titulo": "Planeación Energética – ¿Qué es un dictamen UVIE y por qué CFE lo exige? (2-may-2025, despacho que vende dictámenes; fuente promocional): CFE lo pide en lugares de concentración pública y, según el despacho, en servicios de más de 20 kW (umbral NO verificado en texto oficial); con anomalías la UVIE emite reporte, se corrige y se vuelve a verificar; revisa que lo instalado corresponda a los planos. No da costos ni tiempos",
+          "url": "https://www.planeacionenergetica.mx/que-es-un-dictamen-uvie-y-por-que-cfe-lo-exige-guia-completa"
+        }
+      ]
+    },
+    {
+      "id": "fmt-verificacion-uvie",
+      "tipo": "formato",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Verificación UVIE antes de la conexión de CFE: documentos del proyecto, pruebas en sitio (aislamiento, tierras, continuidad y polaridad), anomalías corregidas y dictamen entregado al suministrador (NOM-001-SEDE-2012 y su PEC)",
+      "resumen": "Lista para que la visita de la Unidad de Verificación de Instalaciones Eléctricas (UVIE) salga a la primera y el dictamen llegue a CFE antes de la fecha de conexión. Sigue el orden del Procedimiento de Evaluación de la Conformidad: revisión documental (paquete corto o completo según 100 kW), pruebas en sitio que la UVIE exige (resistencia de aislamiento, continuidad de envolventes, resistencia de tierra y polaridad de contactos), lo instalado contra los planos, reporte de anomalías y su cierre, y entrega de un ejemplar del dictamen al suministrador conservando el otro en el expediente de entrega. Úsalo junto con 'Dictamen UVIE de la instalación eléctrica' para saber qué paquete te toca. No se encontraron tarifas oficiales del dictamen: cada UVIE cotiza; pide al menos dos cotizaciones con el mismo alcance.",
+      "agregada": "2026-12-13",
+      "campos": [
+        "Obra / ubicación",
+        "Uso del inmueble y ¿concentración pública? (sí / no)",
+        "Carga instalada (kW) y demanda (kW)",
+        "Tensión de servicio (baja 220/127 V, media tensión o alta > 35 kV)",
+        "Número de solicitud de servicio CFE y fecha programada de conexión",
+        "Proyectista eléctrico (nombre y cédula profesional)",
+        "Contratista eléctrico",
+        "UVIE (nombre, número de aprobación SENER y vigencia)",
+        "Fecha de verificación documental",
+        "Fecha de visita en sitio",
+        "Folio del dictamen de verificación y fecha de emisión",
+        "Residente / superintendente que acompaña"
+      ],
+      "items": [
+        "UVIE consultada en el directorio de SENER y con aprobación vigente; contrato o cotización con alcance (documental + visita + reverificación si hay anomalías)",
+        "Diagrama unifilar actualizado a lo instalado (acometida, subestación si existe, alimentadores y protecciones con su capacidad)",
+        "Relación de cargas (menos de 100 kW) o cuadro de distribución de cargas por circuito (100 kW o más) firmado por el proyectista",
+        "Lista de materiales y equipos con marca, modelo y certificado NOM de producto (cables, interruptores, tableros, transformador)",
+        "100 kW o más: plano eléctrico, croquis de localización y memoria técnica con cortocircuito trifásico, falla a tierra, malla de tierra (si aplica) y caída de tensión",
+        "Cédula profesional del proyectista y responsiva firmada en planos",
+        "Lo instalado coincide con los planos: calibres, canalizaciones, número de circuitos, capacidad de interruptores y ubicación de tableros",
+        "Tableros con directorio de circuitos, tapas completas, sin perforaciones abiertas y con espacio de trabajo libre frente a ellos",
+        "Prueba de resistencia de aislamiento de alimentadores y circuitos hecha por el contratista con megóhmetro y registrada (valor, tensión de prueba, fecha, quién)",
+        "Continuidad de envolventes y del conductor de puesta a tierra de equipos (tableros, canalizaciones metálicas, motores, carcasas)",
+        "Resistencia del sistema de tierras medida y registrada (método, equipo, fecha, valor) y electrodo y conexiones accesibles para inspección",
+        "Polaridad de contactos revisada (fase, neutro y tierra) y contactos con protección de falla a tierra en baños, cocinas, exteriores y áreas húmedas",
+        "Áreas peligrosas clasificadas (gas, combustibles, polvos) identificadas en plano; dictamen de esas áreas cada 5 años agendado (PEC 6.11)",
+        "Reporte de anomalías de la UVIE recibido, cada punto con responsable, fecha de corrección y evidencia fotográfica; reverificación solicitada",
+        "Dictamen de verificación emitido: un ejemplar entregado a CFE (suministrador) con acuse y otro en el expediente de entrega (PEC 6.9)",
+        "Copia del dictamen, unifilar final y pruebas integradas al 'Expediente de cierre y entrega de obra' y al manual de uso del cliente"
+      ],
+      "como_usar": [
+        "Abre el formato cuando el contratista eléctrico va al 80 % de la instalación; llena los datos generales y la carga con la calculadora 'Dictamen UVIE de la instalación eléctrica'.",
+        "Revisa la parte documental con el proyectista y manda el paquete a la UVIE antes de la visita; marca N/A lo que no aplique a tu paquete (corto o completo).",
+        "Una semana antes de la visita, recorre la obra con el contratista eléctrico marcando los puntos de pruebas e instalado contra planos; lo que salga 'No' se corrige antes de que llegue la UVIE.",
+        "Si la UVIE deja reporte de anomalías, captura cada punto en observaciones con responsable y fecha y agenda la reverificación de inmediato.",
+        "Entrega el dictamen a CFE con acuse, guarda el otro ejemplar en el expediente de entrega y anota en bitácora la fecha de dictamen y de conexión. Indicador: anomalías por visita y días de dictamen a conexión."
+      ],
+      "fuentes": [
+        {
+          "titulo": "DOF – Procedimiento para la Evaluación de la Conformidad (PEC) de la NOM-001-SEDE-2012, Instalaciones eléctricas (utilización), en vigor desde el 1-oct-2014: 5.2 la evaluación la hace una UVIE 'a petición de parte'; 6.3 y 7.1 menos de 100 kW: diagrama unifilar, relación de cargas y lista de materiales y equipo; 7.2 de 100 kW o más: unifilar (acometida, subestación, alimentadores y protecciones), cuadro de distribución de cargas por circuito, plano eléctrico, listas de materiales y equipos, croquis de localización y memoria técnica (cortocircuito trifásico, falla a tierra, malla de tierra cuando aplique y caída de tensión); 6.6 pruebas en sitio: resistencia de aislamiento, continuidad de envolventes, resistencia de tierra y polaridad de contactos; 6.7 dictamen sólo si cumple; 6.9 un ejemplar al suministrador y otro se conserva; 6.11 áreas peligrosas: dictamen cada 5 años. Ojo: el PEC cita la ley eléctrica anterior (Ley del Servicio Público de Energía Eléctrica)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5349154"
+        },
+        {
+          "titulo": "Reglamento de la Ley del Sector Eléctrico (DOF 3-oct-2025), texto vigente en Cámara de Diputados: art. 260 las instalaciones deben cumplir las NOM y pueden inspeccionarse mediante unidades de inspección y verificación; art. 262 en Alta Tensión (más de 35 kV) se avisa a la usuaria con 24 h y, si hay riesgo a la vida o bienes, se puede suspender el suministro; art. 264 la certificación es la inspección de una unidad aprobada por la Secretaría y aplica a conexiones en Alta Tensión, servicios en lugares de concentración pública e inspección de instalaciones eléctricas (la Secretaría emite el acuerdo de lugares de concentración pública). No fija umbral en kW ni vigencia general del dictamen",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LSE.pdf"
+        },
+        {
+          "titulo": "Calcele – Guía NOM-001-SEDE-2012 (11-feb-2026, guía técnica de terceros): la NOM-001-SEDE-2012 sigue siendo la versión vigente en el Catálogo Nacional de Normas (DOF 29-nov-2012, en vigor 29-may-2013); errores comunes: pedir la verificación tarde, usar versiones no vigentes de la norma; la UVIE es acreditada por la EMA y aprobada por SENER",
+          "url": "https://www.calcele.com/guias/normativa-nom/nom-001-sede-guia/"
+        },
+        {
+          "titulo": "Planeación Energética – ¿Qué es un dictamen UVIE y por qué CFE lo exige? (2-may-2025, despacho que vende dictámenes; fuente promocional): CFE lo pide en lugares de concentración pública y, según el despacho, en servicios de más de 20 kW (umbral NO verificado en texto oficial); con anomalías la UVIE emite reporte, se corrige y se vuelve a verificar; revisa que lo instalado corresponda a los planos. No da costos ni tiempos",
+          "url": "https://www.planeacionenergetica.mx/que-es-un-dictamen-uvie-y-por-que-cfe-lo-exige-guia-completa"
         }
       ]
     },

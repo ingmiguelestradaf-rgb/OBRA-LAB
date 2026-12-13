@@ -1,6 +1,35 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-13",
+      "titulo": "Normatividad: dictamen UVIE de la instalación eléctrica (NOM-001-SEDE-2012) para que CFE conecte a tiempo — qué paquete de documentos te toca, caída del alimentador y lista de verificación antes de la visita",
+      "resumen": "La instalación eléctrica es la última traba de muchas entregas: sin dictamen de la UVIE, en lugares de concentración pública o alta tensión CFE no conecta (Reglamento de la Ley del Sector Eléctrico, DOF 3-oct-2025, art. 264; PEC de la NOM-001-SEDE-2012, 6.9). 1) 'Dictamen UVIE de la instalación eléctrica' calcula demanda, corriente de la acometida, el paquete que pedirá la UVIE (menos de 100 kW: unifilar, relación de cargas y materiales; 100 kW o más: además plano, croquis y memoria técnica) y la caída del alimentador principal; ejemplo: 120 kW instalados, 70 %, 220 V, 40 m en 4/0: 84 kW, 245 A, paquete completo y 1.5 % de caída (verde). 2) 'Verificación UVIE antes de la conexión de CFE': documentos, pruebas en sitio que exige el PEC (aislamiento, continuidad, tierras y polaridad), anomalías y entrega del dictamen. Mejora: el 'Expediente de cierre y entrega de obra' ahora incluye el dictamen UVIE entregado a CFE. Lo que no se pudo verificar: tarifas del dictamen (cada UVIE cotiza), el umbral de 20 kW que citan despachos privados (no aparece en el Reglamento ni en el PEC) y el texto literal de la Ley del Sector Eléctrico (no se pudo abrir hoy). La NOM-001-SEDE-2012 sigue vigente; no se encontró edición nueva publicada en DOF.",
+      "herramientas": [
+        "calc-paquete-uvie",
+        "fmt-verificacion-uvie",
+        "fmt-cierre-entrega-obra"
+      ],
+      "como_aplicarlo": "1) Esta semana, en la obra más cercana a terminar, pide al proyectista el cuadro de cargas y el unifilar y corre la calculadora con el alimentador real. 2) Abre el formato de verificación con el contratista eléctrico y corrige todo lo que salga 'No' antes de llamar a la UVIE. 3) Contrata la UVIE con 4 semanas de anticipación a la conexión de CFE y mide anomalías por visita: adopta el formato si el dictamen sale en la primera visita.",
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley del Sector Eléctrico (DOF 3-oct-2025), texto vigente en Cámara de Diputados: art. 260 las instalaciones deben cumplir las NOM y pueden inspeccionarse mediante unidades de inspección y verificación; art. 262 en Alta Tensión (más de 35 kV) se avisa a la usuaria con 24 h y, si hay riesgo a la vida o bienes, se puede suspender el suministro; art. 264 la certificación es la inspección de una unidad aprobada por la Secretaría y aplica a conexiones en Alta Tensión, servicios en lugares de concentración pública e inspección de instalaciones eléctricas (la Secretaría emite el acuerdo de lugares de concentración pública). No fija umbral en kW ni vigencia general del dictamen",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LSE.pdf"
+        },
+        {
+          "titulo": "DOF – Procedimiento para la Evaluación de la Conformidad (PEC) de la NOM-001-SEDE-2012, Instalaciones eléctricas (utilización), en vigor desde el 1-oct-2014: 5.2 la evaluación la hace una UVIE 'a petición de parte'; 6.3 y 7.1 menos de 100 kW: diagrama unifilar, relación de cargas y lista de materiales y equipo; 7.2 de 100 kW o más: unifilar (acometida, subestación, alimentadores y protecciones), cuadro de distribución de cargas por circuito, plano eléctrico, listas de materiales y equipos, croquis de localización y memoria técnica (cortocircuito trifásico, falla a tierra, malla de tierra cuando aplique y caída de tensión); 6.6 pruebas en sitio: resistencia de aislamiento, continuidad de envolventes, resistencia de tierra y polaridad de contactos; 6.7 dictamen sólo si cumple; 6.9 un ejemplar al suministrador y otro se conserva; 6.11 áreas peligrosas: dictamen cada 5 años. Ojo: el PEC cita la ley eléctrica anterior (Ley del Servicio Público de Energía Eléctrica)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5349154"
+        },
+        {
+          "titulo": "Calcele – Guía NOM-001-SEDE-2012 (11-feb-2026, guía técnica de terceros): la NOM-001-SEDE-2012 sigue siendo la versión vigente en el Catálogo Nacional de Normas (DOF 29-nov-2012, en vigor 29-may-2013); errores comunes: pedir la verificación tarde, usar versiones no vigentes de la norma; la UVIE es acreditada por la EMA y aprobada por SENER",
+          "url": "https://www.calcele.com/guias/normativa-nom/nom-001-sede-guia/"
+        },
+        {
+          "titulo": "Planeación Energética – ¿Qué es un dictamen UVIE y por qué CFE lo exige? (2-may-2025, despacho que vende dictámenes; fuente promocional): CFE lo pide en lugares de concentración pública y, según el despacho, en servicios de más de 20 kW (umbral NO verificado en texto oficial); con anomalías la UVIE emite reporte, se corrige y se vuelve a verificar; revisa que lo instalado corresponda a los planos. No da costos ni tiempos",
+          "url": "https://www.planeacionenergetica.mx/que-es-un-dictamen-uvie-y-por-que-cfe-lo-exige-guia-completa"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-12",
       "titulo": "Lean: balance de la cuadrilla contra el takt (yamazumi) y hoja de trabajo estándar para que nadie sea el cuello de botella ni nadie espere pagado",
       "resumen": "Ya tienes Plan takt, línea de balance y curva de aprendizaje a nivel de zona; faltaba ver adentro de la cuadrilla. 1) 'Balance de la cuadrilla contra el takt' compara la carga real de cada integrante contra el takt: en el ejemplo (takt 8 h, cargas de 9.5, 7, 5, 6 y 4 h) el fierrero más cargado rebasa el takt 19 %, la zona dura 1.19 jornadas, la eficiencia de balance es 66 % y se pagan 16 h-h de espera por zona; con 4 personas bien repartidas (7.9 h cada una) se liberan 15.5 h-h por zona, ≈ $29,450 en 20 zonas, y se ganan ≈ 3.8 jornadas. 2) 'Hoja de trabajo estándar de la cuadrilla': secuencia, quién hace qué, tiempo por paso, kit de material, puntos clave de calidad y seguridad y versiones que incorporan el kaizen. Mejora: 'Plan takt' ahora pide revisar el balance de cada vagón antes de arrancar el tren. Nota: la literatura de Lean Construction 2026 reconoce que todavía no hay métricas estándar de sincronización de cuadrilla; la eficiencia de balance es la de manufactura (yamazumi) aplicada a obra.",
