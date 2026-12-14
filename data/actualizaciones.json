@@ -1,6 +1,39 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-14",
+      "titulo": "Avance y programa: suministros de entrega larga (transformador, tableros, elevador, cancelería, HVAC, acero) — cuántos días te quedan para pedir sin atrasar la instalación y registro de procura revisado cada semana",
+      "resumen": "En 2026 la procura se volvió ruta crítica: Linbeck reporta acero a 22–24 semanas y tableros de 4,000 A con tiempos muy al alza (Q1 2026); Skanska, vía BD+C, acero estructural a 40–50 semanas en algunos mercados y HVAC hasta 52 (sep-2026); Linesight dice que el equipo eléctrico crítico sigue definiendo la ruta crítica (jun-2026). 1) 'Suministros de entrega larga' cuenta hacia atrás desde la fecha de instalación del programa (recepción, flete, fabricación con colchón, ficha técnica y orden de compra) y da la holgura de procura con semáforo; ejemplo: instalación en 180 días y 16 semanas de fábrica con 20 % de colchón: 177 días de procura, holgura de 3 días (amarillo), orden de compra a más tardar el día 13. 2) 'Registro de procura' sigue cada suministro por hitos y lo pasa como restricción al lookahead cuando entra en amarillo o rojo. Mejora: el 'Análisis de restricciones' ahora incluye la revisión del registro de procura, porque 6 semanas no alcanzan para material fabricado sobre pedido. Lo que no se pudo verificar: tiempos de entrega propios del mercado de Tijuana o de fabricantes mexicanos; las cifras citadas son de EUA y de una columna de un fabricante (fuente interesada), por eso la calculadora pide el plazo confirmado por escrito del proveedor.",
+      "herramientas": [
+        "calc-fecha-limite-pedido",
+        "fmt-registro-procura",
+        "fmt-restricciones"
+      ],
+      "como_aplicarlo": "1) Hoy, con el programa vigente, lista los suministros fabricados sobre pedido de la obra y pide a cada proveedor su tiempo de fabricación por escrito. 2) Corre la calculadora para cada uno y da de alta el registro de procura; lo que salga en rojo arranca esta semana con alternativa de proveedor y aviso al cliente. 3) Revisa solo amarillos y rojos en la junta del viernes durante 8 semanas y mide % de suministros que llegan a tiempo a su instalación.",
+      "fuentes": [
+        {
+          "titulo": "Linbeck – Q1 2026 Subcontractor/Supply Chain Pulse (abr-2026): acero 22–24 semanas con fabricación recorrida 6–8 meses; cancelería y muro cortina +2–4 semanas; elevadores +2–3 semanas; tableros de distribución (switchgear) de 4,000 A con tiempos 'sharply increased'; HVAC regresando a lo normal; concreto sin cambio",
+          "url": "https://www.linbeck.com/wp-content/uploads/2026/04/Q1-2026-SubcontractorSupply-Chain-Pulse.pdf"
+        },
+        {
+          "titulo": "Building Design + Construction (11-sep-2026), con datos del Skanska Summer 2026 Construction Market Trends: acero estructural 40–50 semanas en algunos mercados y equipos HVAC hasta 52 semanas; generadores +8–10 % y HVAC +10–12 % de precio en 2026",
+          "url": "https://www.bdcnetwork.com/construction-costs/article/55404577/long-lead-times-on-materials-is-creating-new-project-delivery-challenges"
+        },
+        {
+          "titulo": "Linesight – Construction market insights Americas (24-jun-2026): los tiempos de entrega de generadores y equipo eléctrico crítico 'continúan definiendo la ruta crítica'; 86 % de los proveedores a plena capacidad en Q1 2026; recomienda involucrar proveedores temprano y asegurar lugares de producción",
+          "url": "https://www.linesight.com/insights/construction-market-insights-construction-industry-trends-and-supply-chain-dynamics-americas/"
+        },
+        {
+          "titulo": "Lean Construction Institute – Last Planner System (act. nov-2026): Make-Ready Planning 'remover restricciones con anticipación' y pull planning para que materiales e información lleguen cuando y donde se necesitan; solo 54 % del trabajo planeado en la semana se termina a tiempo",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
+        },
+        {
+          "titulo": "El Financiero (27-may-2026), columna de Luis J. Ramón (director de una empresa mexicana de equipo eléctrico, fuente interesada): en IEEE T&D 2026 fabricantes chinos ofrecían transformadores en menos de 8 meses y proveedores de EUA 55 semanas o más; pedidos de CFE de transformadores de alta potencia",
+          "url": "https://www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/05/27/un-par-de-semanas-de-contrastes-en-la-electrificacion-global/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-13",
       "titulo": "Normatividad: dictamen UVIE de la instalación eléctrica (NOM-001-SEDE-2012) para que CFE conecte a tiempo — qué paquete de documentos te toca, caída del alimentador y lista de verificación antes de la visita",
       "resumen": "La instalación eléctrica es la última traba de muchas entregas: sin dictamen de la UVIE, en lugares de concentración pública o alta tensión CFE no conecta (Reglamento de la Ley del Sector Eléctrico, DOF 3-oct-2025, art. 264; PEC de la NOM-001-SEDE-2012, 6.9). 1) 'Dictamen UVIE de la instalación eléctrica' calcula demanda, corriente de la acometida, el paquete que pedirá la UVIE (menos de 100 kW: unifilar, relación de cargas y materiales; 100 kW o más: además plano, croquis y memoria técnica) y la caída del alimentador principal; ejemplo: 120 kW instalados, 70 %, 220 V, 40 m en 4/0: 84 kW, 245 A, paquete completo y 1.5 % de caída (verde). 2) 'Verificación UVIE antes de la conexión de CFE': documentos, pruebas en sitio que exige el PEC (aislamiento, continuidad, tierras y polaridad), anomalías y entrega del dictamen. Mejora: el 'Expediente de cierre y entrega de obra' ahora incluye el dictamen UVIE entregado a CFE. Lo que no se pudo verificar: tarifas del dictamen (cada UVIE cotiza), el umbral de 20 kW que citan despachos privados (no aparece en el Reglamento ni en el PEC) y el texto literal de la Ley del Sector Eléctrico (no se pudo abrir hoy). La NOM-001-SEDE-2012 sigue vigente; no se encontró edición nueva publicada en DOF.",

@@ -1624,6 +1624,7 @@
         "Planos en la última revisión vigente y en manos de la cuadrilla",
         "RFIs y dudas de proyecto respondidas por escrito",
         "Material en obra o con fecha de entrega confirmada por el proveedor",
+        "Suministros de entrega larga revisados en el 'Registro de procura': orden de compra emitida antes de su fecha límite y fabricación confirmada por el proveedor",
         "Cuadrilla asignada con número de personas confirmado por el contratista",
         "Equipo, cimbra, andamio o grúa disponible para la fecha",
         "Actividad predecesora terminada y liberada con su checklist de calidad firmado",
@@ -1635,6 +1636,7 @@
       "como_usar": [
         "El viernes, antes de la junta semanal, toma las actividades del programa de las próximas 6 semanas por frente.",
         "Revisa cada actividad contra la lista: cada punto que no se cumpla es una restricción; anota tipo, responsable y fecha en que debe estar liberada.",
+        "Para material fabricado sobre pedido (eléctrico, elevador, cancelería, HVAC, acero estructural) 6 semanas no alcanzan: revísalo con la calculadora 'Suministros de entrega larga' y el 'Registro de procura', que miran hasta la fecha de instalación.",
         "En la junta, cada responsable confirma su fecha; si una restricción no tiene responsable, no se libera.",
         "Pasa al plan semanal solo las actividades con todos los puntos en Cumple o N/A.",
         "Al cierre de la semana marca la fecha real de liberación y captura en la calculadora PPC cuántas restricciones se liberaron a tiempo (PCR).",
@@ -16302,6 +16304,198 @@
         {
           "titulo": "ASCE Civil Engineering Source, M. Sanders (30-sep-2026) – Fork in the road: two divergent trends emerging in construction project schedule management (compartir archivo nativo y datos del programa reduce disputas)",
           "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/10/01/fork-in-the-road-two-divergent-trends-emerging-in-construction-project-schedule-management"
+        }
+      ]
+    },
+    {
+      "id": "calc-fecha-limite-pedido",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Suministros de entrega larga (transformador, tableros, elevador, cancelería, HVAC, acero estructural): ¿cuántos días te quedan para arrancar la compra sin atrasar la instalación del programa?",
+      "resumen": "Cuenta hacia atrás desde la fecha de instalación del programa: recepción e inspección, flete y aduana, fabricación con colchón de riesgo del proveedor, aprobación de ficha técnica o planos de taller (submittal) y cotización con orden de compra. Te da la holgura de procura (días que puedes esperar antes de pedir; negativa = ya vas tarde), el día límite para liberar fabricación y cuántos días se atrasaría la instalación si arrancas hoy. En 2026 el equipo eléctrico, el acero y el HVAC tienen entregas de 5 meses a un año; un suministro que se pide 'cuando toque' se vuelve la ruta crítica.",
+      "agregada": "2026-12-14",
+      "entradas": [
+        {
+          "id": "dias_inst",
+          "label": "Días naturales desde hoy hasta la fecha de instalación en el programa",
+          "unidad": "días",
+          "valor": 180
+        },
+        {
+          "id": "sem_fab",
+          "label": "Fabricación y entrega que el proveedor confirma por escrito",
+          "unidad": "semanas",
+          "valor": 16
+        },
+        {
+          "id": "colchon",
+          "label": "Colchón por riesgo del proveedor (% de la fabricación; 20 % normal, 30–50 % si es importado o equipo eléctrico)",
+          "unidad": "%",
+          "valor": 20
+        },
+        {
+          "id": "dias_ficha",
+          "label": "Elaborar, revisar y aprobar ficha técnica, muestra o planos de taller (submittal)",
+          "unidad": "días",
+          "valor": 21
+        },
+        {
+          "id": "dias_compra",
+          "label": "Cotizar, comparar, autorizar y emitir orden de compra con anticipo",
+          "unidad": "días",
+          "valor": 10
+        },
+        {
+          "id": "dias_flete",
+          "label": "Flete, aduana y descarga en obra",
+          "unidad": "días",
+          "valor": 7
+        },
+        {
+          "id": "dias_insp",
+          "label": "Recepción, inspección, almacenaje y acarreo al frente antes de instalar",
+          "unidad": "días",
+          "valor": 5
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Fabricación con colchón",
+          "formula": "sem_fab*(1+colchon/100)",
+          "unidad": "semanas",
+          "decimales": 1
+        },
+        {
+          "label": "Tiempo total de procura (de pedir cotización a tenerlo en el frente)",
+          "formula": "dias_compra+dias_ficha+sem_fab*7*(1+colchon/100)+dias_flete+dias_insp",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Anticipación con que hay que arrancar antes de la instalación",
+          "formula": "(dias_compra+dias_ficha+sem_fab*7*(1+colchon/100)+dias_flete+dias_insp)/7",
+          "unidad": "semanas",
+          "decimales": 1
+        },
+        {
+          "label": "Holgura de procura: días que puedes esperar para arrancar (negativo = ya vas tarde)",
+          "formula": "dias_inst-(dias_compra+dias_ficha+sem_fab*7*(1+colchon/100)+dias_flete+dias_insp)",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            14,
+            0
+          ]
+        },
+        {
+          "label": "Día límite (desde hoy) para tener orden de compra emitida",
+          "formula": "dias_inst-(dias_ficha+sem_fab*7*(1+colchon/100)+dias_flete+dias_insp)",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Día límite (desde hoy) para tener la ficha aprobada y liberar fabricación",
+          "formula": "dias_inst-(sem_fab*7*(1+colchon/100)+dias_flete+dias_insp)",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Atraso en la instalación si arrancas hoy (0 = llegas)",
+          "formula": "Math.max(0,(dias_compra+dias_ficha+sem_fab*7*(1+colchon/100)+dias_flete+dias_insp)-dias_inst)",
+          "unidad": "días",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Saca del programa los suministros que se fabrican sobre pedido: transformador y subestación, tableros e interruptores, planta de emergencia, elevador, cancelería y muro cortina, equipos de aire acondicionado, acero estructural, bombas e hidroneumático. Uno por renglón del 'Registro de procura'.",
+        "Para cada uno anota los días naturales que faltan para su instalación y pide al proveedor el tiempo de fabricación por escrito (correo o cotización con fecha). No uses cifras de revista: son solo referencia (2026: acero estructural 22 a 50 semanas, HVAC hasta 52, transformadores de proveedores de EUA 55 o más).",
+        "Ajusta los días de ficha técnica al plazo real del proyectista o supervisión (si cada revisión tarda 10 días y suele haber 2, pon 21) y el colchón: 20 % normal, 30–50 % para importados o equipo eléctrico.",
+        "Lee la holgura: verde (≥ 14 días) programa la cotización en el lookahead; amarillo (0–13) arranca esta semana; rojo (negativo) ya vas tarde: pide alternativas de proveedor o de equipo estándar en inventario, aprueba la ficha en paralelo con la cotización y avisa al cliente con el 'Registro diario de demoras'. Ejemplo: instalación en 180 días, 16 semanas de fábrica con 20 %: procura de 177 días, holgura 3 días (amarillo), la orden de compra debe salir a más tardar el día 13 y la fabricación liberarse el día 34.",
+        "PDCA de 8 semanas: cuenta cuántos suministros de entrega larga llegaron en o antes de su fecha de instalación (meta 100 %) y cuántas veces el material fue restricción en el 'Análisis de restricciones'; si baja, deja la calculadora como revisión obligatoria de la junta semanal."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Linbeck – Q1 2026 Subcontractor/Supply Chain Pulse (abr-2026): acero 22–24 semanas con fabricación recorrida 6–8 meses; cancelería y muro cortina +2–4 semanas; elevadores +2–3 semanas; tableros de distribución (switchgear) de 4,000 A con tiempos 'sharply increased'; HVAC regresando a lo normal; concreto sin cambio",
+          "url": "https://www.linbeck.com/wp-content/uploads/2026/04/Q1-2026-SubcontractorSupply-Chain-Pulse.pdf"
+        },
+        {
+          "titulo": "Building Design + Construction (11-sep-2026), con datos del Skanska Summer 2026 Construction Market Trends: acero estructural 40–50 semanas en algunos mercados y equipos HVAC hasta 52 semanas; generadores +8–10 % y HVAC +10–12 % de precio en 2026",
+          "url": "https://www.bdcnetwork.com/construction-costs/article/55404577/long-lead-times-on-materials-is-creating-new-project-delivery-challenges"
+        },
+        {
+          "titulo": "Linesight – Construction market insights Americas (24-jun-2026): los tiempos de entrega de generadores y equipo eléctrico crítico 'continúan definiendo la ruta crítica'; 86 % de los proveedores a plena capacidad en Q1 2026; recomienda involucrar proveedores temprano y asegurar lugares de producción",
+          "url": "https://www.linesight.com/insights/construction-market-insights-construction-industry-trends-and-supply-chain-dynamics-americas/"
+        },
+        {
+          "titulo": "El Financiero (27-may-2026), columna de Luis J. Ramón (director de una empresa mexicana de equipo eléctrico, fuente interesada): en IEEE T&D 2026 fabricantes chinos ofrecían transformadores en menos de 8 meses y proveedores de EUA 55 semanas o más; pedidos de CFE de transformadores de alta potencia",
+          "url": "https://www.elfinanciero.com.mx/opinion/colaborador-invitado/2026/05/27/un-par-de-semanas-de-contrastes-en-la-electrificacion-global/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-registro-procura",
+      "tipo": "formato",
+      "categoria": "Control de avance",
+      "titulo": "Registro de procura de suministros de entrega larga: fecha de instalación del programa, fecha límite de pedido, ficha técnica, orden de compra, fabricación confirmada y entrega, revisado cada semana",
+      "resumen": "Una línea por suministro fabricado sobre pedido, ligada a la actividad del programa donde se instala. Sigue los hitos de la procura (cotización, ficha técnica o planos de taller aprobados, orden de compra y anticipo, fabricación confirmada, embarque, recepción) contra las fechas límite que da la calculadora 'Suministros de entrega larga'. Se revisa en la junta semanal: lo que se ponga en amarillo o rojo entra como restricción al lookahead antes de que se vuelva atraso.",
+      "agregada": "2026-12-14",
+      "campos": [
+        "Obra",
+        "Fecha de revisión (semana)",
+        "Folio del suministro (PRC-001, 002…)",
+        "Suministro y especificación (ej. transformador 300 kVA 13.2 kV/220-127 V, tablero general, elevador 8 pasajeros)",
+        "Actividad del programa donde se instala (clave) y fecha de instalación programada",
+        "¿Está en ruta crítica? (sí / no / holgura en días)",
+        "Proveedor(es) cotizados y elegido",
+        "Tiempo de fabricación confirmado por escrito (semanas) y documento que lo respalda",
+        "Fecha límite para orden de compra y fecha real de la orden",
+        "Ficha técnica / muestra / planos de taller: fecha de envío, revisión número, fecha de aprobación",
+        "Anticipo pagado (fecha) y condiciones de pago",
+        "Fecha de embarque confirmada y fecha real de llegada a obra",
+        "Origen (nacional / importado) e incoterm; agente aduanal si aplica",
+        "Holgura de procura hoy (días) y semáforo (verde ≥ 14, amarillo 0–13, rojo negativo)",
+        "Acción si está en amarillo o rojo, responsable y fecha compromiso",
+        "Revisó (superintendente) / Comprador / Proveedor contactado"
+      ],
+      "items": [
+        "Todos los suministros fabricados sobre pedido del proyecto están en el registro (eléctrico, elevador, cancelería, HVAC, acero estructural, bombas, planta de emergencia)",
+        "Cada suministro está ligado a una actividad y fecha del programa vigente",
+        "El tiempo de fabricación está confirmado por escrito por el proveedor, no estimado de memoria",
+        "La fecha límite de orden de compra se calculó con la calculadora y tiene colchón",
+        "La ficha técnica o planos de taller se enviaron a aprobación con fecha y el plazo de revisión está pactado con el cliente o proyectista",
+        "La orden de compra salió antes de su fecha límite",
+        "Se pidió al proveedor confirmación de fecha de embarque después de la orden (no solo en la cotización)",
+        "El proveedor reconfirmó avance de fabricación en las últimas 2 semanas (foto, reporte o llamada registrada)",
+        "Los suministros en amarillo o rojo pasaron como restricción al 'Análisis de restricciones' del lookahead",
+        "Si hay riesgo de atraso imputable al cliente (ficha sin aprobar, cambio de especificación), se registró en el 'Registro diario de demoras' y en bitácora",
+        "Hay alternativa identificada (otro proveedor, equipo estándar en inventario, renta temporal) para los suministros de ruta crítica",
+        "Al llegar, el suministro se recibió con inspección y se cerró la línea con fecha real"
+      ],
+      "como_usar": [
+        "Esta semana, con el programa y el catálogo, da de alta cada suministro fabricado sobre pedido; corre la calculadora 'Suministros de entrega larga' y anota fecha límite de orden y holgura.",
+        "Pide a cada proveedor el tiempo de fabricación por escrito y, después de la orden, la fecha de embarque; llámale cada 2 semanas para reconfirmar y anota la fecha de la llamada.",
+        "En la junta semanal recorre solo las líneas en amarillo y rojo: cada una sale con acción, responsable y fecha, y entra como restricción de material al lookahead.",
+        "Si la ficha técnica no se aprueba en el plazo pactado, asiéntalo en bitácora y en el 'Registro diario de demoras' el mismo día: es el soporte de una prórroga.",
+        "Indicador: % de suministros de entrega larga que llegaron a tiempo a su instalación y días de atraso de ruta crítica atribuibles a procura; compáralos contra la obra anterior."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Last Planner System (act. nov-2026): Make-Ready Planning 'remover restricciones con anticipación' y pull planning para que materiales e información lleguen cuando y donde se necesitan; solo 54 % del trabajo planeado en la semana se termina a tiempo",
+          "url": "https://www.leanconstruction.org/last-planner-system/"
+        },
+        {
+          "titulo": "Linesight – Construction market insights Americas (24-jun-2026): los tiempos de entrega de generadores y equipo eléctrico crítico 'continúan definiendo la ruta crítica'; 86 % de los proveedores a plena capacidad en Q1 2026; recomienda involucrar proveedores temprano y asegurar lugares de producción",
+          "url": "https://www.linesight.com/insights/construction-market-insights-construction-industry-trends-and-supply-chain-dynamics-americas/"
+        },
+        {
+          "titulo": "Linbeck – Q1 2026 Subcontractor/Supply Chain Pulse (abr-2026): acero 22–24 semanas con fabricación recorrida 6–8 meses; cancelería y muro cortina +2–4 semanas; elevadores +2–3 semanas; tableros de distribución (switchgear) de 4,000 A con tiempos 'sharply increased'; HVAC regresando a lo normal; concreto sin cambio",
+          "url": "https://www.linbeck.com/wp-content/uploads/2026/04/Q1-2026-SubcontractorSupply-Chain-Pulse.pdf"
+        },
+        {
+          "titulo": "Building Design + Construction (11-sep-2026), con datos del Skanska Summer 2026 Construction Market Trends: acero estructural 40–50 semanas en algunos mercados y equipos HVAC hasta 52 semanas; generadores +8–10 % y HVAC +10–12 % de precio en 2026",
+          "url": "https://www.bdcnetwork.com/construction-costs/article/55404577/long-lead-times-on-materials-is-creating-new-project-delivery-challenges"
         }
       ]
     },
