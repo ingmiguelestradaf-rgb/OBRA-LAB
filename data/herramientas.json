@@ -3282,7 +3282,8 @@
         "Instalaciones ahogadas fijas y probadas",
         "Concreto con f'c, revenimiento y tamaño de agregado especificados",
         "Muestreo de cilindros programado",
-        "Curado iniciado en las primeras horas y registrado"
+        "Curado iniciado en las primeras horas y registrado",
+        "Varillas ahogadas con epóxico liberadas con el formato 'Liberación de varillas ahogadas con epóxico': barreno limpio, curado cumplido y prueba de jalón aprobada"
       ],
       "como_usar": [
         "Revisa con el contratista antes de que cubra o continúe el trabajo: lo que se tapa ya no se inspecciona.",
@@ -17909,6 +17910,304 @@
         {
           "titulo": "Lean Enterprise Institute – Lexicon: Yamazumi Board ('pila' o 'montón' en japonés) y Operator Balance Chart: barras apiladas con la carga de cada trabajador contra el takt",
           "url": "https://www.lean.org/lexicon-terms/yamazumi-board/"
+        }
+      ]
+    },
+    {
+      "id": "calc-varilla-epoxico",
+      "tipo": "calculadora",
+      "categoria": "Acero",
+      "titulo": "Varilla ahogada con epóxico (anclaje químico): broca, resina y cartuchos, horas de curado antes de cargar y carga de la prueba de jalón",
+      "resumen": "Cuando faltó dejar una varilla, se amplía una losa o se ancla un muro a lo existente, la varilla se ahoga con epóxico. Si el barreno queda mal limpio, con poca resina o se carga antes de tiempo, se zafa y por fuera no se nota. Esta calculadora da la broca, los ml por barreno, los cartuchos, el tiempo para colocar la varilla, las horas de curado según la temperatura del concreto, cuántas piezas probar y con qué carga. También compara los cartuchos gastados contra el volumen teórico: si se gastó menos de 100 %, hay barrenos con huecos. No calcula la profundidad: esa la da el plano o el estructurista. Ejemplo: 80 varillas #4 a 20 cm, concreto a 16 °C → broca de 5/8\", 14.3 ml por barreno, 4 cartuchos de 500 ml, 60 min para colocar, 12 h de curado y 4 pruebas de jalón a unos 4,060 kg.",
+      "agregada": "2026-12-15",
+      "entradas": [
+        {
+          "id": "num",
+          "label": "Varilla número (3, 4, 5, 6, 7, 8 o 10)",
+          "unidad": "#",
+          "valor": 4
+        },
+        {
+          "id": "hef",
+          "label": "Profundidad del barreno según plano o estructurista",
+          "unidad": "cm",
+          "valor": 20
+        },
+        {
+          "id": "n",
+          "label": "Varillas por ahogar el mismo día (mismo diámetro, profundidad y producto)",
+          "unidad": "pza",
+          "valor": 80
+        },
+        {
+          "id": "broca",
+          "label": "Broca de la ficha de tu producto (0 = usar la tabla de SET-3G)",
+          "unidad": "mm",
+          "valor": 0
+        },
+        {
+          "id": "prod",
+          "label": "Producto para tiempos: 1 = Hilti HIT-RE 500 V4, 2 = Simpson SET-3G",
+          "unidad": "1/2",
+          "valor": 1
+        },
+        {
+          "id": "temp",
+          "label": "Temperatura del concreto (no del aire), la más baja durante el curado",
+          "unidad": "°C",
+          "valor": 16
+        },
+        {
+          "id": "hum",
+          "label": "¿Concreto saturado de agua? 1 = sí, 0 = seco",
+          "unidad": "0/1",
+          "valor": 0
+        },
+        {
+          "id": "edad",
+          "label": "Edad del concreto donde se barrena",
+          "unidad": "días",
+          "valor": 28
+        },
+        {
+          "id": "cart",
+          "label": "Contenido del cartucho",
+          "unidad": "ml",
+          "valor": 500
+        },
+        {
+          "id": "desc",
+          "label": "Resina que se tira al inicio de cada cartucho o boquilla nueva",
+          "unidad": "ml",
+          "valor": 24
+        },
+        {
+          "id": "merma",
+          "label": "Merma y sobrellenado",
+          "unidad": "%",
+          "valor": 30
+        },
+        {
+          "id": "precio",
+          "label": "Precio del cartucho con tu proveedor (valor de ejemplo, cámbialo)",
+          "unidad": "$",
+          "valor": 1000
+        },
+        {
+          "id": "tau",
+          "label": "Adherencia nominal de la ficha del producto (ejemplo: tipo HV de FDOT, cámbialo)",
+          "unidad": "kg/cm²",
+          "valor": 76
+        },
+        {
+          "id": "fy",
+          "label": "Fluencia de la varilla (fy)",
+          "unidad": "kg/cm²",
+          "valor": 4200
+        },
+        {
+          "id": "usados",
+          "label": "Cartuchos gastados al terminar (con decimales; 0 si aún no colocas)",
+          "unidad": "pza",
+          "valor": 3.1
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Diámetro de broca",
+          "formula": "(broca>0?broca:({3:0.5,4:0.625,5:0.75,6:0.875,7:1,8:1.125,10:1.375}[num])*25.4)",
+          "unidad": "mm",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Resina por barreno (teórica, sin merma)",
+          "formula": "(Math.PI/4*(Math.pow((broca>0?broca:({3:0.5,4:0.625,5:0.75,6:0.875,7:1,8:1.125,10:1.375}[num])*25.4)/10,2)-Math.pow(({3:0.95,4:1.27,5:1.59,6:1.91,7:2.22,8:2.54,10:3.18}[num]),2))*hef)",
+          "unidad": "ml",
+          "decimales": 1
+        },
+        {
+          "label": "Cartuchos por pedir",
+          "formula": "Math.ceil((Math.PI/4*(Math.pow((broca>0?broca:({3:0.5,4:0.625,5:0.75,6:0.875,7:1,8:1.125,10:1.375}[num])*25.4)/10,2)-Math.pow(({3:0.95,4:1.27,5:1.59,6:1.91,7:2.22,8:2.54,10:3.18}[num]),2))*hef)*n*(1+merma/100)/(cart-desc)-1e-9)",
+          "unidad": "cartuchos",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Costo de resina por varilla",
+          "formula": "Math.ceil((Math.PI/4*(Math.pow((broca>0?broca:({3:0.5,4:0.625,5:0.75,6:0.875,7:1,8:1.125,10:1.375}[num])*25.4)/10,2)-Math.pow(({3:0.95,4:1.27,5:1.59,6:1.91,7:2.22,8:2.54,10:3.18}[num]),2))*hef)*n*(1+merma/100)/(cart-desc)-1e-9)*precio/n",
+          "unidad": "$/pza",
+          "decimales": 2
+        },
+        {
+          "label": "Tiempo máximo para meter y acomodar la varilla",
+          "formula": "(prod===1?(temp<5||temp>40?NaN:temp<10?120:temp<15?90:temp<20?60:temp<25?30:temp<30?20:temp<35?15:temp<40?12:10):prod===2?(temp<5||temp>38?NaN:temp<=10?75:temp<=16?50:temp<=21?35:temp<=32?25:15):NaN)",
+          "unidad": "min",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Curado antes de mover, amarrar o cargar",
+          "formula": "((prod===1?(temp<5||temp>40?NaN:temp<10?24:temp<15?16:temp<20?12:temp<25?7:temp<30?6:temp<35?5:temp<40?4.5:4):prod===2?(temp<5||temp>38?NaN:temp<10?192:temp<16?72:temp<21?48:24):NaN)*(hum?2:1))",
+          "unidad": "h",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Edad del concreto contra el mínimo de 21 días (negativo = esperar o consultar al estructurista)",
+          "formula": "edad-21",
+          "unidad": "días",
+          "decimales": 0,
+          "semaforo": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Profundidad dentro del rango del reporte SET-3G (1 = sí, 0 = no)",
+          "formula": "(hef>=({3:2.375,4:2.75,5:3.125,6:3.5,7:3.75,8:4,10:5}[num])*2.54-0.05&&hef<=({3:7.5,4:10,5:12.5,6:15,7:17.5,8:20,10:25}[num])*2.54+0.05)?1:0",
+          "unidad": "",
+          "decimales": 0,
+          "semaforo": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Varillas por probar a jalón (4 por cada lote de hasta 100)",
+          "formula": "Math.floor(n/100)*4+Math.min(4,n%100)",
+          "unidad": "pza",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Carga de prueba (menor de 67 % de adherencia y 80 % de fluencia)",
+          "formula": "Math.min(0.67*tau*Math.PI*({3:0.95,4:1.27,5:1.59,6:1.91,7:2.22,8:2.54,10:3.18}[num])*hef,0.8*fy*({3:0.71,4:1.27,5:1.98,6:2.85,7:3.88,8:5.07,10:7.94}[num]))",
+          "unidad": "kg",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Resina colocada contra la teórica (menos de 100 % = barrenos con huecos)",
+          "formula": "(usados>0?usados:NaN)*(cart-desc)/((Math.PI/4*(Math.pow((broca>0?broca:({3:0.5,4:0.625,5:0.75,6:0.875,7:1,8:1.125,10:1.375}[num])*25.4)/10,2)-Math.pow(({3:0.95,4:1.27,5:1.59,6:1.91,7:2.22,8:2.54,10:3.18}[num]),2))*hef)*n)*100",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            110,
+            100
+          ]
+        }
+      ],
+      "como_usar": [
+        "Pide al estructurista la profundidad y el producto por escrito. Captura número de varilla, profundidad y piezas; si tu producto no es SET-3G, pon la broca que marca su ficha.",
+        "Mide la temperatura del concreto con termómetro infrarrojo o de contacto a la hora más fría y captúrala. Con esas horas de curado pon en cada zona un letrero: 'No tocar hasta: día y hora'.",
+        "Pide los cartuchos que salen. Cada vez que cambies de boquilla tira la resina inicial hasta que el color sea parejo: si vas a parar más que el tiempo de trabajo, cuenta otra boquilla.",
+        "Al terminar, captura los cartuchos gastados: rojo (menos de 100 %) significa que faltó resina; no liberes esa zona hasta probar más varillas.",
+        "Pasado el curado, prueba a jalón el número de piezas indicado, elegidas al azar por la supervisión. Cambia la adherencia del ejemplo por la de la ficha y confirma la carga con el estructurista: cerca de un borde o con poca profundidad el concreto puede romper antes.",
+        "Indicador: % de varillas probadas que pasan a la primera y resina colocada contra teórica. Pruébalo en un frente durante 2 semanas; adóptalo si ninguna zona queda abajo de 100 % y todas las pruebas pasan."
+      ],
+      "fuentes": [
+        {
+          "titulo": "ICC-ES ESR-4057, Simpson SET-3G (reemitido abr-2026, suplementos revisados nov-2026): broca y profundidad mínima y máxima por varilla #3 a #10, tiempos de gel y curado por temperatura, carga de prueba ≤ 67 % de la adherencia nominal u 80 % de fluencia, inspección continua",
+          "url": "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-4057.pdf"
+        },
+        {
+          "titulo": "Hilti – Instrucciones de uso HIT-RE 500 V4: tiempos de trabajo y curado por temperatura, limpieza del barreno, descarte de 24 ml (4 bombeos) en cartucho de 500 ml y 18 ml (3 bombeos) en el de 330 ml",
+          "url": "https://cdn.prod.website-files.com/68c1b01fd728a2a78231d4db/699df7149fbb2c9e66cf4596_OI-HIT-RE-500-V4-RoW-web-Operating-Instruction-PUB-5638036-000-compressed.pdf"
+        },
+        {
+          "titulo": "Construction Canada, A. Ahrabi / Hilti (8-jul-2026) – Quality assurance of post-installed anchors in CSA A23.3-24: prueba confinada ASTM E3121 al menor de 67 % de la adherencia característica u 80 % de la fluencia, mínimo 10 s, después del curado completo",
+          "url": "https://www.constructioncanada.net/quality-assurance-of-post-installed-anchors-in-csa-a23-3-24/"
+        },
+        {
+          "titulo": "CAMA – Special Inspection Guidelines for Post-installed Anchors (rev. 21-oct-2025): carga sostenida 15 s sin movimiento ni caída de presión, 10–20 % de cada tipo y diámetro en obras grandes, instalador certificado en horizontal o hacia arriba con tensión sostenida",
+          "url": "https://assets.noviams.com/novi-file-uploads/cama/PDFs_and_Documents/CAMA_Special_Inspeciton_Guidlines.pdf"
+        },
+        {
+          "titulo": "FDOT – Especificación 416/937 de anclas y varillas postinstaladas (rev. 20-ago-2024): lotes de máximo 100 piezas del mismo día, 4 pruebas por lote (todas si son 3 o menos) y 2 pruebas más por cada falla",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/special-case/developmental/dev416-937pias-(8-20-24).pdf?sfvrsn=e2037466_1"
+        },
+        {
+          "titulo": "Hilti, Ask an Engineer – ACI 318-19, 17.2.2: concreto de 21 días como mínimo para anclas adhesivas, además de la resistencia mínima del reporte del producto",
+          "url": "https://www.hilti.com/engineering/question/concrete-agestrength-at-time-of-installation-for-epoxy/bfejgt"
+        }
+      ]
+    },
+    {
+      "id": "fmt-varilla-epoxico",
+      "tipo": "formato",
+      "categoria": "Acero",
+      "titulo": "Liberación de varillas ahogadas con epóxico: barreno, limpieza, inyección, curado y prueba de jalón por lote",
+      "resumen": "Un formato por lote (mismo día, producto, diámetro y profundidad, máximo 100 piezas). Deja registro de lo que ya no se ve cuando la varilla está puesta: profundidad medida, barreno limpio, lote y caducidad de la resina, hora en que se puede cargar y resultado de cada prueba de jalón.",
+      "agregada": "2026-12-15",
+      "campos": [
+        "Obra",
+        "Elemento, eje y nivel",
+        "Plano o RFI que autoriza el anclaje (estructurista)",
+        "Varilla (#), profundidad especificada (cm) y número de piezas del lote",
+        "Producto, número de lote y caducidad",
+        "Colado existente: fecha y edad (mínimo 21 días)",
+        "Broca usada (diámetro)",
+        "Temperatura del concreto (°C) y condición: seco o saturado",
+        "Instalador (nombre y capacitación o certificado)",
+        "Fecha y hora de la última inyección",
+        "Fecha y hora en que se puede cargar",
+        "Cartuchos gastados y % contra lo teórico",
+        "Equipo de prueba (gato, manómetro) y fecha de calibración",
+        "Piezas probadas: ubicación, carga aplicada (kg), segundos sostenidos y resultado",
+        "Varillas rechazadas y reparación autorizada",
+        "Residente, contratista y supervisión (nombre y firma)"
+      ],
+      "items": [
+        "Anclaje autorizado por el estructurista con producto, diámetro y profundidad por escrito",
+        "Concreto con 21 días o más y con la resistencia de proyecto; si es más joven, autorización por escrito del estructurista",
+        "Acero existente localizado con detector antes de barrenar; ninguna varilla, ducto o cable de presfuerzo cortado",
+        "Barreno hecho con rotomartillo y la broca de la ficha (no con corona de diamante, salvo que la ficha lo permita)",
+        "Profundidad medida en cada barreno y marcada con cinta en la varilla",
+        "Barreno limpio con la secuencia de la ficha: soplar desde el fondo con aire sin aceite, cepillar con el cepillo del diámetro correcto y volver a soplar hasta que no salga polvo",
+        "Barreno sin agua estancada; si llovió o entró polvo después, se limpió otra vez",
+        "Cartucho vigente, guardado a la temperatura de la ficha, y primera resina tirada hasta salir de color parejo",
+        "Inyección desde el fondo hacia afuera, con extensión o tapón en barrenos hondos, horizontales o hacia arriba, sin burbujas",
+        "Varilla limpia, sin aceite ni óxido suelto, metida girando hasta la marca dentro del tiempo de trabajo",
+        "Sale resina en la boca del barreno en todas las piezas",
+        "Nadie movió, amarró ni enderezó la varilla durante el curado; letrero con hora de liberación colocado",
+        "En barrenos horizontales o hacia arriba con tensión permanente: instalador certificado e inspección durante toda la colocación",
+        "Resina gastada igual o mayor a la teórica",
+        "Prueba de jalón hecha después del curado completo, en piezas elegidas al azar por la supervisión",
+        "Carga sostenida 15 segundos sin movimiento visible ni caída de presión en el manómetro",
+        "Si una pieza falló: 2 pruebas más por cada falla en piezas vecinas, causa identificada y reparación definida por el estructurista"
+      ],
+      "como_usar": [
+        "Llena los datos del lote y el producto antes de barrenar; sin autorización del estructurista no se empieza.",
+        "Revisa junto con el instalador los primeros 5 barrenos completos (profundidad, limpieza e inyección) y corrige ahí la técnica; después revisa al azar durante el turno.",
+        "Con la calculadora 'Varilla ahogada con epóxico' saca la hora de liberación, cuántas piezas probar y la carga; anótalas en el formato y en el letrero de la zona.",
+        "Prueba a jalón pasado el curado, toma foto del manómetro en cada pieza y no dejes colar ni amarrar hasta firmar. El muestreo de 4 por lote es una referencia de Florida (FDOT): si tu proyecto o el DRO pide más, manda eso.",
+        "Archiva el formato con la ficha técnica y las fotos en el expediente de calidad y anota la liberación en la bitácora."
+      ],
+      "fuentes": [
+        {
+          "titulo": "CAMA – Special Inspection Guidelines for Post-installed Anchors (rev. 21-oct-2025): carga sostenida 15 s sin movimiento ni caída de presión, 10–20 % de cada tipo y diámetro en obras grandes, instalador certificado en horizontal o hacia arriba con tensión sostenida",
+          "url": "https://assets.noviams.com/novi-file-uploads/cama/PDFs_and_Documents/CAMA_Special_Inspeciton_Guidlines.pdf"
+        },
+        {
+          "titulo": "FDOT – Especificación 416/937 de anclas y varillas postinstaladas (rev. 20-ago-2024): lotes de máximo 100 piezas del mismo día, 4 pruebas por lote (todas si son 3 o menos) y 2 pruebas más por cada falla",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/special-case/developmental/dev416-937pias-(8-20-24).pdf?sfvrsn=e2037466_1"
+        },
+        {
+          "titulo": "Construction Canada, A. Ahrabi / Hilti (8-jul-2026) – Quality assurance of post-installed anchors in CSA A23.3-24: prueba confinada ASTM E3121 al menor de 67 % de la adherencia característica u 80 % de la fluencia, mínimo 10 s, después del curado completo",
+          "url": "https://www.constructioncanada.net/quality-assurance-of-post-installed-anchors-in-csa-a23-3-24/"
+        },
+        {
+          "titulo": "Othman y Ramey (Concrete 2023, Concrete Institute of Australia) – Guidance on the Proof Testing of Post-Installed Anchors: errores de instalación frecuentes y criterio de falla (caída de más de 10 % en 30 s)",
+          "url": "https://ciaconference.com.au/concrete2023/pdf/full-paper_165.pdf"
+        },
+        {
+          "titulo": "ICC-ES ESR-4057, Simpson SET-3G (reemitido abr-2026, suplementos revisados nov-2026): broca y profundidad mínima y máxima por varilla #3 a #10, tiempos de gel y curado por temperatura, carga de prueba ≤ 67 % de la adherencia nominal u 80 % de fluencia, inspección continua",
+          "url": "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-4057.pdf"
+        },
+        {
+          "titulo": "Hilti, Ask an Engineer – ACI 318-19, 17.2.2: concreto de 21 días como mínimo para anclas adhesivas, además de la resistencia mínima del reporte del producto",
+          "url": "https://www.hilti.com/engineering/question/concrete-agestrength-at-time-of-installation-for-epoxy/bfejgt"
         }
       ]
     }

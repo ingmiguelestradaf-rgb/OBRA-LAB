@@ -1,6 +1,47 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-15",
+      "titulo": "Calidad: varillas ahogadas con epóxico que no se zafan — broca, resina, curado y prueba de jalón",
+      "resumen": "La varilla ahogada con epóxico se ve igual esté bien o mal colocada. 1) 'Varilla ahogada con epóxico' da broca, ml por barreno, cartuchos, minutos para colocar, horas de curado según la temperatura del concreto, piezas por probar y carga de prueba; además detecta barrenos con huecos comparando la resina gastada contra la teórica. Ejemplo verificado: 80 varillas #4 a 20 cm con el concreto a 16 °C → broca de 5/8\", 14.3 ml por barreno, 4 cartuchos de 500 ml, 12 h de curado (HIT-RE 500 V4) o 48 h (SET-3G) y 4 pruebas a unos 4,060 kg. 2) Su formato libera cada lote: autorización, limpieza, inyección, curado y jalón. Lo nuevo: el reporte ICC-ES de SET-3G se reemitió en abril de 2026 y la norma canadiense CSA A23.3-24, explicada en julio de 2026, ya fija la carga de prueba (67 % de adherencia u 80 % de fluencia). Son referencias extranjeras: en tu obra manda el proyecto estructural. No se pudo verificar un precio oficial en México, así que el precio del cartucho es un ejemplo que debes cambiar. Mejora: el checklist 'Columnas, trabes y losas' ahora pide esta liberación.",
+      "herramientas": [
+        "calc-varilla-epoxico",
+        "fmt-varilla-epoxico",
+        "qc-estructura"
+      ],
+      "como_aplicarlo": "1) Haz hoy una lista de las varillas ahogadas pendientes y pide al estructurista profundidad, producto y carga de prueba por escrito. 2) En el primer lote mide la temperatura del concreto, saca cartuchos y hora de liberación con la calculadora, y revisa con el instalador los primeros 5 barrenos. 3) Cumplido el curado, prueba a jalón 4 piezas al azar por lote, sostén 15 segundos y firma el formato antes de amarrar o colar.",
+      "fuentes": [
+        {
+          "titulo": "ICC-ES ESR-4057, Simpson SET-3G (reemitido abr-2026, suplementos revisados nov-2026): broca y profundidad mínima y máxima por varilla #3 a #10, tiempos de gel y curado por temperatura, carga de prueba ≤ 67 % de la adherencia nominal u 80 % de fluencia, inspección continua",
+          "url": "https://www.icc-es.org/wp-content/uploads/report-directory/ESR-4057.pdf"
+        },
+        {
+          "titulo": "Construction Canada, A. Ahrabi / Hilti (8-jul-2026) – Quality assurance of post-installed anchors in CSA A23.3-24: prueba confinada ASTM E3121 al menor de 67 % de la adherencia característica u 80 % de la fluencia, mínimo 10 s, después del curado completo",
+          "url": "https://www.constructioncanada.net/quality-assurance-of-post-installed-anchors-in-csa-a23-3-24/"
+        },
+        {
+          "titulo": "Hilti – Instrucciones de uso HIT-RE 500 V4: tiempos de trabajo y curado por temperatura, limpieza del barreno, descarte de 24 ml (4 bombeos) en cartucho de 500 ml y 18 ml (3 bombeos) en el de 330 ml",
+          "url": "https://cdn.prod.website-files.com/68c1b01fd728a2a78231d4db/699df7149fbb2c9e66cf4596_OI-HIT-RE-500-V4-RoW-web-Operating-Instruction-PUB-5638036-000-compressed.pdf"
+        },
+        {
+          "titulo": "CAMA – Special Inspection Guidelines for Post-installed Anchors (rev. 21-oct-2025): carga sostenida 15 s sin movimiento ni caída de presión, 10–20 % de cada tipo y diámetro en obras grandes, instalador certificado en horizontal o hacia arriba con tensión sostenida",
+          "url": "https://assets.noviams.com/novi-file-uploads/cama/PDFs_and_Documents/CAMA_Special_Inspeciton_Guidlines.pdf"
+        },
+        {
+          "titulo": "FDOT – Especificación 416/937 de anclas y varillas postinstaladas (rev. 20-ago-2024): lotes de máximo 100 piezas del mismo día, 4 pruebas por lote (todas si son 3 o menos) y 2 pruebas más por cada falla",
+          "url": "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/special-case/developmental/dev416-937pias-(8-20-24).pdf?sfvrsn=e2037466_1"
+        },
+        {
+          "titulo": "Hilti, Ask an Engineer – ACI 318-19, 17.2.2: concreto de 21 días como mínimo para anclas adhesivas, además de la resistencia mínima del reporte del producto",
+          "url": "https://www.hilti.com/engineering/question/concrete-agestrength-at-time-of-installation-for-epoxy/bfejgt"
+        },
+        {
+          "titulo": "Othman y Ramey (Concrete 2023, Concrete Institute of Australia) – Guidance on the Proof Testing of Post-Installed Anchors: errores de instalación frecuentes y criterio de falla (caída de más de 10 % en 30 s)",
+          "url": "https://ciaconference.com.au/concrete2023/pdf/full-paper_165.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-14",
       "titulo": "Avance y programa: suministros de entrega larga (transformador, tableros, elevador, cancelería, HVAC, acero) — cuántos días te quedan para pedir sin atrasar la instalación y registro de procura revisado cada semana",
       "resumen": "En 2026 la procura se volvió ruta crítica: Linbeck reporta acero a 22–24 semanas y tableros de 4,000 A con tiempos muy al alza (Q1 2026); Skanska, vía BD+C, acero estructural a 40–50 semanas en algunos mercados y HVAC hasta 52 (sep-2026); Linesight dice que el equipo eléctrico crítico sigue definiendo la ruta crítica (jun-2026). 1) 'Suministros de entrega larga' cuenta hacia atrás desde la fecha de instalación del programa (recepción, flete, fabricación con colchón, ficha técnica y orden de compra) y da la holgura de procura con semáforo; ejemplo: instalación en 180 días y 16 semanas de fábrica con 20 % de colchón: 177 días de procura, holgura de 3 días (amarillo), orden de compra a más tardar el día 13. 2) 'Registro de procura' sigue cada suministro por hitos y lo pasa como restricción al lookahead cuando entra en amarillo o rojo. Mejora: el 'Análisis de restricciones' ahora incluye la revisión del registro de procura, porque 6 semanas no alcanzan para material fabricado sobre pedido. Lo que no se pudo verificar: tiempos de entrega propios del mercado de Tijuana o de fabricantes mexicanos; las cifras citadas son de EUA y de una columna de un fabricante (fuente interesada), por eso la calculadora pide el plazo confirmado por escrito del proveedor.",
