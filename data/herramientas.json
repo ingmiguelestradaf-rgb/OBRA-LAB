@@ -1771,7 +1771,8 @@
         "Descarga y acarreo de bultos de cemento, cal o mortero sin que nadie cargue solo más de 25 kg: acopio en tarima elevada, diablito o carretilla, y LI calculado en 'Bultos de cemento, cal y mortero'",
         "Cada actividad de riesgo del día tiene su 'Análisis de seguridad en el trabajo (AST)' firmado por la cuadrilla y pegado en el frente",
         "Bombas pluma, grúas, retros y andamios junto a cables de CFE con distancia de la Tabla 7 de la NOM-031 calculada (3.10 m mínimo hasta 50 kV) y tapial o señal de altura a menos de 3 m",
-        "PEC de protección civil admitido, Unidad Interna activa y constancias de los 4 cursos con menos de 1 año (carpeta en la caseta)"
+        "PEC de protección civil admitido, Unidad Interna activa y constancias de los 4 cursos con menos de 1 año (carpeta en la caseta)",
+        "Corte, ranurado, esmerilado y demolición de concreto, block o cerámica con agua al disco o aspiradora, respirador del factor calculado en 'Polvo de sílice al cortar, esmerilar o demoler' y sin barrido en seco"
       ],
       "como_usar": [
         "Haz el recorrido con un representante de cada contratista.",
@@ -1782,7 +1783,8 @@
         "Una entrada a cisterna, fosa o cárcamo sin permiso o sin medición de gases es hallazgo crítico: saca al personal, mide y ventila con 'Ventilación de espacio confinado'. Al cierre de mes captura los casos en 'Indicadores de accidentabilidad'.",
         "Un andamio que pasa de 4:1 sin amarres o sobrecargado, o una soldadura sin permiso de trabajo en caliente, es hallazgo crítico: baja al personal o apaga el equipo y corrige con 'Andamio tubular' o 'Permiso de trabajo en caliente' antes de reanudar.",
         "Un nivel sin extintor, un extintor descargado o un operador de demoledor o cortadora sin protector auditivo es hallazgo crítico: corrígelo antes de seguir y revisa con 'Extintores para la obra' o 'Control de ruido y protección auditiva'.",
-        "Una actividad de riesgo sin AST firmado, o un peón cargando bultos de 50 kg al hombro, es hallazgo crítico: para la tarea, llena el AST con la cuadrilla o cambia a diablito, tarima elevada o bulto de 25 kg antes de reanudar."
+        "Una actividad de riesgo sin AST firmado, o un peón cargando bultos de 50 kg al hombro, es hallazgo crítico: para la tarea, llena el AST con la cuadrilla o cambia a diablito, tarima elevada o bulto de 25 kg antes de reanudar.",
+        "Una nube de polvo visible al cortar concreto o block, o barrer en seco ese polvo, es hallazgo crítico: para el corte, pon agua o aspiración y llena 'Corte y demolición sin polvo' antes de reanudar."
       ],
       "fuentes": [
         {
@@ -1812,6 +1814,10 @@
         {
           "titulo": "NOM-036-1-STPS-2018, Factores de riesgo ergonómico – Manejo manual de cargas (DOF): 2.1 no aplica a cargas menores de 3 kg; Tabla 1 masa máxima 25 kg hombres de 18 a 45 años, 20 kg mujeres de 18 a 45, 15 kg mujeres mayores de 45; 4.9 métodos válidos (ecuación de NIOSH, ISO 11228); Cap. 7 análisis y evaluación; 8.3 b) 1) embarazadas no más de 10 kg; 8.3 b) 3) grupos de carga (2 personas = 2/3 de la suma, 3 = la mitad) o ayudas mecánicas; 8.3 b) 5) tope de 10,000 kg por jornada de 8 h a menos de 10 m y 6,000 kg hasta 20 m; Cap. 9 examen médico inicial y anual; Cap. 10 capacitación al ingreso y cada 2 años",
           "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5544579"
+        },
+        {
+          "titulo": "NOM-010-STPS-2014 Agentes químicos contaminantes del ambiente laboral (texto publicado por la Secretaría de Economía): sílice cristalina cuarzo 0.025 mg/m³ fracción respirable, cancerígeno A2; 10.4.1 límite corregido cuando la jornada no es de 8 h o la semana no es de 40 h; 11.8 cancerígenos por debajo de la mitad del límite; 10.3.1 y 15.1 laboratorio acreditado y aprobado; cap. 12 exámenes médicos; 13.2 capacitación cada 12 meses",
+          "url": "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/010stps2014.pdf"
         }
       ]
     },
@@ -18208,6 +18214,289 @@
         {
           "titulo": "Hilti, Ask an Engineer – ACI 318-19, 17.2.2: concreto de 21 días como mínimo para anclas adhesivas, además de la resistencia mínima del reporte del producto",
           "url": "https://www.hilti.com/engineering/question/concrete-agestrength-at-time-of-installation-for-epoxy/bfejgt"
+        }
+      ]
+    },
+    {
+      "id": "calc-polvo-silice",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Polvo de sílice al cortar, esmerilar o demoler concreto y block: cuántas veces pasas el límite de la NOM-010, cuánto baja con agua y qué respirador alcanza",
+      "resumen": "El polvo fino del concreto, block, tabique y cerámica trae sílice cristalina, que causa silicosis y cáncer de pulmón. La NOM-010-STPS-2014 fija 0.025 mg/m³ respirable para 8 h y baja el límite con jornadas más largas. Captura hasta 3 tareas del día (nivel en seco, horas reales de herramienta trabajando y reducción por agua o extracción) y obtienes la exposición promedio, las veces que pasa el límite, el factor de protección que necesita el respirador y el agua que hay que llevar al corte. Ejemplo: 1 h de cortadora, 30 min de esmeril y 1 h de rompedor en jornada de 9 h y 48 h por semana dan 15 veces el límite en seco; con agua y extracción bajan a 3.2 veces, y con respirador de media cara bien ajustado queda en un tercio del límite. Es una estimación para decidir controles: los niveles de ejemplo son casos altos publicados por OSHA, no mediciones de tu obra. El cumplimiento legal se demuestra con muestreo de laboratorio acreditado.",
+      "agregada": "2026-12-16",
+      "entradas": [
+        {
+          "id": "hd",
+          "label": "Duración de la jornada",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "hs",
+          "label": "Horas trabajadas por semana",
+          "unidad": "h",
+          "valor": 48
+        },
+        {
+          "id": "c1",
+          "label": "Tarea 1, cortadora de disco: sílice respirable en seco (1.5 al exterior; hasta 10 en interior)",
+          "unidad": "mg/m³",
+          "valor": 1.5
+        },
+        {
+          "id": "t1",
+          "label": "Tarea 1: horas reales con el disco cortando",
+          "unidad": "h",
+          "valor": 1
+        },
+        {
+          "id": "r1",
+          "label": "Tarea 1: reducción por control (agua continua al disco 85; en seco 0)",
+          "unidad": "%",
+          "valor": 85
+        },
+        {
+          "id": "c2",
+          "label": "Tarea 2, esmeril sobre concreto: sílice en seco (1.2 al exterior; 4.5 en interior)",
+          "unidad": "mg/m³",
+          "valor": 1.2
+        },
+        {
+          "id": "t2",
+          "label": "Tarea 2: horas reales esmerilando",
+          "unidad": "h",
+          "valor": 0.5
+        },
+        {
+          "id": "r2",
+          "label": "Tarea 2: reducción por control (guarda con aspiradora 69; en seco 0)",
+          "unidad": "%",
+          "valor": 69
+        },
+        {
+          "id": "c3",
+          "label": "Tarea 3, rompedor o cincelado: sílice en seco (0.2 a 0.8 al exterior; 0.9 a 4.3 en interior)",
+          "unidad": "mg/m³",
+          "valor": 0.5
+        },
+        {
+          "id": "t3",
+          "label": "Tarea 3: horas reales rompiendo",
+          "unidad": "h",
+          "valor": 1
+        },
+        {
+          "id": "r3",
+          "label": "Tarea 3: reducción por control (rocío de agua en la punta 71; en seco 0)",
+          "unidad": "%",
+          "valor": 71
+        },
+        {
+          "id": "fp",
+          "label": "Factor de protección del respirador, con prueba de ajuste y sin barba (media cara o N95 = 10; cara completa = 50; sin respirador, paliacate o cubrebocas = 1)",
+          "unidad": "",
+          "valor": 10
+        },
+        {
+          "id": "q",
+          "label": "Agua al disco de la cortadora (mínimo 0.5; manda el manual del equipo)",
+          "unidad": "L/min",
+          "valor": 0.5
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Límite de la NOM-010 corregido a tu jornada",
+          "formula": "0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)",
+          "unidad": "mg/m³",
+          "decimales": 4
+        },
+        {
+          "label": "Exposición promedio de la jornada si todo se hace en seco",
+          "formula": "(c1*t1+c2*t2+c3*t3)/hd",
+          "unidad": "mg/m³",
+          "decimales": 3
+        },
+        {
+          "label": "Veces que pasas el límite en seco, sin respirador",
+          "formula": "((c1*t1+c2*t2+c3*t3)/hd)/(0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1))",
+          "unidad": "veces",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Exposición promedio con agua o extracción",
+          "formula": "(c1*(1-r1/100)*t1+c2*(1-r2/100)*t2+c3*(1-r3/100)*t3)/hd",
+          "unidad": "mg/m³",
+          "decimales": 3
+        },
+        {
+          "label": "Veces el límite con agua o extracción, sin respirador",
+          "formula": "((c1*(1-r1/100)*t1+c2*(1-r2/100)*t2+c3*(1-r3/100)*t3)/hd)/(0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1))",
+          "unidad": "veces",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Margen sin respirador (verde ≥ 50 % = abajo de la mitad del límite; rojo = lo rebasa)",
+          "formula": "100*(1-((c1*(1-r1/100)*t1+c2*(1-r2/100)*t2+c3*(1-r3/100)*t3)/hd)/(0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)))",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            50,
+            0
+          ]
+        },
+        {
+          "label": "Factor de protección mínimo para quedar abajo de la mitad del límite (hasta 10 media cara; de 10 a 50 cara completa; más de 50 cambia el método)",
+          "formula": "Math.max(1,((c1*(1-r1/100)*t1+c2*(1-r2/100)*t2+c3*(1-r3/100)*t3)/hd)/(0.5*0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)))",
+          "unidad": "",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Margen con agua o extracción y el respirador capturado (verde ≥ 50 %)",
+          "formula": "100*(1-((c1*(1-r1/100)*t1+c2*(1-r2/100)*t2+c3*(1-r3/100)*t3)/hd)/Math.max(1,fp)/(0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)))",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            50,
+            0
+          ]
+        },
+        {
+          "label": "Margen con solo el respirador, cortando en seco",
+          "formula": "100*(1-((c1*t1+c2*t2+c3*t3)/hd)/Math.max(1,fp)/(0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)))",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            50,
+            0
+          ]
+        },
+        {
+          "label": "Horas máximas de la tarea 1 con tus controles y respirador sin pasar la mitad del límite",
+          "formula": "c1*(1-r1/100)>0?Math.max(0,Math.min(hd,(0.5*0.025*Math.min(1,hd>8?8/hd*(24-hd)/16:1,hs>40?40/hs*(168-hs)/128:1)*Math.max(1,fp)*hd-c2*(1-r2/100)*t2-c3*(1-r3/100)*t3)/(c1*(1-r1/100)))):hd",
+          "unidad": "h",
+          "decimales": 1
+        },
+        {
+          "label": "Agua que debes tener en el punto de corte para el día",
+          "formula": "q*60*t1",
+          "unidad": "L",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Cronometra cuánto tiempo está realmente cortando, esmerilando o rompiendo el trabajador más expuesto; captura esas horas y no la jornada completa. Deja en 0 las horas de las tareas que no hace.",
+        "Corre primero con reducción 0 y factor 1: es lo que respira hoy si corta en seco con paliacate. Si trabaja en interior, sótano o cubo cerrado usa los valores de interior.",
+        "Captura el control que sí vas a poner (agua al disco, guarda con aspiradora o rocío) y lee el factor mínimo del respirador. El agua o la extracción van primero; el respirador cubre lo que falta.",
+        "Si el margen con respirador no sale verde, baja las horas por persona rotando, pasa los cortes a una estación al exterior o pide las piezas a medida; no lo resuelvas con doble cubrebocas.",
+        "Llena 'Corte y demolición sin polvo' con el resultado y programa el muestreo con laboratorio acreditado para la cuadrilla más expuesta. Indicador: % de cortes vistos con agua o extracción funcionando (meta 100 %)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-010-STPS-2014 Agentes químicos contaminantes del ambiente laboral (texto publicado por la Secretaría de Economía): sílice cristalina cuarzo 0.025 mg/m³ fracción respirable, cancerígeno A2; 10.4.1 límite corregido cuando la jornada no es de 8 h o la semana no es de 40 h; 11.8 cancerígenos por debajo de la mitad del límite; 10.3.1 y 15.1 laboratorio acreditado y aprobado; cap. 12 exámenes médicos; 13.2 capacitación cada 12 meses",
+          "url": "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/010stps2014.pdf"
+        },
+        {
+          "titulo": "Sika México – Hoja de datos de seguridad Sikaflex SOLO (rev. 29-jun-2026): confirma cuarzo respirable VLE-PPT 0.025 mg/m³ según NOM-010-STPS-2014",
+          "url": "https://mex.sika.com/content/dam/dms/mx01/r/sikaflex-solo-hs.pdf"
+        },
+        {
+          "titulo": "OSHA 3362-04 (2009, guía no obligatoria de EUA) – Controlling Silica Exposures in Construction: cortadora manual en seco 1.5 mg/m³ al exterior y hasta 10 en interior; agua mínima 0.13 gal/min (≈ 0.5 L/min); esmeril más de 1.2 mg/m³ al exterior y 4.5 en interior; rompedor en seco al exterior 0.2 a 0.8 mg/m³; aspiradora de 25 cfm por pulgada de disco",
+          "url": "https://www.silica-safe.org/wp-content/uploads/2026/01/OSHA-Controlling-Silica-Exposure-in-Construction.pdf"
+        },
+        {
+          "titulo": "Shepherd y Woskie (2013), Controlling dust from concrete saw cutting: cortar con agua redujo 85 % el polvo respirable contra cortar en seco",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23252479/"
+        },
+        {
+          "titulo": "IRSST (Quebec), Sauvé et al. 2013: en tareas de construcción, el agua integrada a la herramienta redujo 71 % la sílice y la extracción integrada 69 %",
+          "url": "https://pharesst.irsst.qc.ca/cgi/viewcontent.cgi?article=1284&context=rapports-scientifique"
+        },
+        {
+          "titulo": "OSHA 3352 – Factores de protección asignados: media cara o mascarilla desechable 10, cara completa 50, siempre con prueba de ajuste y programa de protección respiratoria",
+          "url": "https://www.osha.gov/Publications/3352-APF-respirators.pdf"
+        },
+        {
+          "titulo": "Ajuste de límites para jornadas largas, modelo Brief y Scala: diario 8/T × (24−T)/16 y semanal 40/T × (168−T)/128; se usa el que más reduce",
+          "url": "https://tsp.esta.org/tsp/working_groups/FS/docs/Adjusting_TWAs_for_long_shifts.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-control-polvo-silice",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Corte y demolición sin polvo: liberación diaria de cortadora, esmeril, rotomartillo y rompedor (agua, aspiración, respirador y limpieza sin barrer en seco)",
+      "resumen": "Revisión de 5 minutos antes de cortar, ranurar, esmerilar, perforar o demoler concreto, block, tabique, cantera o cerámica. Verifica que el agua llegue al disco, que la aspiradora jale, que el respirador selle y que el polvo no se barra en seco ni se sopletee. Deja registro de quién se expone, cuántas horas y con qué control, que es la base para el estudio de la NOM-010-STPS-2014 y los exámenes médicos. Se usa junto con 'Polvo de sílice al cortar, esmerilar o demoler'.",
+      "agregada": "2026-12-16",
+      "campos": [
+        "Obra, fecha y frente",
+        "Contratista y cabo responsable",
+        "Tarea y material (corte de block, ranura en muro, demolición de firme, barrenos)",
+        "Lugar: exterior, interior o cerrado (sótano, cubo, baño)",
+        "Herramienta: tipo, diámetro de disco, eléctrica, de batería o de gasolina",
+        "Control: agua (L/min y litros disponibles), guarda con aspiradora (caudal y filtro) o rocío",
+        "Trabajadores expuestos y horas reales de herramienta por persona",
+        "Veces el límite con control y factor mínimo del respirador (de la calculadora)",
+        "Respirador: marca, modelo, clase (N95, P100) y fecha de la prueba de ajuste de cada usuario",
+        "Cortes observados en el recorrido: con control / total",
+        "Hallazgos con responsable y fecha compromiso",
+        "Firmas: cabo, residente y encargado de seguridad"
+      ],
+      "items": [
+        "Se buscó evitar el corte: piezas a medida, ranuras previstas en el colado, cizalla o guillotina para block y adoquín",
+        "Estación de corte al exterior, con el viento llevándose la brisa lejos de la gente, delimitada y señalizada",
+        "Agua llegando al disco de forma continua antes de tocar el material, con el caudal del manual (referencia mínima 0.5 L/min en cortadora manual); sin nube de polvo visible",
+        "Depósito o manguera con agua suficiente para todo el turno; si se acaba el agua, se para el corte",
+        "Herramienta diseñada para trabajar con agua; eléctrica con protección de falla a tierra probada. Nunca se echa agua a un esmeril común",
+        "Esmeril y ranuradora con guarda y aspiradora de filtro de alta eficiencia: 25 cfm por pulgada de disco (disco de 4½\" ≈ 112 cfm ≈ 190 m³/h), manguera sin fugas y filtro limpio",
+        "Rotomartillo con campana o broca con aspiración; barrenos limpiados con aspiradora, sin sopletear a la cara",
+        "Rompedor con rocío de agua dirigido a la punta",
+        "Cortadora de gasolina solo al exterior: en interior, sótano o cubo acumula monóxido de carbono aunque se use agua",
+        "En interior: extracción de aire hacia afuera, puertas a otras áreas cubiertas y sin otros oficios en el cuarto",
+        "Respirador del factor que pidió la calculadora, certificado, en buen estado y con prueba de ajuste; sin barba en la zona de sello. Paliacate y cubrebocas no cuentan",
+        "Ayudante y personal cercano fuera de la nube o con el mismo respirador que el operador",
+        "Limpieza con aspiradora de alta eficiencia o en húmedo; prohibido barrer en seco y sacudir ropa o piso con aire comprimido",
+        "Lodo del corte recogido antes de que seque y fuera del drenaje pluvial; piso sin charcos donde se resbale",
+        "Trabajador capacitado en el riesgo de sílice (al menos cada 12 meses) y con examen médico de ingreso y seguimiento por médico con conocimientos en medicina del trabajo",
+        "Muestreo de sílice respirable con laboratorio acreditado y aprobado, programado o vigente para la cuadrilla más expuesta",
+        "Lentes, guantes y protector auditivo puestos; dosis calculada en 'Ruido en la jornada'"
+      ],
+      "como_usar": [
+        "Haz una lista de las herramientas que levantan polvo en la obra y decide el control de cada una: agua, guarda con aspiradora o cambio de método. La que no tenga control se queda guardada.",
+        "Antes del primer corte el cabo prueba el agua o la aspiradora a la vista, llena el encabezado y corre la calculadora con las horas del trabajador más expuesto.",
+        "En el recorrido cuenta 10 cortes o ranuras y anota cuántos tenían el control funcionando. Nube visible o barrido en seco = se para y se corrige.",
+        "Al cierre recoge el lodo húmedo, anota horas reales por persona y exporta a CSV o PDF para el expediente de la NOM-010.",
+        "Prueba dos semanas con una cuadrilla de albañilería. Indicador: % de cortes con control (meta 100 %). Si la segunda semana pasa de 90 %, hazlo regla para todos los contratistas."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-010-STPS-2014 Agentes químicos contaminantes del ambiente laboral (texto publicado por la Secretaría de Economía): sílice cristalina cuarzo 0.025 mg/m³ fracción respirable, cancerígeno A2; 10.4.1 límite corregido cuando la jornada no es de 8 h o la semana no es de 40 h; 11.8 cancerígenos por debajo de la mitad del límite; 10.3.1 y 15.1 laboratorio acreditado y aprobado; cap. 12 exámenes médicos; 13.2 capacitación cada 12 meses",
+          "url": "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/010stps2014.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.1153 y su Tabla 1 (EUA, referencia): agua continua al disco; cortadora manual en interior, o más de 4 h al exterior, además con respirador de factor 10; (f) no barrer en seco ni sopletear con aire comprimido si hay alternativa; extracción de aire en interiores",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1153"
+        },
+        {
+          "titulo": "OSHA 3362-04 (2009, guía no obligatoria de EUA) – Controlling Silica Exposures in Construction: cortadora manual en seco 1.5 mg/m³ al exterior y hasta 10 en interior; agua mínima 0.13 gal/min (≈ 0.5 L/min); esmeril más de 1.2 mg/m³ al exterior y 4.5 en interior; rompedor en seco al exterior 0.2 a 0.8 mg/m³; aspiradora de 25 cfm por pulgada de disco",
+          "url": "https://www.silica-safe.org/wp-content/uploads/2026/01/OSHA-Controlling-Silica-Exposure-in-Construction.pdf"
+        },
+        {
+          "titulo": "OSHA 3352 – Factores de protección asignados: media cara o mascarilla desechable 10, cara completa 50, siempre con prueba de ajuste y programa de protección respiratoria",
+          "url": "https://www.osha.gov/Publications/3352-APF-respirators.pdf"
+        },
+        {
+          "titulo": "Federation of Master Builders, Reino Unido (22-may-2026) – Silica dust: what the new HSE inspections mean: más de 1,000 talleres y obras por inspeccionar; agua en la herramienta o extracción como requisito",
+          "url": "https://www.fmb.org.uk/resource/silica-dust-what-the-new-hse-inspections-mean-for-your-business.html"
+        },
+        {
+          "titulo": "SafetyStore México – Respirador 3M 8210 N95, caja con 20 piezas: $487.20 con IVA (consultado 16-dic-2026; precio de distribuidor, puede cambiar)",
+          "url": "https://www.safetystore.mx/mascarilla-disp-c-20-piezas-3m-8210/p"
         }
       ]
     }

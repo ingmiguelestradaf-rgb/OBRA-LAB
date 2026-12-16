@@ -1,6 +1,59 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-16",
+      "titulo": "Seguridad: polvo de sílice al cortar concreto y block — cuánto pasas el límite de la NOM-010 y cómo bajarlo con agua, aspiración y respirador",
+      "resumen": "ObraLab no tenía nada para el polvo de corte. 1) 'Polvo de sílice' estima la exposición del trabajador con hasta 3 tareas al día y la compara con el límite mexicano (0.025 mg/m³, corregido por jornada). Ejemplo verificado: 1 h de cortadora, 30 min de esmeril y 1 h de rompedor en jornada de 9 h → 15 veces el límite en seco; 3.2 veces con agua y extracción; un tercio del límite si además usa respirador de media cara bien ajustado. Solo respirador, cortando en seco, sigue rebasándolo. 2) 'Corte y demolición sin polvo' libera cada día herramienta, agua, aspiradora y respirador. Lo nuevo: en mayo de 2026 la autoridad británica (HSE) anunció más de 1,000 inspecciones por polvo de sílice en talleres y obras. Mejora: el 'Recorrido de seguridad semanal' ahora revisa polvo. Límites de lo verificado: los niveles por herramienta son casos altos de una guía de OSHA de 2009, no mediciones en México; la corrección por jornada usa el modelo Brief y Scala porque la ecuación impresa en la NOM no se pudo leer en el texto consultado. Para demostrar cumplimiento hace falta un laboratorio acreditado.",
+      "herramientas": [
+        "calc-polvo-silice",
+        "fmt-control-polvo-silice",
+        "fmt-seguridad"
+      ],
+      "como_aplicarlo": "1) Hoy cronometra a quien más corta o ranura y corre la calculadora en seco y con agua. 2) Mañana monta una estación de corte al exterior con agua continua (mínimo 0.5 L/min) y entrega respiradores con prueba de ajuste. 3) Durante dos semanas cuenta 10 cortes por recorrido y mide el % con control; si pasa de 90 %, hazlo regla para todos los contratistas.",
+      "fuentes": [
+        {
+          "titulo": "NOM-010-STPS-2014 Agentes químicos contaminantes del ambiente laboral (texto publicado por la Secretaría de Economía): sílice cristalina cuarzo 0.025 mg/m³ fracción respirable, cancerígeno A2; 10.4.1 límite corregido cuando la jornada no es de 8 h o la semana no es de 40 h; 11.8 cancerígenos por debajo de la mitad del límite; 10.3.1 y 15.1 laboratorio acreditado y aprobado; cap. 12 exámenes médicos; 13.2 capacitación cada 12 meses",
+          "url": "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/010stps2014.pdf"
+        },
+        {
+          "titulo": "Sika México – Hoja de datos de seguridad Sikaflex SOLO (rev. 29-jun-2026): confirma cuarzo respirable VLE-PPT 0.025 mg/m³ según NOM-010-STPS-2014",
+          "url": "https://mex.sika.com/content/dam/dms/mx01/r/sikaflex-solo-hs.pdf"
+        },
+        {
+          "titulo": "Federation of Master Builders, Reino Unido (22-may-2026) – Silica dust: what the new HSE inspections mean: más de 1,000 talleres y obras por inspeccionar; agua en la herramienta o extracción como requisito",
+          "url": "https://www.fmb.org.uk/resource/silica-dust-what-the-new-hse-inspections-mean-for-your-business.html"
+        },
+        {
+          "titulo": "OSHA 3362-04 (2009, guía no obligatoria de EUA) – Controlling Silica Exposures in Construction: cortadora manual en seco 1.5 mg/m³ al exterior y hasta 10 en interior; agua mínima 0.13 gal/min (≈ 0.5 L/min); esmeril más de 1.2 mg/m³ al exterior y 4.5 en interior; rompedor en seco al exterior 0.2 a 0.8 mg/m³; aspiradora de 25 cfm por pulgada de disco",
+          "url": "https://www.silica-safe.org/wp-content/uploads/2026/01/OSHA-Controlling-Silica-Exposure-in-Construction.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.1153 y su Tabla 1 (EUA, referencia): agua continua al disco; cortadora manual en interior, o más de 4 h al exterior, además con respirador de factor 10; (f) no barrer en seco ni sopletear con aire comprimido si hay alternativa; extracción de aire en interiores",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1153"
+        },
+        {
+          "titulo": "Shepherd y Woskie (2013), Controlling dust from concrete saw cutting: cortar con agua redujo 85 % el polvo respirable contra cortar en seco",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23252479/"
+        },
+        {
+          "titulo": "IRSST (Quebec), Sauvé et al. 2013: en tareas de construcción, el agua integrada a la herramienta redujo 71 % la sílice y la extracción integrada 69 %",
+          "url": "https://pharesst.irsst.qc.ca/cgi/viewcontent.cgi?article=1284&context=rapports-scientifique"
+        },
+        {
+          "titulo": "OSHA 3352 – Factores de protección asignados: media cara o mascarilla desechable 10, cara completa 50, siempre con prueba de ajuste y programa de protección respiratoria",
+          "url": "https://www.osha.gov/Publications/3352-APF-respirators.pdf"
+        },
+        {
+          "titulo": "Ajuste de límites para jornadas largas, modelo Brief y Scala: diario 8/T × (24−T)/16 y semanal 40/T × (168−T)/128; se usa el que más reduce",
+          "url": "https://tsp.esta.org/tsp/working_groups/FS/docs/Adjusting_TWAs_for_long_shifts.pdf"
+        },
+        {
+          "titulo": "SafetyStore México – Respirador 3M 8210 N95, caja con 20 piezas: $487.20 con IVA (consultado 16-dic-2026; precio de distribuidor, puede cambiar)",
+          "url": "https://www.safetystore.mx/mascarilla-disp-c-20-piezas-3m-8210/p"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-15",
       "titulo": "Calidad: varillas ahogadas con epóxico que no se zafan — broca, resina, curado y prueba de jalón",
       "resumen": "La varilla ahogada con epóxico se ve igual esté bien o mal colocada. 1) 'Varilla ahogada con epóxico' da broca, ml por barreno, cartuchos, minutos para colocar, horas de curado según la temperatura del concreto, piezas por probar y carga de prueba; además detecta barrenos con huecos comparando la resina gastada contra la teórica. Ejemplo verificado: 80 varillas #4 a 20 cm con el concreto a 16 °C → broca de 5/8\", 14.3 ml por barreno, 4 cartuchos de 500 ml, 12 h de curado (HIT-RE 500 V4) o 48 h (SET-3G) y 4 pruebas a unos 4,060 kg. 2) Su formato libera cada lote: autorización, limpieza, inyección, curado y jalón. Lo nuevo: el reporte ICC-ES de SET-3G se reemitió en abril de 2026 y la norma canadiense CSA A23.3-24, explicada en julio de 2026, ya fija la carga de prueba (67 % de adherencia u 80 % de fluencia). Son referencias extranjeras: en tu obra manda el proyecto estructural. No se pudo verificar un precio oficial en México, así que el precio del cartucho es un ejemplo que debes cambiar. Mejora: el checklist 'Columnas, trabes y losas' ahora pide esta liberación.",
