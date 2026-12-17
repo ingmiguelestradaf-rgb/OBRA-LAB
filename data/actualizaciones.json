@@ -1,6 +1,60 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-17",
+      "titulo": "Costos: raya 2027 contra el nuevo mínimo de la frontera ($462.91), costo real de las fianzas y control de garantías del contrato",
+      "resumen": "Ya hay cifra del salario mínimo 2027 para la frontera norte: $462.91 diarios (+5 %) desde el 1 de enero. 'Raya 2027 por categoría' te dice quién queda debajo, la raya mínima semanal ($3,240.37) y cuánto cuesta el ajuste. 'Fianzas de la obra' calcula anticipo, cumplimiento y vicios ocultos como porcentaje del contrato y compara la fianza contra dejar el fondo de garantía retenido. 'Control de fianzas y garantías' vigila vigencias, ampliaciones por convenio y cancelaciones. Se mejoraron 'Jornada de 46 h y salario mínimo 2027', 'Factor de salario real' y 'Cierre 2026 y arranque 2027' con el dato del mínimo, y 'Estimación neta' y 'Costo real puesto en obra' con el aviso de la prórroga del IVA de 8 %. Pendiente: las fuentes consultadas no confirman todavía la publicación en el DOF del salario mínimo ni de la prórroga del IVA, y no se pudo abrir el sitio oficial de la Conasami; los montos se cotejaron en varios medios. Las tarifas de fianzas son comerciales, no oficiales.",
+      "herramientas": [
+        "calc-raya-minimo-2027",
+        "calc-fianzas-obra",
+        "fmt-control-fianzas",
+        "calc-jornada-46h-costo-mo",
+        "calc-salario-real",
+        "fmt-arranque-2027-contratos",
+        "calc-estimacion-neta",
+        "calc-costo-puesto-obra"
+      ],
+      "como_aplicarlo": "1) Antes de la última raya de diciembre captura ayudante, oficial y cabo en 'Raya 2027 por categoría' y firma el tabulador nuevo. 2) Toma tu contrato activo más grande, calcula sus fianzas y llena 'Control de fianzas y garantías' con las pólizas en la mano. 3) Si te retienen fondo de garantía, lleva la comparación a la siguiente junta con el cliente. Prueba un mes en una obra y adóptalo si queda en cero el personal debajo del mínimo y las garantías vencidas.",
+      "fuentes": [
+        {
+          "titulo": "El Heraldo – Salario mínimo 2027: tabla de la Conasami por oficio; frontera norte $462.91 para oficial albañil, carpintero de obra negra, plomero, electricista y velador (7 dic 2026)",
+          "url": "https://estadodemexico.heraldodemexico.com.mx/nacional/2026/12/7/salario-minimo-2027-tabla-oficial-de-la-conasami-por-oficio-13716.html"
+        },
+        {
+          "titulo": "UnoTV – Tabla de salarios mínimos por oficio 2027: en la frontera norte no se aplicó MIR y el ajuste fue de 5 % (7 dic 2026)",
+          "url": "https://www.unotv.com/nacional/conasami-publica-tabla-de-salarios-minimos-de-oficios-profesiones-y-trabajos-especiales-para-2027/"
+        },
+        {
+          "titulo": "ContadorMx – Salarios mínimos profesionales 2027 por oficio y zona; publicación en el DOF pendiente al consultar (7 dic 2026)",
+          "url": "https://contadormx.com/salarios-minimos-profesionales-2027/"
+        },
+        {
+          "titulo": "LFT art. 89 – El salario fijado por semana se divide entre siete para determinar el salario diario (base para indemnizaciones)",
+          "url": "https://mley.mx/LFT/articulo/89/"
+        },
+        {
+          "titulo": "El Tiempo – La presidenta informa que ya firmó el decreto para mantener el IVA de 8 % en la frontera norte en 2027; falta ver la publicación (11 dic 2026)",
+          "url": "https://eltiempomx.com/noticia/2026/sheinbaum-firma-decreto-para-mantener-el-iva-de-8-en-la-frontera-norte-durante-2027.html"
+        },
+        {
+          "titulo": "Fianzas y Avales – Costo de fianzas de construcción 2026: prima 1.1 % a 1.4 %, derechos 3 % a 5 % de la prima, gastos de expedición $2,900 a $3,500 (sep 2026)",
+          "url": "https://fianzasyavales.com/costo-fianzas-de-construccion-en-mexico/"
+        },
+        {
+          "titulo": "Raúl Rodríguez – Fianza de cumplimiento 2026: prima anual de 1 % a 1.5 % del monto garantizado, más gastos e IVA (sep 2026)",
+          "url": "https://raulrodriguez.com.mx/como-tramitar-una-fianza-de-cumplimiento-guia-paso-a-paso-2026/"
+        },
+        {
+          "titulo": "Reglamento LOPSRM arts. 91, 94, 95 y 98 – Garantía de cumplimiento mínima 10 %, ampliación en máximo 10 días naturales por convenio, cancelación de anticipo y de vicios ocultos (última reforma DOF 24 feb 2023)",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LOPSRM.pdf"
+        },
+        {
+          "titulo": "Trowel – Fianzas en obra: anticipo por la totalidad, cumplimiento y vicios ocultos (LOPSRM arts. 48 y 66), plazos y cancelación (16 nov 2026)",
+          "url": "https://trowelapp.com/mx/blog/posts/fianzas-en-obra-cumplimiento-anticipo-vicios-ocultos/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-16",
       "titulo": "Seguridad: polvo de sílice al cortar concreto y block — cuánto pasas el límite de la NOM-010 y cómo bajarlo con agua, aspiración y respirador",
       "resumen": "ObraLab no tenía nada para el polvo de corte. 1) 'Polvo de sílice' estima la exposición del trabajador con hasta 3 tareas al día y la compara con el límite mexicano (0.025 mg/m³, corregido por jornada). Ejemplo verificado: 1 h de cortadora, 30 min de esmeril y 1 h de rompedor en jornada de 9 h → 15 veces el límite en seco; 3.2 veces con agua y extracción; un tercio del límite si además usa respirador de media cara bien ajustado. Solo respirador, cortando en seco, sigue rebasándolo. 2) 'Corte y demolición sin polvo' libera cada día herramienta, agua, aspiradora y respirador. Lo nuevo: en mayo de 2026 la autoridad británica (HSE) anunció más de 1,000 inspecciones por polvo de sílice en talleres y obras. Mejora: el 'Recorrido de seguridad semanal' ahora revisa polvo. Límites de lo verificado: los niveles por herramienta son casos altos de una guía de OSHA de 2009, no mediciones en México; la corrección por jornada usa el modelo Brief y Scala porque la ecuación impresa en la NOM no se pudo leer en el texto consultado. Para demostrar cumplimiento hace falta un laboratorio acreditado.",
