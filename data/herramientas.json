@@ -5988,7 +5988,7 @@
         "En días de lluvia usa tu propio registro: cuenta en bitácora o en el reporte diario cuántos días se pararon frentes exteriores entre noviembre y marzo la temporada pasada. No se encontró una normal oficial de días de lluvia por mes para Tijuana verificable hoy; no la inventes, usa tu dato.",
         "Lee la holgura que te queda: verde, la actividad absorbe el cambio; amarillo (hasta 3 días negativos), mete los trabajadores que indica la calculadora o horas extra dentro del tope de 9 h; rojo, la fecha de término se mueve: avísalo hoy con nota de bitácora y revisa si procede prórroga con el formato Análisis de impacto (TIA).",
         "Antes de decidir horas extra, pasa el caso por Recuperar atraso: en 2027 el tope sigue en 9 h/semana (máximo 4 h al día y 4 días), lo que exceda se paga con 200 % más y la jornada total no puede pasar de 12 h diarias. Para el costo de cada hora con 46 h usa Factor de salario real.",
-        "Prueba PDCA de 4 semanas desde el 4 de enero: compara HH programadas contra HH registradas por cuadrilla (el registro electrónico de jornada ya es obligatorio desde el 1 de enero) y la cantidad instalada; si el rendimiento real por hora no cambió, la duración que te dio la calculadora es la buena para el resto de la obra."
+        "Prueba PDCA de 4 semanas desde el 4 de enero: compara HH programadas contra HH registradas por cuadrilla (con checador o lista firmada; el registro electrónico se exige por tamaño de empresa: 1-may-2027, 1-ene-2029 o 1-ene-2030) y la cantidad instalada; si el rendimiento real por hora no cambió, la duración que te dio la calculadora es la buena para el resto de la obra."
       ],
       "fuentes": [
         {
@@ -6002,6 +6002,10 @@
         {
           "titulo": "LFT art. 74 – Días de descanso obligatorio (1 ene, primer lunes de febrero, tercer lunes de marzo, 1 may, 16 sep, tercer lunes de noviembre, 1 oct cada seis años, 25 dic y jornada electoral) y art. 75 (salario doble adicional si se labora)",
           "url": "https://mley.mx/LFT/articulo/74/"
+        },
+        {
+          "titulo": "Basham (16-dic-2026) – Registro electrónico de jornada: alcance, excepciones y características; vigencia 1-ene-2027 y aplicación escalonada por tamaño (251 o más: 1-may-2027; 51 a 250: 1-ene-2029; 11 a 50: 1-ene-2030; centros de 1 a 10: exentos), conservación y corrección en 15 días",
+          "url": "https://basham.com.mx/registro-electronico-de-jornada-laboral-su-alcance-excepciones-y-caracteristicas/"
         }
       ]
     },
@@ -6387,7 +6391,7 @@
       "tipo": "formato",
       "categoria": "Control de avance",
       "titulo": "Ajuste del programa, cuadrillas y contratos a la jornada de 46 horas antes del 1 de enero de 2027 (con registro electrónico de jornada)",
-      "resumen": "Lista de verificación de una hoja para que la obra arranque 2027 con el programa reprogramado a 46 horas, los contratistas y destajistas avisados, el horario de cada cuadrilla definido y el registro electrónico de entrada y salida funcionando (art. 132 fr. XXXIV LFT, obligatorio desde el 1 de enero de 2027; multa de 250 a 5,000 UMA). Evita que el atraso de enero se descubra hasta el corte de febrero.",
+      "resumen": "Lista de verificación de una hoja para que la obra arranque 2027 con el programa reprogramado a 46 horas, los contratistas y destajistas avisados, el horario de cada cuadrilla definido y un registro confiable de entrada y salida. Corrección del 18-dic-2026: la jornada de 46 h sí rige para todos desde el 1 de enero de 2027, pero el registro electrónico (art. 132 fr. XXXIV LFT; multa de 250 a 5,000 UMA) se exige por tamaño según las reglas de la STPS del DOF 16-dic-2026: 251 o más trabajadores, 1 de mayo de 2027; 51 a 250, 1 de enero de 2029; 11 a 50, 1 de enero de 2030; 1 a 10, exentos. Evita que el atraso de enero se descubra hasta el corte de febrero.",
       "agregada": "2026-11-09",
       "campos": [
         "Obra",
@@ -6417,15 +6421,15 @@
         "El salario semanal de los trabajadores no se redujo por la jornada menor (transitorio séptimo)",
         "Los contratos y pedidos de destajo y subcontrato se revisaron: precio por unidad, rendimiento esperado y fecha de terminación ajustada por escrito",
         "Los subcontratistas confirmaron por escrito su propio ajuste de jornada y de cuadrillas",
-        "Está instalado y probado el registro electrónico de jornada con hora de inicio y término por trabajador, incluidos los de subcontratistas que entran a la obra",
+        "Se confirmó la fecha en que el registro electrónico nos obliga por tamaño y, mientras tanto, ya funciona un registro de jornada (electrónico o lista firmada) con hora de inicio y término por trabajador, incluidos los de subcontratistas que entran a la obra",
         "El registro de jornada se cruza cada semana con la lista de raya y con las HH del reporte diario",
         "Se actualizaron los precios unitarios o el presupuesto de mano de obra con el costo por hora de 46 h (calculadora Factor de salario real)",
         "Se avisó al cliente o supervisión por nota de bitácora el ajuste del programa y sus causas"
       ],
       "como_usar": [
         "Esta semana llena los datos generales con la calculadora Programa que cruza el 1 de enero de 2027: corre una línea por cada actividad de mano de obra viva después del 31 de diciembre y anota aquí el total de días que se agregan y la holgura más baja.",
-        "Recorre los puntos con el administrativo de obra y cada contratista: marca Cumple / No / N/A y en observaciones pon responsable y fecha. Los puntos del registro electrónico y del horario por cuadrilla deben quedar en Cumple antes del 31 de diciembre.",
-        "Elige el registro de jornada: un reloj checador biométrico en el acceso o una app de asistencia en el celular del cabo. Pruébalo en la primera quincena de diciembre con una cuadrilla y revisa que guarde entrada y salida por trabajador y que puedas exportarlo si te lo pide la autoridad.",
+        "Recorre los puntos con el administrativo de obra y cada contratista: marca Cumple / No / N/A y en observaciones pon responsable y fecha. Los puntos del registro de jornada y del horario por cuadrilla deben quedar en Cumple antes del 31 de diciembre.",
+        "Elige el registro de jornada: un reloj checador biométrico en el acceso o una app de asistencia en el celular del cabo. Pruébalo 2 semanas con una cuadrilla usando el formato 'Registro electrónico de jornada en la obra' y revisa que guarde entrada y salida por trabajador y que puedas exportarlo si te lo pide la autoridad.",
         "Notifica por escrito a contratistas y destajistas el horario 2027 y la nueva fecha de cada frente, y deja nota en bitácora con el resumen del ajuste; exporta el formato en CSV o PDF y archívalo con el programa reprogramado.",
         "Revisión PDCA el 15 de enero: compara las HH registradas por el sistema contra las HH programadas y el avance medido en el Corte semanal de avance; si la desviación pasa de 5 %, ajusta de nuevo el programa."
       ],
@@ -6445,6 +6449,14 @@
         {
           "titulo": "LFT art. 74 – Días de descanso obligatorio (1 ene, primer lunes de febrero, tercer lunes de marzo, 1 may, 16 sep, tercer lunes de noviembre, 1 oct cada seis años, 25 dic y jornada electoral) y art. 75 (salario doble adicional si se labora)",
           "url": "https://mley.mx/LFT/articulo/74/"
+        },
+        {
+          "titulo": "Basham (16-dic-2026) – Registro electrónico de jornada: alcance, excepciones y características; vigencia 1-ene-2027 y aplicación escalonada por tamaño (251 o más: 1-may-2027; 51 a 250: 1-ene-2029; 11 a 50: 1-ene-2030; centros de 1 a 10: exentos), conservación y corrección en 15 días",
+          "url": "https://basham.com.mx/registro-electronico-de-jornada-laboral-su-alcance-excepciones-y-caracteristicas/"
+        },
+        {
+          "titulo": "ContadorMx (dic-2026) – Registro electrónico de jornada 2027: obligados, fechas, datos del patrón y del trabajador, biometría no obligatoria, hoja de cálculo editable insuficiente; enlaza la publicación del DOF (código 5807804, 16-dic-2026), que no se pudo abrir directamente",
+          "url": "https://contadormx.com/registro-electronico-jornada-laboral-2027/"
         }
       ]
     },
@@ -18978,6 +18990,312 @@
         {
           "titulo": "Trowel – Fianzas en obra: anticipo por la totalidad, cumplimiento y vicios ocultos (LOPSRM arts. 48 y 66), plazos y cancelación (16 nov 2026)",
           "url": "https://trowelapp.com/mx/blog/posts/fianzas-en-obra-cumplimiento-anticipo-vicios-ocultos/"
+        }
+      ]
+    },
+    {
+      "id": "calc-horas-checador",
+      "tipo": "calculadora",
+      "categoria": "Herramientas digitales",
+      "titulo": "Del checador a la raya: horas extra de la semana por trabajador con el límite de 46 h (dobles, triples y lo que falta pagar), y fecha en que tu empresa queda obligada al registro electrónico",
+      "resumen": "Desde el 1 de enero de 2027 el límite es de 46 h por semana para todas las obras, tengas o no checador electrónico. Con las horas de cada día que arroja el checador, la app o la lista, esta calculadora da las horas extra de la semana, cuántas se pagan dobles y cuántas triples, si pasaste el tope de 9 extra o de 12 h en un día, y la diferencia contra lo que pusiste en la raya. También dice en qué año te toca el registro electrónico según las reglas de la STPS publicadas el 16 de diciembre de 2026: más de 250 trabajadores, 1 de mayo de 2027; 51 a 250, enero de 2029; 11 a 50, enero de 2030; 1 a 10, exentos. Ejemplo: 9 h de lunes a viernes y 6 h el sábado = 51 h, o sea 5 h extra; con raya de $3,800 faltan $678.57 si la raya no las incluyó. No incluye prima dominical, festivos ni descanso trabajado.",
+      "agregada": "2026-12-18",
+      "entradas": [
+        {
+          "id": "dL",
+          "label": "Horas trabajadas el lunes (salida menos entrada; descuenta la comida sólo si el trabajador puede salir o disponer de ese tiempo)",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "dM",
+          "label": "Horas trabajadas el martes",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "dX",
+          "label": "Horas trabajadas el miércoles",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "dJ",
+          "label": "Horas trabajadas el jueves",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "dV",
+          "label": "Horas trabajadas el viernes",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "dS",
+          "label": "Horas trabajadas el sábado",
+          "unidad": "h",
+          "valor": 6
+        },
+        {
+          "id": "dD",
+          "label": "Horas trabajadas el domingo",
+          "unidad": "h",
+          "valor": 0
+        },
+        {
+          "id": "LIM",
+          "label": "Límite de horas ordinarias por semana (2026: 48; 2027: 46; 2028: 44)",
+          "unidad": "h",
+          "valor": 46
+        },
+        {
+          "id": "TOPE",
+          "label": "Tope de horas extra por semana que se pagan dobles (2027: 9)",
+          "unidad": "h",
+          "valor": 9
+        },
+        {
+          "id": "RAYA",
+          "label": "Raya semanal del trabajador, 7 días, sin horas extra",
+          "unidad": "$",
+          "valor": 3800
+        },
+        {
+          "id": "HD",
+          "label": "Horas de la jornada diaria para sacar el valor de la hora (8 = jornada diurna; confirma con tu contador si usa las horas reales de tu contrato)",
+          "unidad": "h",
+          "valor": 8
+        },
+        {
+          "id": "PAG",
+          "label": "Pago de horas extra que ya incluiste en la raya de esta semana",
+          "unidad": "$",
+          "valor": 0
+        },
+        {
+          "id": "NT",
+          "label": "Trabajadores de tu empresa (no sólo de esta obra)",
+          "unidad": "personas",
+          "valor": 40
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Horas trabajadas en la semana",
+          "formula": "(dL+dM+dX+dJ+dV+dS+dD)",
+          "unidad": "h",
+          "decimales": 1
+        },
+        {
+          "label": "Horas extra de la semana",
+          "formula": "Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM)",
+          "unidad": "h",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Margen contra el tope de horas extra (verde: quedan 3 h o más; amarillo: estás por llegar; rojo: lo pasaste)",
+          "formula": "TOPE-Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM)",
+          "unidad": "h",
+          "decimales": 1,
+          "semaforo": [
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Margen del día más largo contra 12 h totales (rojo: un día pasó de 12 h)",
+          "formula": "12-Math.max(dL,dM,dX,dJ,dV,dS,dD)",
+          "unidad": "h",
+          "decimales": 1,
+          "semaforo": [
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Días de descanso en la semana (rojo: ninguno; la ley pide uno por cada seis trabajados)",
+          "formula": "[dL,dM,dX,dJ,dV,dS,dD].filter(x=>!(x>0)).length",
+          "unidad": "días",
+          "decimales": 0,
+          "semaforo": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Valor de la hora ordinaria",
+          "formula": "(RAYA/7/HD)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Horas extra dobles (hasta el tope)",
+          "formula": "(RAYA/7/HD)*2*Math.min(Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM),TOPE)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Horas extra triples (arriba del tope)",
+          "formula": "(RAYA/7/HD)*3*Math.max(0,Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM)-TOPE)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Falta pagar en la raya (negativo: pagaste de más)",
+          "formula": "(RAYA/7/HD)*(2*Math.min(Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM),TOPE)+3*Math.max(0,Math.max(0,(dL+dM+dX+dJ+dV+dS+dD)-LIM)-TOPE))-PAG",
+          "unidad": "$",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Año en que tu empresa queda obligada al registro electrónico (0 = exenta, 1 a 10 trabajadores)",
+          "formula": "NT>250?2027:NT>50?2029:NT>10?2030:0",
+          "unidad": "",
+          "decimales": 0
+        },
+        {
+          "label": "Días que te quedan para tenerlo funcionando (9,999 = exenta)",
+          "formula": "NT>10?Math.max(0,Math.ceil(((NT>250?Date.UTC(2027,4,1):NT>50?Date.UTC(2029,0,1):Date.UTC(2030,0,1))-Date.now())/86400000)):9999",
+          "unidad": "días",
+          "decimales": 0,
+          "semaforo": [
+            180,
+            60
+          ]
+        }
+      ],
+      "como_usar": [
+        "El sábado al cierre toma la lista o el reporte del checador y elige a los 5 trabajadores con más horas; captura las horas de cada día de uno por uno.",
+        "Captura la raya de 7 días sin extras y lo que ya pusiste de horas extra; si 'Falta pagar' sale positivo, corrige la raya antes de pagar, no la semana siguiente.",
+        "Si el margen del tope sale amarillo o rojo, reprograma esa cuadrilla para la semana que entra: mueve gente o agrega cuadrilla. Pagar triple no vuelve legal el exceso.",
+        "Revisa tu fecha de registro electrónico. El calendario publicado habla de empresas y la exención de 1 a 10 habla de centros de trabajo; si tienes varias obras, confirma con tu abogado laboral cómo contar.",
+        "Prueba PDCA de 4 semanas en una cuadrilla: mide trabajadores con más de 9 h extra y diferencia en pesos entre registro y raya; adóptalo en toda la obra si ambos llegan a cero."
+      ],
+      "fuentes": [
+        {
+          "titulo": "DOF 01-05-2026 – Decreto de reforma a la LFT: calendario de jornada (46 h desde el 1-ene-2027), tope de horas extra y art. 132 fr. XXXIV (registro electrónico de jornada)",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref52_01may26.pdf"
+        },
+        {
+          "titulo": "Greenberg Traurig (8-may-2026) – Reforma a la LFT: 46 h en 2027, tope de 9 horas extra por semana en 2027 y pago con 200 % más del excedente",
+          "url": "https://www.gtlaw.com/en/insights/2026/5/reforma-a-la-ley-federal-del-trabajo---reduccion"
+        },
+        {
+          "titulo": "Basham (16-dic-2026) – Registro electrónico de jornada: alcance, excepciones y características; vigencia 1-ene-2027 y aplicación escalonada por tamaño (251 o más: 1-may-2027; 51 a 250: 1-ene-2029; 11 a 50: 1-ene-2030; centros de 1 a 10: exentos), conservación y corrección en 15 días",
+          "url": "https://basham.com.mx/registro-electronico-de-jornada-laboral-su-alcance-excepciones-y-caracteristicas/"
+        },
+        {
+          "titulo": "ContadorMx (dic-2026) – Registro electrónico de jornada 2027: obligados, fechas, datos del patrón y del trabajador, biometría no obligatoria, hoja de cálculo editable insuficiente; enlaza la publicación del DOF (código 5807804, 16-dic-2026), que no se pudo abrir directamente",
+          "url": "https://contadormx.com/registro-electronico-jornada-laboral-2027/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-registro-jornada-obra",
+      "tipo": "formato",
+      "categoria": "Herramientas digitales",
+      "titulo": "Registro electrónico de jornada en la obra: elegir y probar la app o el checador contra las reglas de la STPS del 16 de diciembre de 2026 (datos, sin señal, correcciones y biométricos)",
+      "resumen": "Lista para probar durante 2 semanas una app o un reloj checador antes de pagarlo. Los puntos salen de lo que los despachos reportan de las disposiciones de la STPS (DOF 16-dic-2026): datos mínimos por registro, identificación individual, registro alterno cuando no hay luz o internet, exportación, correcciones dentro de 15 días, conservación y cuidado de huella y rostro. Agrega puntos propios de obra, marcados como recomendación, para subcontratistas y fila de entrada.",
+      "agregada": "2026-12-18",
+      "campos": [
+        "Obra",
+        "Empresa / registro patronal",
+        "Trabajadores de la empresa y de esta obra",
+        "Fecha en que nos obliga (1-may-2027 / 1-ene-2029 / 1-ene-2030 / exenta)",
+        "App o equipo en prueba y plan",
+        "Costo mensual con IVA",
+        "Cuadrilla de prueba y periodo (2 semanas)",
+        "Segundos por checada (promedio de 10 trabajadores)",
+        "Responsable del registro en obra",
+        "Responsable de la raya",
+        "Observaciones y decisión (adoptar / cambiar / descartar)"
+      ],
+      "items": [
+        "Se confirmó la fecha en que nos obliga según el tamaño de la empresa y, con varias obras, cómo se cuentan los trabajadores (consultado con el abogado laboral)",
+        "Cada registro guarda fecha y hora de inicio y de término de la jornada",
+        "El reporte separa horas ordinarias y extraordinarias con el límite de 46 h por semana de 2027",
+        "Se pueden anotar incidencias (falta, incapacidad, vacaciones, omisión de checada) y periodos de descanso cuando correspondan",
+        "El reporte trae nombre o razón social y RFC o registro patronal, y por trabajador nombre, CURP y puesto o categoría",
+        "Cada trabajador se identifica por sí mismo (PIN, gafete QR, tarjeta, celular o biométrico); nadie puede checar por otro sin que quede rastro",
+        "Se probó con el internet apagado: la checada se guardó con su hora real y se subió al volver la señal",
+        "Hay registro alterno escrito para falla de luz o equipo, y quién lo captura después en el sistema",
+        "Una hora modificada conserva el dato original, quién la cambió, cuándo y por qué",
+        "El proveedor confirmó por escrito que exporta en PDF y también en CSV o JSON, y se descargó un reporte de prueba",
+        "El trabajador puede consultar su registro y pedir corrección dentro de los 15 días siguientes; el procedimiento está en el contrato o en el reglamento interior",
+        "Se conserva al menos el último año y hasta un año después de terminada la relación; hay respaldo propio fuera de la app",
+        "Si se usa huella, rostro o foto: es realmente necesaria, hay aviso de privacidad entregado antes, consentimiento documentado y no se usa para otra cosa",
+        "Hay opción sin biométrico (PIN o gafete) para quien no dé su consentimiento",
+        "Recomendación: la fila de entrada se midió; trabajadores × segundos por checada ÷ 60 ÷ número de equipos da 10 minutos o menos",
+        "Recomendación: cada subcontratista entrega su propio registro de jornada cada semana (las reglas consultadas no tratan la obra ni la subcontratación de forma específica)",
+        "Recomendación: el registro se cruzó con la lista de raya y con la fuerza de trabajo del reporte diario; las diferencias quedaron explicadas"
+      ],
+      "como_usar": [
+        "Lunes: elige una cuadrilla de 8 a 15 personas y una app (por ejemplo Cereza Gratis). Da de alta nombre, CURP y puesto, y entrega el aviso de privacidad antes de la primera checada.",
+        "Primer día: cronometra 10 checadas y calcula la fila. Con 40 trabajadores a 12 s en un solo equipo son 8 minutos; con 100 son 20 y necesitas dos equipos.",
+        "Miércoles: apaga el internet durante la salida, revisa que la hora guardada sea la real y pide una corrección de prueba para ver si queda rastro.",
+        "Sábado: descarga el reporte, pásalo por 'Del checador a la raya' y compáralo con la lista en papel, que sigue corriendo en paralelo.",
+        "A las 2 semanas decide: adopta si al menos 95 % de las jornadas tienen entrada y salida completas y la diferencia contra la raya quedó explicada. Si no, cambia de app."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Basham (16-dic-2026) – Registro electrónico de jornada: alcance, excepciones y características; vigencia 1-ene-2027 y aplicación escalonada por tamaño (251 o más: 1-may-2027; 51 a 250: 1-ene-2029; 11 a 50: 1-ene-2030; centros de 1 a 10: exentos), conservación y corrección en 15 días",
+          "url": "https://basham.com.mx/registro-electronico-de-jornada-laboral-su-alcance-excepciones-y-caracteristicas/"
+        },
+        {
+          "titulo": "Stratego (16-dic-2026) – Reglas de la STPS: identificación individual, inalterabilidad y respaldo, exportación en JSON, CSV y PDF, protocolo para fallas de energía o conectividad, biométricos como datos sensibles",
+          "url": "https://www.stratego-st.com/publicaciones/stps-publica-las-reglas-para-el-registro-electronico-de-la-jornada-laboral/"
+        },
+        {
+          "titulo": "ContadorMx (dic-2026) – Registro electrónico de jornada 2027: obligados, fechas, datos del patrón y del trabajador, biometría no obligatoria, hoja de cálculo editable insuficiente; enlaza la publicación del DOF (código 5807804, 16-dic-2026), que no se pudo abrir directamente",
+          "url": "https://contadormx.com/registro-electronico-jornada-laboral-2027/"
+        },
+        {
+          "titulo": "Humand (16-dic-2026) – Reglas STPS: registro alterno sin internet ni luz, aviso de privacidad para biométricos, multa LFT art. 994 fr. IV Bis de 250 a 5,000 UMA; el texto no aclara cómo contar varios centros",
+          "url": "https://humand.co/es/blog/registro-electronico-jornada-reglas-stps/"
+        }
+      ]
+    },
+    {
+      "id": "dig-cereza-checador",
+      "tipo": "recurso",
+      "categoria": "Herramientas digitales",
+      "titulo": "Cereza: checador en una tableta de la caseta con PIN o QR, gratis hasta 275 empleados y con registro sin internet (y Journix como alternativa para pasar lista desde el celular del cabo)",
+      "resumen": "Con una tableta en la caseta cada trabajador teclea su número y PIN o muestra su QR, y el kiosco sigue registrando sin internet. El plan Gratis incluye kiosco, geocercas y reportes en PDF firmado. Dos límites que debes conocer: su tabla de planes no muestra exportación CSV ni JSON en Gratis, formatos que los despachos citan en las reglas de la STPS, y sus términos permiten cambiar o cancelar la versión gratuita. Información tomada de los sitios de los proveedores; no se probó la app.",
+      "agregada": "2026-12-18",
+      "beneficio": "Horas de entrada y salida con evidencia, sin pasar la lista a mano. Indicador: % de jornadas con entrada y salida completas (meta 95 % o más) y horas de oficina para armar la raya, antes y después.",
+      "plataforma": "Web, iPhone y Android; kiosco en tableta. El registro sin internet está publicado para el kiosco, no para la app del celular",
+      "costo": "Verificado el 18-dic-2026 en el sitio oficial: Gratis $0 hasta 275 empleados, sin tarjeta, con anuncios en la aplicación web. TimeClock $35 por usuario al mes + IVA (baja hasta $20 por volumen); Completa $75 (hasta $50). La tableta va aparte. Alternativa Journix: $350 al mes + IVA hasta 10 empleados y $29 por cada uno adicional (40 trabajadores: $1,220 + IVA); 30 días de prueba.",
+      "url": "https://cereza.io/",
+      "como_usar": [
+        "Crea la cuenta gratis y da de alta una sola cuadrilla; fija la tableta en la caseta, con funda, corriente y a la vista del vigilante o del cabo.",
+        "Asigna número y PIN o gafete QR. Deja apagado el reconocimiento facial. Como el kiosco toma foto al checar, entrega antes el aviso de privacidad.",
+        "Conecta la tableta a internet por lo menos una vez por semana: por omisión pide reconectarse cada 7 días.",
+        "Pregunta por escrito a soporte si el plan Gratis exporta CSV o JSON y cuánto tiempo guarda el historial; mientras, descarga el PDF cada sábado a la carpeta de la obra.",
+        "Si los trabajadores entran por varios puntos o no hay caseta, prueba Journix: el cabo pasa lista desde su celular con gafete QR y foto, también sin señal.",
+        "Evalúa a las 2 semanas con el formato 'Registro electrónico de jornada en la obra'."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Cereza – Planes (sitio oficial, actualizado 10-dic-2026): Gratis hasta 275 empleados con kiosco y geocercas; TimeClock $35 a $20 y Completa $75 a $50 por usuario al mes + IVA",
+          "url": "https://cereza.io/planes/"
+        },
+        {
+          "titulo": "Cereza – Construcción y campo: tableta en la caseta, número de empleado y PIN, foto al checar y reconexión de la tableta por omisión cada 7 días",
+          "url": "https://cereza.io/control-de-asistencia/construccion-y-campo/"
+        },
+        {
+          "titulo": "Cereza – Términos de servicio (11-sep-2026): la versión gratuita puede modificarse, suspenderse o terminarse; 30 días para exportar datos al terminar",
+          "url": "https://cereza.io/terminos-de-servicio/"
+        },
+        {
+          "titulo": "Journix – Control de asistencia en construcción (sitio oficial): pase de lista de cuadrilla desde el teléfono del supervisor con gafete QR y foto, también sin señal",
+          "url": "https://journix.com.mx/control-de-asistencia-construccion"
+        },
+        {
+          "titulo": "Journix – Precios (sitio oficial, 18-dic-2026): $350/mes hasta 10 empleados; de 11 a 100, $350 + $29 por empleado adicional, más IVA",
+          "url": "https://journix.com.mx/"
         }
       ]
     }

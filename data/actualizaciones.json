@@ -1,6 +1,65 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-18",
+      "titulo": "Herramientas digitales: registro electrónico de jornada en obra con las reglas de la STPS del 16 de diciembre; no a todos les toca el 1 de enero",
+      "resumen": "La STPS publicó el 16 de diciembre las reglas del registro electrónico de jornada. Se exige por tamaño: 251 o más trabajadores, 1 de mayo de 2027; 51 a 250, 1 de enero de 2029; 11 a 50, 1 de enero de 2030; 1 a 10, exentos. El límite de 46 h sí aplica a todos desde el 1 de enero. 'Del checador a la raya' calcula horas extra dobles y triples y lo que falta pagar. 'Registro electrónico de jornada en la obra' sirve para probar una app antes de pagarla. 'Cereza' es un checador de tableta gratis hasta 275 empleados. Corrección: 'Ajuste a la jornada de 46 horas' y 'Programa que cruza el 1 de enero' decían que el registro electrónico era obligatorio para todos desde el 1 de enero; ya traen el calendario por tamaño. Pendiente: no se pudo abrir el texto del DOF (código 5807804); las reglas se cotejaron en notas de despachos y medios, que no aclaran cómo contar trabajadores con varias obras ni mencionan construcción o subcontratación. Confírmalo con tu abogado laboral.",
+      "herramientas": [
+        "calc-horas-checador",
+        "fmt-registro-jornada-obra",
+        "dig-cereza-checador",
+        "fmt-transicion-jornada-46",
+        "calc-jornada-46-programa"
+      ],
+      "como_aplicarlo": "1) Mañana sábado captura las horas de los 5 trabajadores que más trabajaron en 'Del checador a la raya' con límite de 46 h y ve cuánto tiempo extra tendrías en enero. 2) Ajusta el horario de esa cuadrilla antes del 1 de enero. 3) Prueba un checador en una cuadrilla durante 2 semanas con el formato; adóptalo si 95 % de las jornadas salen completas.",
+      "fuentes": [
+        {
+          "titulo": "Basham (16-dic-2026) – Registro electrónico de jornada: alcance, excepciones y características; vigencia 1-ene-2027 y aplicación escalonada por tamaño (251 o más: 1-may-2027; 51 a 250: 1-ene-2029; 11 a 50: 1-ene-2030; centros de 1 a 10: exentos), conservación y corrección en 15 días",
+          "url": "https://basham.com.mx/registro-electronico-de-jornada-laboral-su-alcance-excepciones-y-caracteristicas/"
+        },
+        {
+          "titulo": "Stratego (16-dic-2026) – Reglas de la STPS: identificación individual, inalterabilidad y respaldo, exportación en JSON, CSV y PDF, protocolo para fallas de energía o conectividad, biométricos como datos sensibles",
+          "url": "https://www.stratego-st.com/publicaciones/stps-publica-las-reglas-para-el-registro-electronico-de-la-jornada-laboral/"
+        },
+        {
+          "titulo": "ContadorMx (dic-2026) – Registro electrónico de jornada 2027: obligados, fechas, datos del patrón y del trabajador, biometría no obligatoria, hoja de cálculo editable insuficiente; enlaza la publicación del DOF (código 5807804, 16-dic-2026), que no se pudo abrir directamente",
+          "url": "https://contadormx.com/registro-electronico-jornada-laboral-2027/"
+        },
+        {
+          "titulo": "Humand (16-dic-2026) – Reglas STPS: registro alterno sin internet ni luz, aviso de privacidad para biométricos, multa LFT art. 994 fr. IV Bis de 250 a 5,000 UMA; el texto no aclara cómo contar varios centros",
+          "url": "https://humand.co/es/blog/registro-electronico-jornada-reglas-stps/"
+        },
+        {
+          "titulo": "DOF 01-05-2026 – Decreto de reforma a la LFT: calendario de jornada (46 h desde el 1-ene-2027), tope de horas extra y art. 132 fr. XXXIV (registro electrónico de jornada)",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref52_01may26.pdf"
+        },
+        {
+          "titulo": "Greenberg Traurig (8-may-2026) – Reforma a la LFT: 46 h en 2027, tope de 9 horas extra por semana en 2027 y pago con 200 % más del excedente",
+          "url": "https://www.gtlaw.com/en/insights/2026/5/reforma-a-la-ley-federal-del-trabajo---reduccion"
+        },
+        {
+          "titulo": "Cereza – Planes (sitio oficial, actualizado 10-dic-2026): Gratis hasta 275 empleados con kiosco y geocercas; TimeClock $35 a $20 y Completa $75 a $50 por usuario al mes + IVA",
+          "url": "https://cereza.io/planes/"
+        },
+        {
+          "titulo": "Cereza – Construcción y campo: tableta en la caseta, número de empleado y PIN, foto al checar y reconexión de la tableta por omisión cada 7 días",
+          "url": "https://cereza.io/control-de-asistencia/construccion-y-campo/"
+        },
+        {
+          "titulo": "Cereza – Términos de servicio (11-sep-2026): la versión gratuita puede modificarse, suspenderse o terminarse; 30 días para exportar datos al terminar",
+          "url": "https://cereza.io/terminos-de-servicio/"
+        },
+        {
+          "titulo": "Journix – Control de asistencia en construcción (sitio oficial): pase de lista de cuadrilla desde el teléfono del supervisor con gafete QR y foto, también sin señal",
+          "url": "https://journix.com.mx/control-de-asistencia-construccion"
+        },
+        {
+          "titulo": "Journix – Precios (sitio oficial, 18-dic-2026): $350/mes hasta 10 empleados; de 11 a 100, $350 + $29 por empleado adicional, más IVA",
+          "url": "https://journix.com.mx/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-17",
       "titulo": "Costos: raya 2027 contra el nuevo mínimo de la frontera ($462.91), costo real de las fianzas y control de garantías del contrato",
       "resumen": "Ya hay cifra del salario mínimo 2027 para la frontera norte: $462.91 diarios (+5 %) desde el 1 de enero. 'Raya 2027 por categoría' te dice quién queda debajo, la raya mínima semanal ($3,240.37) y cuánto cuesta el ajuste. 'Fianzas de la obra' calcula anticipo, cumplimiento y vicios ocultos como porcentaje del contrato y compara la fianza contra dejar el fondo de garantía retenido. 'Control de fianzas y garantías' vigila vigencias, ampliaciones por convenio y cancelaciones. Se mejoraron 'Jornada de 46 h y salario mínimo 2027', 'Factor de salario real' y 'Cierre 2026 y arranque 2027' con el dato del mínimo, y 'Estimación neta' y 'Costo real puesto en obra' con el aviso de la prórroga del IVA de 8 %. Pendiente: las fuentes consultadas no confirman todavía la publicación en el DOF del salario mínimo ni de la prórroga del IVA, y no se pudo abrir el sitio oficial de la Conasami; los montos se cotejaron en varios medios. Las tarifas de fianzas son comerciales, no oficiales.",
