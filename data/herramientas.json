@@ -1635,7 +1635,8 @@
         "Frente limpio, con acceso y sin interferencia con otra cuadrilla",
         "Permisos, licencia o visto bueno del DRO / supervisión obtenidos",
         "Análisis de riesgo y permisos de trabajo (alturas, caliente, excavación) listos",
-        "Contrato, anticipo o pedido autorizado"
+        "Contrato, anticipo o pedido autorizado",
+        "En semanas con festivo o puente, el avance comprometido se calculó con la asistencia esperada ('Semanas cortas de fin de año')"
       ],
       "como_usar": [
         "El viernes, antes de la junta semanal, toma las actividades del programa de las próximas 6 semanas por frente.",
@@ -3159,7 +3160,8 @@
         "Hacer: prueba la solución en un solo frente durante una semana.",
         "Verificar: compara el dato antes y después.",
         "Actuar: si funcionó, agrégala al checklist correspondiente de ObraLab.",
-        "Documenta el ciclo completo en una sola hoja con el formato 'Reporte A3': problema con dato, causa raíz verificada en sitio, contramedidas con responsable y fecha, y verificación antes/después."
+        "Documenta el ciclo completo en una sola hoja con el formato 'Reporte A3': problema con dato, causa raíz verificada en sitio, contramedidas con responsable y fecha, y verificación antes/después.",
+        "Al cerrar una etapa o el año, usa la 'Retrospectiva de la obra en 60 minutos' para elegir los tres problemas que merecen su propio ciclo PDCA."
       ],
       "fuentes": [
         {
@@ -19296,6 +19298,364 @@
         {
           "titulo": "Journix – Precios (sitio oficial, 18-dic-2026): $350/mes hasta 10 empleados; de 11 a 100, $350 + $29 por empleado adicional, más IVA",
           "url": "https://journix.com.mx/"
+        }
+      ]
+    },
+    {
+      "id": "calc-semanas-cortas",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Semanas cortas de fin de año: cuánto avance puedes comprometer con la gente que sí va a llegar, y si conviene abrir entre Navidad y Año Nuevo",
+      "resumen": "El plan semanal de diciembre falla cuando se compromete el avance de una semana normal con media cuadrilla. Capturas lo que produce tu cuadrilla en una semana normal y la asistencia que esperas en tres semanas (21 al 24 de diciembre, 28 al 31 de diciembre y 4 al 9 de enero). Te da el avance que sí puedes comprometer cada semana, las jornadas que te atrasas contra el programa, las semanas para recuperarlas y la asistencia mínima para que convenga abrir la semana entre Navidad y Año Nuevo. Supone que el avance baja en proporción a la gente; con cuadrillas incompletas suele bajar más.",
+      "agregada": "2026-12-19",
+      "entradas": [
+        {
+          "id": "P",
+          "label": "Trabajadores en lista de la cuadrilla o frente",
+          "unidad": "personas",
+          "valor": 20
+        },
+        {
+          "id": "AN",
+          "label": "Asistencia en una semana normal",
+          "unidad": "%",
+          "valor": 95
+        },
+        {
+          "id": "QN",
+          "label": "Avance real de una semana normal (m², m³, kg o piezas)",
+          "unidad": "unidades",
+          "valor": 600
+        },
+        {
+          "id": "DN",
+          "label": "Días trabajados en esa semana normal",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "D1",
+          "label": "Semana 1 (21 al 24 dic): días que abres",
+          "unidad": "días",
+          "valor": 4
+        },
+        {
+          "id": "A1",
+          "label": "Semana 1: asistencia esperada",
+          "unidad": "%",
+          "valor": 75
+        },
+        {
+          "id": "D2",
+          "label": "Semana 2 (28 al 31 dic): días que abres",
+          "unidad": "días",
+          "valor": 4
+        },
+        {
+          "id": "A2",
+          "label": "Semana 2: asistencia esperada",
+          "unidad": "%",
+          "valor": 40
+        },
+        {
+          "id": "D3",
+          "label": "Semana 3 (4 al 9 ene): días que abres",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "A3",
+          "label": "Semana 3: asistencia esperada",
+          "unidad": "%",
+          "valor": 70
+        },
+        {
+          "id": "E3",
+          "label": "Semana 3: rendimiento contra lo normal (arranque lento y 46 h)",
+          "unidad": "%",
+          "valor": 90
+        },
+        {
+          "id": "META",
+          "label": "Avance que pide el programa en las tres semanas",
+          "unidad": "unidades",
+          "valor": 1400
+        },
+        {
+          "id": "IND",
+          "label": "Indirectos de campo por día de atraso (de 'Indirectos de campo')",
+          "unidad": "$/día",
+          "valor": 9000
+        },
+        {
+          "id": "CA",
+          "label": "Costo extra por día de abrir en la semana 2 (supervisión, renta, vigilancia; sin la raya del destajo)",
+          "unidad": "$/día",
+          "valor": 3500
+        },
+        {
+          "id": "EX",
+          "label": "Trabajadores extra para recuperar en enero",
+          "unidad": "personas",
+          "valor": 4
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Avance a comprometer, semana 1",
+          "formula": "(P*A1/100*D1*(QN/(P*AN/100*DN)))",
+          "unidad": "unidades",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Avance a comprometer, semana 2",
+          "formula": "(P*A2/100*D2*(QN/(P*AN/100*DN)))",
+          "unidad": "unidades",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Avance a comprometer, semana 3",
+          "formula": "(P*A3/100*D3*(QN/(P*AN/100*DN))*E3/100)",
+          "unidad": "unidades",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Personas que esperas por día: semana 1",
+          "formula": "P*A1/100",
+          "unidad": "personas",
+          "decimales": 0
+        },
+        {
+          "label": "Personas que esperas por día: semana 2",
+          "formula": "P*A2/100",
+          "unidad": "personas",
+          "decimales": 0
+        },
+        {
+          "label": "Personas que esperas por día: semana 3",
+          "formula": "P*A3/100",
+          "unidad": "personas",
+          "decimales": 0
+        },
+        {
+          "label": "Parte del programa que alcanzas en las tres semanas",
+          "formula": "META>0?((P*A1/100*D1*(QN/(P*AN/100*DN)))+(P*A2/100*D2*(QN/(P*AN/100*DN)))+(P*A3/100*D3*(QN/(P*AN/100*DN))*E3/100))/META*100:0",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            95,
+            80
+          ]
+        },
+        {
+          "label": "Avance que te va a faltar",
+          "formula": "Math.max(0,META-((P*A1/100*D1*(QN/(P*AN/100*DN)))+(P*A2/100*D2*(QN/(P*AN/100*DN)))+(P*A3/100*D3*(QN/(P*AN/100*DN))*E3/100)))",
+          "unidad": "unidades",
+          "decimales": 0
+        },
+        {
+          "label": "Atraso en jornadas normales",
+          "formula": "Math.max(0,META-((P*A1/100*D1*(QN/(P*AN/100*DN)))+(P*A2/100*D2*(QN/(P*AN/100*DN)))+(P*A3/100*D3*(QN/(P*AN/100*DN))*E3/100)))/(QN/DN)",
+          "unidad": "jornadas",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Semanas para recuperarlo con los trabajadores extra (0 = no hay atraso o no pusiste extra)",
+          "formula": "EX>0?Math.max(0,META-((P*A1/100*D1*(QN/(P*AN/100*DN)))+(P*A2/100*D2*(QN/(P*AN/100*DN)))+(P*A3/100*D3*(QN/(P*AN/100*DN))*E3/100)))/(EX*AN/100*DN*(QN/(P*AN/100*DN))):0",
+          "unidad": "semanas",
+          "decimales": 1
+        },
+        {
+          "label": "Jornadas normales que avanzas si abres la semana 2",
+          "formula": "(P*A2/100*D2*(QN/(P*AN/100*DN)))/(QN/DN)",
+          "unidad": "jornadas",
+          "decimales": 1
+        },
+        {
+          "label": "Beneficio de abrir la semana 2 (negativo = conviene cerrar)",
+          "formula": "(P*A2/100*D2*(QN/(P*AN/100*DN)))/(QN/DN)*IND-CA*D2",
+          "unidad": "$",
+          "decimales": 0,
+          "semaforo": [
+            0.01,
+            0
+          ]
+        },
+        {
+          "label": "Asistencia mínima para que convenga abrir la semana 2",
+          "formula": "CA/(IND*P*(QN/(P*AN/100*DN))/(QN/DN))*100",
+          "unidad": "%",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "El lunes 21 pregunta a cada cabo, por nombre, quién viene cada semana y quién regresa el 4 de enero. Captura ese porcentaje, no el que te gustaría.",
+        "Toma el avance normal del reporte diario: una semana completa reciente de la misma cuadrilla y actividad.",
+        "Compromete en el plan semanal sólo el avance que sale para cada semana y ajusta los pedidos de material a esa cantidad.",
+        "Si la asistencia de la semana 2 queda abajo de la mínima, cierra esos días y prepara la obra con 'Paro de fin de año y rearranque'. Esta comparación sólo vale si la actividad está en la ruta crítica; si tiene holgura, cerrar casi siempre sale mejor.",
+        "El 25 de diciembre y el 1 de enero son descanso obligatorio; no los cuentes como días abiertos. El 24 y el 31 sí son laborables.",
+        "El 9 de enero compara asistencia y avance reales contra lo capturado y guarda los porcentajes: serán tu dato para Semana Santa y el próximo diciembre. Los del ejemplo son supuestos, no estadística."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NEO (22-ene-2026) – Guadalupe-Reyes: las faltas no programadas suben de 3 a 5 veces entre el 12 de diciembre y el 6 de enero, según análisis de Worky (software de RH) con registros 2018-2025. Dato general (comercio, manufactura, logística), no de construcción",
+          "url": "https://noticiasneo.com/articles/2026/01/22/guadalupe-reyes-dispara-ausentismo-y-costos-operativos"
+        },
+        {
+          "titulo": "SmartBarrel (act. 26-nov-2026) – Costo del trabajador ausente: cita el estudio de Hanna et al. (ASCE, 2005) en obra eléctrica de EE. UU., productividad 24.4 % menor con ausentismo de 6 a 10 %. El autor vende control de asistencia",
+          "url": "https://smartbarrel.io/blog/cost-of-an-absent-construction-worker/"
+        },
+        {
+          "titulo": "IGLC 34 (2026) – Gazali et al.: desperdicio de espera en edificación con Last Planner (Indonesia); la falta de mano de obra es la causa más frecuente de espera",
+          "url": "https://iglc.net/Papers/Details/2531"
+        },
+        {
+          "titulo": "UnoTV (19-nov-2026) – LFT: el 25 de diciembre y el 1 de enero son descanso obligatorio; el 24 de diciembre no. Si se trabaja, salario del día más un doble adicional",
+          "url": "https://www.unotv.com/negocios/el-24-y-25-de-diciembre-de-2026-son-dias-de-descanso-obligatorio-esto-dice-la-ley-federal-del-trabajo/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-paro-rearranque",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Paro de fin de año y rearranque de la obra: cierre seguro ante lluvia y robo, y primer día con frente listo",
+      "resumen": "Lista en dos partes. CIERRE: se revisa el último día trabajado para dejar la obra cercada, drenada y sin nada que se caiga, se inunde o se robe. REARRANQUE: se revisa antes de que entre la cuadrilla en enero, para que nadie suba a un andamio o baje a una zanja que pasó dos semanas bajo la lluvia sin inspección. Protección Civil de B.C. espera la etapa más intensa de lluvias por El Niño entre fines de diciembre y marzo, así que este año el paro coincide con ese riesgo.",
+      "agregada": "2026-12-19",
+      "campos": [
+        "Obra y dirección",
+        "Último día trabajado y fecha de regreso",
+        "Responsable durante el paro (nombre y teléfono)",
+        "Vigilante o velador, turnos y teléfono",
+        "Quién revisa la obra después de cada lluvia y en cuánto tiempo",
+        "Avance por frente al cierre (con fotos fechadas)",
+        "Inventario al cierre: varilla, cable, tubería, equipo menor y combustible",
+        "Lecturas de medidores de luz y agua al cierre y al regreso",
+        "Primer frente y cuadrillas que arrancan en enero",
+        "Entregas confirmadas para la primera semana (proveedor, fecha, cantidad)",
+        "Firma de cierre y fecha",
+        "Firma de rearranque y fecha"
+      ],
+      "items": [
+        "CIERRE · Cerco completo, portones con candado y letrero con teléfono de contacto fuera de horario",
+        "CIERRE · Excavaciones y zanjas rellenas, o cercadas y con talud o ademe revisado; huecos de losa y cisternas tapados y fijos",
+        "CIERRE · Taludes, colindancias y acopios revisados: sin grietas, sin carga en la corona y con el agua desviada",
+        "CIERRE · Drenajes, rejillas, bajadas y azoteas limpios; bomba de achique probada, con energía y alguien que la arranque",
+        "CIERRE · Andamios amarrados, con accesos bloqueados y sin tablones ni material suelto",
+        "CIERRE · Cimbra, muros sin castillos colados y estructura sin terminar apuntalados contra viento y empuje de agua",
+        "CIERRE · Láminas, triplay, lonas y basura retirados o amarrados",
+        "CIERRE · Cemento, yeso, tablaroca y equipo eléctrico bajo techo y sobre tarimas",
+        "CIERRE · Varilla expuesta con protección en las puntas y acero almacenado sin contacto con el suelo",
+        "CIERRE · Tablero provisional desconectado, salvo circuitos identificados de bomba, vigilancia y alumbrado",
+        "CIERRE · Gas cerrado, cilindros parados y encadenados, combustibles en su almacén y extintores accesibles",
+        "CIERRE · Maquinaria lejos de excavaciones y cauces, inmovilizada y sin llaves",
+        "CIERRE · Cable, cobre, herramienta y equipo menor bajo llave o fuera de la obra, con inventario y fotos",
+        "CIERRE · Curado y apuntalamiento de colados recientes asignados a una persona durante el paro; nada se descimbra antes de tiempo",
+        "CIERRE · Restricciones de la primera semana de enero con dueño y fecha: material, planos, permisos y cuadrillas",
+        "REARRANQUE · Recorrido del superintendente antes de que entre la cuadrilla, comparando contra las fotos e inventario del cierre",
+        "REARRANQUE · Excavaciones, taludes y bardas inspeccionados y secos antes de que alguien baje o trabaje junto",
+        "REARRANQUE · Andamios, plataformas y líneas de vida revisados y liberados por persona competente",
+        "REARRANQUE · Instalación eléctrica provisional, extensiones y tierras revisadas antes de energizar",
+        "REARRANQUE · Cisternas, fosas y sótanos tratados como espacio confinado: medir atmósfera y ventilar antes de entrar",
+        "REARRANQUE · Cemento endurecido, tablaroca húmeda y acero con óxido suelto separados; nada dudoso se usa",
+        "REARRANQUE · Maquinaria y equipo menor probados sin carga antes de producir",
+        "REARRANQUE · Asistencia real tomada y metas del día ajustadas a la gente que llegó",
+        "REARRANQUE · Plática de seguridad, personal nuevo con alta en el IMSS y riesgos que dejó el paro explicados",
+        "REARRANQUE · Entregas y subcontratistas de la semana reconfirmados por teléfono"
+      ],
+      "como_usar": [
+        "Esta semana nombra al responsable del paro y reparte los puntos de CIERRE; los de drenaje, taludes y bomba van primero.",
+        "El último día recorre la obra con el cabo, marca Cumple / No y toma fotos desde puntos fijos. Nadie se va con un punto de excavación, hueco o andamio en No.",
+        "Durante el paro, el responsable revisa la obra después de cada lluvia y manda fotos. Si ve grietas, agua acumulada o una barda inclinada, no entra: aísla y te llama.",
+        "Un día antes del regreso, o a primera hora, llena los puntos de REARRANQUE. La cuadrilla entra sólo a los frentes liberados.",
+        "Mide las horas entre la entrada y el primer trabajo productivo, y los faltantes de inventario. Si la mayoría de los frentes arranca antes de 2 horas (meta propuesta), usa el formato también en Semana Santa."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Uniradio Informa (17-dic-2026) – Protección Civil B.C.: la etapa más intensa de lluvias por El Niño se espera de fines de diciembre o inicios de enero a marzo de 2027",
+          "url": "https://www.uniradioinforma.com/sociedad/viene-lo-peor-tijuana-continua-su-preparacion-lluvias-mas-fuertes-tormenta-inicios-diciembre-n919448"
+        },
+        {
+          "titulo": "SafeWork NSW, Australia (23-dic-2025) – Cierre de obra por vacaciones: cerco, accesos, excavaciones cubiertas, maquinaria inmovilizada y teléfono de contacto fuera de horario",
+          "url": "https://www.safework.nsw.gov.au/news/safework-media-releases/holiday-season-construction-site-security-take-a-break,-not-a-risk"
+        },
+        {
+          "titulo": "HASpod, Reino Unido (10-dic-2025) – Lista para asegurar la obra en el paro de Navidad: cerco, andamios, incendio y clima",
+          "url": "https://www.haspod.com/blog/construction/securing-construction-site-christmas-shutdown"
+        },
+        {
+          "titulo": "Travelers (2023) – Paros temporales de obra: inspección documentada con fotos antes del cierre; al reabrir, revisar materiales, equipo y andamios antes de usarlos",
+          "url": "https://www.travelers.com/resources/business-topics/facilities-management/temporary-jobsite-shutdowns-in-construction"
+        },
+        {
+          "titulo": "Buildpeer (12-feb-2025) – Cierres por temporada: revisión de seguridad al regreso, reconfirmar subcontratistas y entregas, y junta de arranque",
+          "url": "https://www.buildpeer.com/en/post/cierres-por-temporada-de-festividades-como-planificar-las-pausas-en-los-proyectos-de-construccion"
+        },
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción (DOF): 11.2, revisión de excavaciones después de lluvia intensa",
+          "url": "https://dof.gob.mx/normasOficiales/4376/stps/stps.htm"
+        }
+      ]
+    },
+    {
+      "id": "fmt-retrospectiva",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Retrospectiva de la obra en 60 minutos: qué seguimos, qué dejamos y qué empezamos a hacer, con tres cambios que sí se aplican",
+      "resumen": "Junta para cerrar el año, una etapa o un hito con los cabos y contratistas que hicieron el trabajo. Se compara lo planeado contra lo que pasó, cada quien aporta una lección, se vota y sólo se eligen tres cambios con responsable y fecha. La diferencia con una lista de lecciones aprendidas es que cada cambio termina dentro de un checklist, un formato o el plan semanal. Complementa el Más / Delta diario y el 'Reporte A3'.",
+      "agregada": "2026-12-19",
+      "campos": [
+        "Obra y etapa o periodo que se revisa",
+        "Fecha, facilitador y quién anota",
+        "Participantes (cabo, contratista, residente, almacén, seguridad)",
+        "Qué queríamos lograr: fecha, costo, calidad y seguridad",
+        "Qué pasó de verdad, con datos (avance, PPC, retrabajos, accidentes)",
+        "SEGUIR haciendo",
+        "DEJAR de hacer",
+        "EMPEZAR a hacer",
+        "Votos por lección",
+        "Cambio 1: qué, quién, cuándo y en qué checklist o formato queda",
+        "Cambio 2: qué, quién, cuándo y en qué checklist o formato queda",
+        "Cambio 3: qué, quién, cuándo y en qué checklist o formato queda",
+        "Fecha de revisión (30 días)"
+      ],
+      "items": [
+        "Se avisó el tema y se repartieron los datos antes de la junta",
+        "Asistieron los que ejecutan, no sólo la oficina",
+        "Se empezó con datos: planeado contra real",
+        "Se habló del proceso y no de personas; nadie fue señalado",
+        "Cada participante aportó al menos una lección",
+        "Las lecciones se votaron y quedaron máximo tres cambios",
+        "Cada cambio tiene un responsable con nombre y una fecha",
+        "Cada cambio ya está escrito en el checklist, formato o plan semanal donde se usará",
+        "Los cabos que no asistieron recibieron los tres cambios en la junta diaria",
+        "A los 30 días se revisó si los tres cambios se aplican",
+        "Los resultados se comunicaron a la cuadrilla"
+      ],
+      "como_usar": [
+        "Junta los datos antes: programa contra real, PPC, retrabajos y hallazgos de seguridad del periodo. Una hoja basta.",
+        "Minutos 0 a 10: qué queríamos lograr. Minutos 10 a 25: qué pasó y por qué, sin señalar a nadie.",
+        "Minutos 25 a 45: cada persona da una lección para Seguir, Dejar o Empezar; luego cada quien vota por tres.",
+        "Minutos 45 a 60: convierte las tres más votadas en cambios con responsable, fecha y el checklist donde quedan.",
+        "Revisa a los 30 días. Si se aplican al menos 2 de 3, repite la junta al cierre de cada etapa; si no, reduce a un solo cambio y asígnalo tú."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Retrospectives (act. ago-2025): seguir, dejar y empezar a hacer; se habla del proceso, no de las personas",
+          "url": "https://leanconstruction.org/lean-topics/retrospective-meeting/"
+        },
+        {
+          "titulo": "Robins & Morton (3-dic-2025) – De lecciones perdidas a lecciones aprendidas: reuniones cortas con la gente que ejecuta, con cadencia fija y resultados visibles",
+          "url": "https://www.robinsmorton.com/from-lessons-lost-to-lessons-learned/"
+        },
+        {
+          "titulo": "The Boldt Company, Congreso LCI (21-oct-2021) – Documentar lecciones es fácil, usarlas no: cuatro pasos, votación de prioridades y responsable con fecha",
+          "url": "https://lci-pdfs.s3.us-east-1.amazonaws.com/Congress+2021/TH2B+Documenting+lessons+learned+is+easy%2C+doing+something+with+them+is+not.pdf"
         }
       ]
     }
