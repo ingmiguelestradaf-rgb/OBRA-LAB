@@ -1914,7 +1914,8 @@
         "Fotografías de la visita ligadas al folio de la nota",
         "Si hay suspensión temporal: notificada a la autoridad",
         "Al terminar la obra: aviso de terminación presentado para obtener la constancia (sigue el formato Expediente de cierre y entrega de obra)",
-        "Si además es obra pública, la bitácora electrónica del contrato está al día (formato Bitácora electrónica obligatoria)"
+        "Si además es obra pública, la bitácora electrónica del contrato está al día (formato Bitácora electrónica obligatoria)",
+        "Si se excava junto a colindancia: aviso por escrito a vecinos, lecturas de nivel y testigos de la semana asentadas, y suspensión inmediata anotada si apareció daño (arts. 218, 222 y 241; formato Acta de colindancias)"
       ],
       "como_usar": [
         "Imprime o abre el formato antes de la visita del DRO y llena obra, licencia y folio; ten la bitácora y planos autorizados a la mano.",
@@ -7721,7 +7722,8 @@
         "Cableado, tuberías de gas o agua existentes localizados y marcados; equipo eléctrico portátil a 24 V donde haya riesgo",
         "Equipo con brazo a la distancia mínima de líneas aéreas de la Tabla 7 (ej. 3.10 m hasta 50 kV)",
         "Iluminación suficiente para el turno",
-        "Excavación abierta solo el tiempo indispensable; fecha programada de relleno"
+        "Excavación abierta solo el tiempo indispensable; fecha programada de relleno",
+        "Si hay construcciones dentro de 3 veces la profundidad: acta de colindancias firmada, testigos leídos en la fecha programada y resultado de 'Excavación junto al vecino' distinto de 0"
       ],
       "como_usar": [
         "Llénalo cuatro veces cuando aplique: al iniciar y al terminar la jornada, después de lluvia intensa y después de que pase maquinaria pesada junto al borde.",
@@ -19656,6 +19658,279 @@
         {
           "titulo": "The Boldt Company, Congreso LCI (21-oct-2021) – Documentar lecciones es fácil, usarlas no: cuatro pasos, votación de prioridades y responsable con fecha",
           "url": "https://lci-pdfs.s3.us-east-1.amazonaws.com/Congress+2021/TH2B+Documenting+lessons+learned+is+easy%2C+doing+something+with+them+is+not.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-movimiento-colindancia",
+      "tipo": "calculadora",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Excavación junto al vecino: ¿el movimiento que mides ya es peligroso? Borde de la excavación, asentamiento diferencial de la casa y grietas, con aviso de suspender",
+      "resumen": "Compara lo que mides en la colindancia con los límites de las NTC de Cimentaciones de la CDMX (referencia técnica; en Tijuana manda el límite de tu geotecnista) y dice si sigues, refuerzas la medición o suspendes. Ejemplo verificado: excavación de 4.5 m en suelo firme → se toleran 9.0 mm de movimiento horizontal y 4.5 mm vertical en el borde; con 6 y 3 mm medidos ya se usó 67 %. La casa vecina lleva 4 mm de asentamiento diferencial en 4 m (0.0010 contra 0.0030). La grieta pasó de 0.4 a 0.7 mm, dentro del error del testigo: resultado 0.5, repetir lectura y reforzar la vigilancia. Indicador que mejora: puntos medidos a tiempo y reclamaciones de vecinos. No sustituye el dictamen del geotecnista ni del estructurista.",
+      "agregada": "2026-12-20",
+      "entradas": [
+        {
+          "id": "H",
+          "label": "Profundidad de la excavación",
+          "unidad": "m",
+          "valor": 4.5
+        },
+        {
+          "id": "ZO",
+          "label": "Suelo: 1 = firme (úsalo si tienes duda, es el más estricto), 2 = transición, 3 = arcilla blanda profunda; que lo confirme tu geotecnista",
+          "unidad": "1, 2 o 3",
+          "valor": 1
+        },
+        {
+          "id": "DH",
+          "label": "Movimiento horizontal acumulado del borde de la excavación",
+          "unidad": "mm",
+          "valor": 6
+        },
+        {
+          "id": "DV",
+          "label": "Asentamiento acumulado del borde de la excavación",
+          "unidad": "mm",
+          "valor": 3
+        },
+        {
+          "id": "TV",
+          "label": "Construcción vecina: 1 = casa de muros de carga, 2 = marcos de concreto, 3 = marcos de acero",
+          "unidad": "1, 2 o 3",
+          "valor": 1
+        },
+        {
+          "id": "S1",
+          "label": "Asentamiento de la casa vecina, punto cercano a la excavación",
+          "unidad": "mm",
+          "valor": 5
+        },
+        {
+          "id": "S2",
+          "label": "Asentamiento de la casa vecina, punto lejano del mismo muro",
+          "unidad": "mm",
+          "valor": 1
+        },
+        {
+          "id": "L",
+          "label": "Distancia entre esos dos puntos",
+          "unidad": "m",
+          "valor": 4
+        },
+        {
+          "id": "G0",
+          "label": "Ancho de la grieta más abierta en el acta inicial (0 si no existía)",
+          "unidad": "mm",
+          "valor": 0.4
+        },
+        {
+          "id": "G1",
+          "label": "Ancho de esa misma grieta hoy",
+          "unidad": "mm",
+          "valor": 0.7
+        },
+        {
+          "id": "ER",
+          "label": "Error de tu medición de grieta (testigo con escala: 0.5 interpolando, 1 a simple vista)",
+          "unidad": "mm",
+          "valor": 0.5
+        },
+        {
+          "id": "DD",
+          "label": "Días entre las dos lecturas de la grieta",
+          "unidad": "días",
+          "valor": 14
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Distancia a revisar desde el borde: 3 veces la profundidad (todas las construcciones dentro llevan acta)",
+          "formula": "3*H",
+          "unidad": "m",
+          "decimales": 1
+        },
+        {
+          "label": "Movimiento horizontal tolerable en el borde",
+          "formula": "(H*10*(ZO==3?1:(ZO==2?0.8:0.2)))",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Asentamiento tolerable en el borde",
+          "formula": "(H*10*(ZO==3?0.8:(ZO==2?0.6:0.1)))",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Margen libre en el borde (verde ≥ 40 %, amarillo ≥ 1 %, rojo: límite alcanzado)",
+          "formula": "100-Math.max((Math.abs(DH)/(H*10*(ZO==3?1:(ZO==2?0.8:0.2)))*100),(Math.abs(DV)/(H*10*(ZO==3?0.8:(ZO==2?0.6:0.1)))*100))",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            40,
+            1
+          ]
+        },
+        {
+          "label": "Distorsión de la casa vecina (asentamiento diferencial / distancia)",
+          "formula": "(Math.abs(S1-S2)/(L*1000))",
+          "unidad": "",
+          "decimales": 4
+        },
+        {
+          "label": "Distorsión tolerable según el tipo de construcción",
+          "formula": "(TV==3?0.006:(TV==2?0.004:0.003))",
+          "unidad": "",
+          "decimales": 4
+        },
+        {
+          "label": "Margen libre en la casa vecina (verde ≥ 40 %, amarillo ≥ 1 %, rojo: límite alcanzado)",
+          "formula": "100-((Math.abs(S1-S2)/(L*1000))/(TV==3?0.006:(TV==2?0.004:0.003))*100)",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            40,
+            1
+          ]
+        },
+        {
+          "label": "Crecimiento de la grieta",
+          "formula": "(G1-G0)",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Ritmo de la grieta (sólo cuenta si el crecimiento supera el error)",
+          "formula": "(G1-G0)/DD*30",
+          "unidad": "mm/mes",
+          "decimales": 1
+        },
+        {
+          "label": "Categoría de daño por ancho de grieta (Burland, 0 a 5; de 3 en adelante afecta el uso de la casa)",
+          "formula": "(G1<0.1?0:(G1<1?1:(G1<5?2:(G1<=15?3:(G1<=25?4:5)))))",
+          "unidad": "",
+          "decimales": 0
+        },
+        {
+          "label": "RESULTADO (1 = sigue con la medición normal; 0.5 = repite la lectura en 24 h y avisa al DRO; 0 = suspende junto a la colindancia)",
+          "formula": "(Math.max((Math.abs(DH)/(H*10*(ZO==3?1:(ZO==2?0.8:0.2)))*100),(Math.abs(DV)/(H*10*(ZO==3?0.8:(ZO==2?0.6:0.1)))*100),((Math.abs(S1-S2)/(L*1000))/(TV==3?0.006:(TV==2?0.004:0.003))*100))>=100||(G1<0.1?0:(G1<1?1:(G1<5?2:(G1<=15?3:(G1<=25?4:5)))))>=3||(G1-G0)>ER)?0:((Math.max((Math.abs(DH)/(H*10*(ZO==3?1:(ZO==2?0.8:0.2)))*100),(Math.abs(DV)/(H*10*(ZO==3?0.8:(ZO==2?0.6:0.1)))*100),((Math.abs(S1-S2)/(L*1000))/(TV==3?0.006:(TV==2?0.004:0.003))*100))>60||(G1-G0)>0)?0.5:1)",
+          "unidad": "",
+          "decimales": 1,
+          "destacar": true,
+          "semaforo": [
+            1,
+            0.5
+          ]
+        }
+      ],
+      "como_usar": [
+        "Antes de excavar levanta el 'Acta de colindancias' y toma la lectura cero: puntos en el borde, dos puntos por muro vecino y testigos en las grietas, todo contra un banco de nivel fuera de la zona (por lo menos a 3 veces la profundidad).",
+        "Pide al geotecnista los movimientos tolerables de tu proyecto. Si son menores que los de la calculadora, usa los de él; si no hay estudio, deja el suelo en 1.",
+        "Captura los movimientos acumulados desde la lectura cero, no los de la semana. Mide el mismo punto, con el mismo equipo y a la misma hora.",
+        "Con 0.5: repite la lectura en 24 horas, revisa agua, acopios y maquinaria junto al borde y avisa al DRO. El aviso al 60 % del límite es criterio preventivo de ObraLab, no de la norma.",
+        "Con 0, o si aparece una grieta nueva aunque sea delgada: suspende junto a la colindancia, asegura o rellena el tramo y llama al DRO y al geotecnista. El art. 241 de Tijuana ordena al DRO suspender de inmediato si hay daño al vecino.",
+        "Guarda cada corte en la bitácora. Indicador: lecturas hechas contra programadas (meta 100 %) y puntos arriba de 60 % del límite por semana."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NTC para Diseño y Construcción de Cimentaciones de la CDMX (copia del IPN; el ejemplar no muestra fecha de edición): Tablas 5.3.1.1a y 5.3.1.1b, movimientos tolerables en el borde de la excavación y distorsión de estructuras vecinas; 5.3.3 y 5.3.4, medir antes, durante y después. Referencia técnica: no es obligatoria en Tijuana",
+          "url": "https://www.uteycv.esiaz.ipn.mx/comunidad/estructuras/comunicados/NTC%2006.nov.202_cimentaciones.pdf"
+        },
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (última reforma P.O. 29-mar-2019): art. 218 bancos de nivel cuando se registran desplazamientos verticales; art. 222 precauciones para no afectar colindancias y aviso por escrito con anticipación; art. 224 protección al interrumpir la excavación; art. 241 excavación en colindancia (apuntalamiento, tablaestaca, excavación por tramos), separación mínima de 5 cm, suspensión inmediata por el DRO si hay daño y dictamen a costa del causante; arts. 254 y 255 muros de contención y laderas",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "Designing Buildings – Escala de Burland: categorías de daño 0 a 5 por ancho de grieta (0.1, 1, 5, 15 y 25 mm). El ancho orienta, no define por sí solo la categoría",
+          "url": "https://www.designingbuildings.co.uk/wiki/Burland_scale"
+        },
+        {
+          "titulo": "Surveyology – Crack monitoring (act. 12-oct-2026, sitio que vende testigos): una sola visita no es tendencia; testigo con escala ±1 mm, ±0.5 mm interpolando; lecturas mensuales o quincenales si hay movimiento, mínimo 12 meses",
+          "url": "https://surveyology.co.uk/resources/crack-monitoring/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-acta-colindancias",
+      "tipo": "formato",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Acta de colindancias: estado de las casas vecinas antes de excavar, aviso por escrito, medición durante la obra y qué hacer si aparece una grieta (Tijuana, arts. 218, 222 y 241)",
+      "resumen": "Un acta por cada construcción vecina, levantada antes de meter la máquina. Deja probado qué grietas ya existían, cumple el aviso por escrito a colindantes que pide el reglamento de Tijuana y fija cómo se mide y quién suspende si algo se mueve. Incluye la revisión que casi nadie hace: las pólizas de obra civil consultadas excluyen el daño por debilitar los cimientos del vecino si no se contrata el endoso. Indicador que mejora: vecinos con acta firmada contra vecinos dentro de 3 veces la profundidad (meta 100 % antes de excavar).",
+      "agregada": "2026-12-20",
+      "campos": [
+        "Obra y número de licencia de construcción",
+        "Fecha y hora de la inspección",
+        "Domicilio y clave catastral del inmueble vecino",
+        "Propietario u ocupante que da acceso (nombre y teléfono)",
+        "Uso, niveles, sistema constructivo y edad aproximada",
+        "Profundidad de excavación (m) y distancia del borde a la construcción vecina (m)",
+        "Tipo y profundidad de la cimentación vecina (vista en cala / informada / desconocida)",
+        "Grietas existentes: número, ubicación, ancho máximo (mm) y foto de cada una",
+        "Desplomos, pisos desnivelados, puertas que atoran y humedades existentes",
+        "Testigos y puntos de nivel colocados (clave, ubicación y lectura cero)",
+        "Banco de nivel de referencia (ubicación y elevación)",
+        "Límites de movimiento del geotecnista (mm) y frecuencia de lectura",
+        "Póliza de responsabilidad civil (aseguradora, vigencia y endoso)",
+        "Firmas: vecino, superintendente, DRO y dos testigos"
+      ],
+      "items": [
+        "ANTES · Identificadas todas las construcciones, bardas y redes dentro de 3 veces la profundidad de la excavación",
+        "ANTES · Aviso por escrito entregado con anticipación a cada colindante: procedimiento, fechas, horarios y vibraciones, con acuse (art. 222)",
+        "ANTES · Fotos de todos los cuartos, fachadas, bardas y pisos; cada grieta con regla o comparador, fecha y ubicación en croquis",
+        "ANTES · Si el vecino no da acceso: constancia del intento, fotos desde la calle y desde la obra y, de preferencia, fe de hechos ante notario",
+        "ANTES · Estudio de mecánica de suelos y procedimiento de excavación por tramos, apuntalamiento o tablaestaca firmado por el responsable (art. 241)",
+        "ANTES · Cala para conocer la profundidad de la cimentación vecina; recalce definido si la excavación queda más abajo",
+        "ANTES · Bancos de nivel fuera de la influencia de la excavación, testigos y puntos con lectura cero de dos días distintos (art. 218)",
+        "ANTES · Póliza de responsabilidad civil vigente, con endoso por remoción o debilitamiento de bases y cimientos del vecino pedido por escrito a la aseguradora",
+        "ANTES · Copia del acta firmada entregada al vecino y asentada en bitácora",
+        "DURANTE · Lecturas hechas en la fecha programada y capturadas en la calculadora 'Excavación junto al vecino'",
+        "DURANTE · Se excava sólo el tramo autorizado; ningún tramo siguiente se abre sin colar o troquelar el anterior",
+        "DURANTE · Sin acopios, revolvedora ni maquinaria parada junto al borde de la colindancia",
+        "DURANTE · Agua controlada: sin escurrimiento hacia el vecino, borde protegido con lona y bomba lista antes de cada lluvia",
+        "DURANTE · Si la excavación se interrumpe (puente, falta de pago, clausura): contención terminada o tramo rellenado antes de irse (art. 224)",
+        "SI HAY DAÑO · Trabajos suspendidos de inmediato por el DRO, con hora y nota de bitácora (art. 241)",
+        "SI HAY DAÑO · Ocupantes a salvo, Protección Civil avisada si hay riesgo y zona apuntalada según indique el estructurista",
+        "SI HAY DAÑO · Aseguradora avisada dentro del plazo de la póliza; nadie promete pagos ni reconoce responsabilidad sin asesoría",
+        "SI HAY DAÑO · Dictamen que compare el acta inicial con el estado actual, y reparación con alcance, fecha y firma de conformidad",
+        "CIERRE · Segunda acta al terminar la cimentación y al terminar la obra, firmada por el vecino",
+        "CIERRE · Expediente guardado más de dos años después de terminar (en B.C. la acción por daños prescribe a los dos años de causado o descubierto)"
+      ],
+      "como_usar": [
+        "Esta semana mide en el plano 3 veces la profundidad de excavación desde el lindero y lista los inmuebles que caen dentro: cada uno lleva su acta.",
+        "Entrega el aviso por escrito y agenda la visita. Recorre la casa con el dueño, del lado de la excavación hacia afuera, y fotografía también lo que está bien.",
+        "Coloca testigos y puntos de nivel, toma dos lecturas cero y firma el acta con el vecino. Dale su copia: un acta que sólo tiene la constructora convence menos.",
+        "Manda a tu agente de seguros la pregunta concreta: ¿la póliza cubre daño al vecino por remoción o debilitamiento de cimientos, o necesito endoso? Pide la respuesta por escrito.",
+        "Durante la excavación llena la parte 'DURANTE' cada semana y después de cada lluvia. Con cualquier grieta nueva pasa directo a 'SI HAY DAÑO'.",
+        "Prueba: aplícalo en una obra durante toda la excavación. Adóptalo si llegaste a 100 % de vecinos con acta y ninguna lectura se saltó. Para reclamaciones o convenios, consulta a tu abogado."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (última reforma P.O. 29-mar-2019): art. 218 bancos de nivel cuando se registran desplazamientos verticales; art. 222 precauciones para no afectar colindancias y aviso por escrito con anticipación; art. 224 protección al interrumpir la excavación; art. 241 excavación en colindancia (apuntalamiento, tablaestaca, excavación por tramos), separación mínima de 5 cm, suspensión inmediata por el DRO si hay daño y dictamen a costa del causante; arts. 254 y 255 muros de contención y laderas",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "Código Civil para el Estado de Baja California (compilación no oficial de Justia): art. 827, prohibido excavar haciendo perder el sostén al predio vecino salvo obras de consolidación; art. 1788, obligación de reparar el daño; art. 1812, la acción prescribe en dos años desde el daño o desde que se descubrió",
+          "url": "https://docs.mexico.justia.com/estatales/baja-california/codigo-civil.pdf"
+        },
+        {
+          "titulo": "General de Seguros – Obra Civil (oct-2024): excluye daños por remoción o debilitamiento de bases, salvo que se acuerde por endoso",
+          "url": "https://generaldeseguros.mx/wp-content/uploads/2024/10/DANOS_ObraCivil_N-02-OBC171024.pdf"
+        },
+        {
+          "titulo": "Seguros Banorte – Condiciones generales Obra Civil: cobertura E de responsabilidad civil en la vecindad inmediata; cláusula 8a excluye daños por remoción o debilitamiento de bases o cimientos",
+          "url": "https://segurosbanorte.com/descargas/seguros/Documentacion/Da%C3%B1os/CG_Obra_Civil_AYC.pdf"
+        },
+        {
+          "titulo": "NTC para Diseño y Construcción de Cimentaciones de la CDMX (copia del IPN; el ejemplar no muestra fecha de edición): Tablas 5.3.1.1a y 5.3.1.1b, movimientos tolerables en el borde de la excavación y distorsión de estructuras vecinas; 5.3.3 y 5.3.4, medir antes, durante y después. Referencia técnica: no es obligatoria en Tijuana",
+          "url": "https://www.uteycv.esiaz.ipn.mx/comunidad/estructuras/comunicados/NTC%2006.nov.202_cimentaciones.pdf"
+        },
+        {
+          "titulo": "El Imparcial (13-dic-2026) – Vivienda de la colonia Cacho declarada inhabitable; la propietaria atribuye los daños a la excavación contigua",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/12/13/vivienda-de-la-colonia-cacho-es-declarada-inhabitable-propietaria-senala-danos-por-construccion-contigua/"
+        },
+        {
+          "titulo": "Semanario Zeta (27-abr-2026) – Tercera clausura de una obra en Madero Sur; cuatro viviendas con grietas y testigos de yeso que siguen registrando movimiento",
+          "url": "https://zetatijuana.com/2026/04/clausuran-otra-vez-sideways-living-la-afectacion-crece-en-la-madero-sur/"
         }
       ]
     }

@@ -1,6 +1,60 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-20",
+      "titulo": "Normatividad: excavar junto al vecino sin terminar clausurado — acta de colindancias antes de meter la máquina y calculadora que avisa cuándo suspender",
+      "resumen": "El 13 de diciembre se publicó que Protección Civil declaró inhabitable una casa de la colonia Cacho; su propietaria lo atribuye a la excavación contigua. En Madero Sur otra obra acumuló tres clausuras con cuatro viviendas agrietadas. 1) 'Acta de colindancias' documenta cada casa vecina antes de excavar, cumple el aviso por escrito del art. 222 del reglamento de Tijuana y deja claro qué hacer si hay daño (el art. 241 obliga al DRO a suspender de inmediato). 2) 'Excavación junto al vecino' compara lo medido con los límites de las NTC de Cimentaciones de la CDMX: con 4.5 m en suelo firme se toleran 9.0 mm horizontales y 4.5 mm verticales en el borde. Dato para revisar ya: las condiciones de Seguros Banorte y General de Seguros excluyen el daño por debilitar cimientos vecinos; General permite cubrirlo con endoso. Mejoras: 'Inspección diaria de excavación' y 'Visita del DRO' ahora piden el acta y las lecturas. No verificado: costo de la fe de hechos y del endoso (cotízalos), la fecha de edición de la copia de las NTC y el Código Civil en fuente oficial (se leyó una compilación). Las NTC son referencia; en tu obra manda el límite del geotecnista.",
+      "herramientas": [
+        "calc-movimiento-colindancia",
+        "fmt-acta-colindancias",
+        "fmt-excavacion",
+        "fmt-bitacora-dro"
+      ],
+      "como_aplicarlo": "1) Esta semana lista los inmuebles dentro de 3 veces la profundidad de tu excavación y entrega el aviso por escrito con acuse. 2) Levanta el acta con fotos, testigos y lectura cero antes de seguir excavando, y pregunta a tu aseguradora por el endoso de cimientos vecinos. 3) Captura las lecturas cada semana y después de cada lluvia durante toda la excavación; adopta el formato si llegas a 100 % de vecinos con acta y ninguna lectura saltada.",
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (última reforma P.O. 29-mar-2019): art. 218 bancos de nivel cuando se registran desplazamientos verticales; art. 222 precauciones para no afectar colindancias y aviso por escrito con anticipación; art. 224 protección al interrumpir la excavación; art. 241 excavación en colindancia (apuntalamiento, tablaestaca, excavación por tramos), separación mínima de 5 cm, suspensión inmediata por el DRO si hay daño y dictamen a costa del causante; arts. 254 y 255 muros de contención y laderas",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "NTC para Diseño y Construcción de Cimentaciones de la CDMX (copia del IPN; el ejemplar no muestra fecha de edición): Tablas 5.3.1.1a y 5.3.1.1b, movimientos tolerables en el borde de la excavación y distorsión de estructuras vecinas; 5.3.3 y 5.3.4, medir antes, durante y después. Referencia técnica: no es obligatoria en Tijuana",
+          "url": "https://www.uteycv.esiaz.ipn.mx/comunidad/estructuras/comunicados/NTC%2006.nov.202_cimentaciones.pdf"
+        },
+        {
+          "titulo": "Código Civil para el Estado de Baja California (compilación no oficial de Justia): art. 827, prohibido excavar haciendo perder el sostén al predio vecino salvo obras de consolidación; art. 1788, obligación de reparar el daño; art. 1812, la acción prescribe en dos años desde el daño o desde que se descubrió",
+          "url": "https://docs.mexico.justia.com/estatales/baja-california/codigo-civil.pdf"
+        },
+        {
+          "titulo": "El Imparcial (13-dic-2026) – Vivienda de la colonia Cacho declarada inhabitable; la propietaria atribuye los daños a la excavación contigua",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/12/13/vivienda-de-la-colonia-cacho-es-declarada-inhabitable-propietaria-senala-danos-por-construccion-contigua/"
+        },
+        {
+          "titulo": "Semanario Zeta (27-abr-2026) – Tercera clausura de una obra en Madero Sur; cuatro viviendas con grietas y testigos de yeso que siguen registrando movimiento",
+          "url": "https://zetatijuana.com/2026/04/clausuran-otra-vez-sideways-living-la-afectacion-crece-en-la-madero-sur/"
+        },
+        {
+          "titulo": "Punto Norte (29-oct-2026) – Vecinos de Madero Sur temen un deslave con las lluvias: los muros de contención autorizados en junio siguen sin terminar",
+          "url": "https://puntonorte.info/2026/10/29/familias-afectadas-por-constructora-en-la-cacho-temen-un-deslave-con-las-proximas-lluvias/"
+        },
+        {
+          "titulo": "Seguros Banorte – Condiciones generales Obra Civil: cobertura E de responsabilidad civil en la vecindad inmediata; cláusula 8a excluye daños por remoción o debilitamiento de bases o cimientos",
+          "url": "https://segurosbanorte.com/descargas/seguros/Documentacion/Da%C3%B1os/CG_Obra_Civil_AYC.pdf"
+        },
+        {
+          "titulo": "General de Seguros – Obra Civil (oct-2024): excluye daños por remoción o debilitamiento de bases, salvo que se acuerde por endoso",
+          "url": "https://generaldeseguros.mx/wp-content/uploads/2024/10/DANOS_ObraCivil_N-02-OBC171024.pdf"
+        },
+        {
+          "titulo": "Designing Buildings – Escala de Burland: categorías de daño 0 a 5 por ancho de grieta (0.1, 1, 5, 15 y 25 mm). El ancho orienta, no define por sí solo la categoría",
+          "url": "https://www.designingbuildings.co.uk/wiki/Burland_scale"
+        },
+        {
+          "titulo": "Surveyology – Crack monitoring (act. 12-oct-2026, sitio que vende testigos): una sola visita no es tendencia; testigo con escala ±1 mm, ±0.5 mm interpolando; lecturas mensuales o quincenales si hay movimiento, mínimo 12 meses",
+          "url": "https://surveyology.co.uk/resources/crack-monitoring/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-19",
       "titulo": "Lean: semanas cortas de fin de año, paro y rearranque seguro con lluvia, y retrospectiva de la obra en 60 minutos",
       "resumen": "'Semanas cortas de fin de año' calcula cuánto comprometer con la gente que sí llega: en el ejemplo, 20 trabajadores que hacen 600 m² por semana alcanzan 882 de 1,400 m² entre el 21 de diciembre y el 9 de enero, unas 5.2 jornadas de atraso; abrir del 28 al 31 sólo conviene con 37 % de asistencia o más. 'Paro de fin de año y rearranque' revisa la obra al cerrar y antes de que entre la cuadrilla en enero; Protección Civil de B.C. espera las lluvias más intensas de fines de diciembre a marzo. 'Retrospectiva de la obra' convierte lo aprendido en tres cambios con responsable. Mejoras: 'Análisis de restricciones' pide ajustar el avance a la asistencia y 'Ciclo PDCA' remite a la retrospectiva. Límites: no se encontró un dato de ausentismo decembrino específico de construcción en México; la cifra de 3 a 5 veces más faltas es de otros sectores. Las asistencias y costos del ejemplo son supuestos: usa los tuyos. Las listas de cierre vienen de guías de Australia, Reino Unido y EE. UU., adaptadas a obra en Tijuana.",
