@@ -1,6 +1,31 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-21",
+      "titulo": "Avance y programa: tendencia de hitos — cuántos días se recorre tu hito cada semana y a qué fecha llegarías de verdad si nada cambia",
+      "resumen": "El atraso casi nunca llega de golpe: el pronóstico del hito se recorre uno o dos días por semana y en la junta solo se ve el número de hoy. 1) 'Tendencia de hitos (MTA)' toma el pronóstico de hoy y el de hace unas semanas, mide la velocidad del deslizamiento y proyecta la fecha real si sigue igual. Ejemplo: 8 días tarde hoy, pero con 1.5 días por semana de deslizamiento llegarías 29 días tarde, y para cumplir habría que recortar 23 días, no 8. 2) 'Registro de tendencia de hitos' es la hoja semanal con el pronóstico de cada hito por corte, el patrón de la línea (estable, escalera, zigzag, salto) y la causa con responsable. Es la misma gráfica de Primavera Analytics, en Excel o papel. Mejora: 'Actualización del programa' ahora pide la tendencia de los últimos 4 cortes en la narrativa. Novedad: Trimble lanzó el 8 de diciembre Trimble Connect Scheduling, programación con IA que cruza RFIs, clima y reportes diarios. Está disponible en Norteamérica y no publica precio: no se agregó como recurso hasta verificar costo y si opera en México. La fuente de microTOOL es de un fabricante de software.",
+      "herramientas": [
+        "calc-tendencia-hitos",
+        "fmt-tendencia-hitos",
+        "fmt-actualizacion-programa"
+      ],
+      "como_aplicarlo": "1) Este viernes elige 3 a 5 hitos (con la pausa de fin de año, empieza por los que caen en enero a marzo) y anota lo que pronostica hoy el programa. 2) Si guardaste programas actualizados de noviembre, saca de ahí el pronóstico de hace 4 semanas y corre la calculadora hoy mismo. 3) Durante 8 semanas registra la proyección en cada corte y adóptala si se acerca más a la fecha real que el pronóstico del programa solo.",
+      "fuentes": [
+        {
+          "titulo": "microTOOL (31-jul-2026, act. 23-sep-2026) – What is a Milestone Trend Analysis?: eje vertical = fecha pronosticada del hito, eje horizontal = fecha de reporte; línea horizontal = hito estable, línea que sube = se está gestando un atraso; patrones escalera, zigzag y 'pared vertical'; actualizar en cada fecha oficial de reporte (semanal o quincenal). Página de un fabricante de software",
+          "url": "https://www.microtool.de/en/knowledge-base/milestone-trend-analysis/"
+        },
+        {
+          "titulo": "Oracle Primavera Analytics, Reference Guide v25 (publicado 2-dic-2025) – Milestone Trend Analysis: gráfica para pronosticar la fecha de término de los hitos con base en los pronósticos anteriores (x = fecha de reporte, y = fecha de término del hito)",
+          "url": "https://docs.oracle.com/cd/G19667_01/English/user/analytics_ref/83916.htm"
+        },
+        {
+          "titulo": "Equipment World (8-dic-2026) – Trimble lanza Trimble Connect Scheduling: programación asistida por IA que cruza RFIs, clima, reportes diarios, submittals y lookaheads para avisar riesgos del programa; importa P6 y MS Project; disponible en Norteamérica, precio no publicado",
+          "url": "https://www.equipmentworld.com/technology/article/16579868/trimble-launches-ai-construction-scheduling-tool"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-20",
       "titulo": "Normatividad: excavar junto al vecino sin terminar clausurado — acta de colindancias antes de meter la máquina y calculadora que avisa cuándo suspender",
       "resumen": "El 13 de diciembre se publicó que Protección Civil declaró inhabitable una casa de la colonia Cacho; su propietaria lo atribuye a la excavación contigua. En Madero Sur otra obra acumuló tres clausuras con cuatro viviendas agrietadas. 1) 'Acta de colindancias' documenta cada casa vecina antes de excavar, cumple el aviso por escrito del art. 222 del reglamento de Tijuana y deja claro qué hacer si hay daño (el art. 241 obliga al DRO a suspender de inmediato). 2) 'Excavación junto al vecino' compara lo medido con los límites de las NTC de Cimentaciones de la CDMX: con 4.5 m en suelo firme se toleran 9.0 mm horizontales y 4.5 mm verticales en el borde. Dato para revisar ya: las condiciones de Seguros Banorte y General de Seguros excluyen el daño por debilitar cimientos vecinos; General permite cubrirlo con endoso. Mejoras: 'Inspección diaria de excavación' y 'Visita del DRO' ahora piden el acta y las lecturas. No verificado: costo de la fe de hechos y del endoso (cotízalos), la fecha de edición de la copia de las NTC y el Código Civil en fuente oficial (se leyó una compilación). Las NTC son referencia; en tu obra manda el límite del geotecnista.",

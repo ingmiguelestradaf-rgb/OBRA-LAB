@@ -16281,6 +16281,7 @@
         "Fecha de término contractual / pronosticada en este corte / pronosticada en el corte anterior",
         "Variación del término contra el corte anterior y contra la línea base (días)",
         "Hitos contractuales: fecha meta, fecha pronosticada y variación",
+        "Tendencia de hitos: pronóstico de cada hito en los últimos 4 cortes, patrón (estable, escalera, zigzag, salto) y fecha proyectada si sigue la tendencia (del 'Registro de tendencia de hitos')",
         "Actividades iniciadas en el periodo con fecha real de inicio",
         "Actividades terminadas en el periodo con fecha real de fin",
         "Actividades en proceso: % físico medido (del 'Corte semanal de avance') y duración restante en días",
@@ -16313,7 +16314,8 @@
         "La narrativa cubre los 6 puntos: hitos y término, traspasos, cambios de fechas, cambios de lógica, ruta crítica y casi críticas, opciones del software",
         "Si el término se movió, se anexó plan de recuperación con responsable y fecha",
         "Se entregó el archivo nativo además del PDF y se guardó copia con fecha (no se sobrescribe la actualización anterior)",
-        "La entrega se anotó en bitácora y se pidió respuesta por escrito del cliente con plazo"
+        "La entrega se anotó en bitácora y se pidió respuesta por escrito del cliente con plazo",
+        "La narrativa explica por qué se movió cada hito que se recorrió en los últimos 4 cortes, no solo el de este mes"
       ],
       "como_usar": [
         "Fija la fecha de corte (ej. último viernes de la quincena o del mes) y hazla coincidir con el 'Corte semanal de avance'; ese día nadie mueve el archivo del programa salvo el que actualiza. Guarda copia del archivo anterior con su número.",
@@ -19931,6 +19933,174 @@
         {
           "titulo": "Semanario Zeta (27-abr-2026) – Tercera clausura de una obra en Madero Sur; cuatro viviendas con grietas y testigos de yeso que siguen registrando movimiento",
           "url": "https://zetatijuana.com/2026/04/clausuran-otra-vez-sideways-living-la-afectacion-crece-en-la-madero-sur/"
+        }
+      ]
+    },
+    {
+      "id": "calc-tendencia-hitos",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Tendencia de hitos (MTA): ¿cuántos días se recorre tu hito cada semana, en qué fecha llegarías de verdad si sigue igual y cuánto hay que recortar hoy para cumplir la meta?",
+      "resumen": "El pronóstico del programa casi nunca se cae de golpe: se recorre 1 o 2 días cada semana y nadie lo nota hasta que ya no hay remedio. Con dos pronósticos del mismo hito (hoy y hace unas semanas) esta calculadora mide la velocidad del deslizamiento y proyecta la fecha real a la que llegarías si sigue igual (la fecha donde la línea de tendencia cruza la diagonal de la gráfica de tendencia de hitos). También te dice cuántos días hay que recortar hoy al pronóstico para cumplir la meta aunque el deslizamiento continúe. Sirve para cualquier hito: cimentación terminada, obra negra, losa de azotea, entrega de departamentos, conexión de CFE.",
+      "agregada": "2026-12-21",
+      "entradas": [
+        {
+          "id": "meta",
+          "label": "Días naturales que faltan, contados desde hoy, para la fecha meta del hito (contractual o comprometida)",
+          "unidad": "días",
+          "valor": 70
+        },
+        {
+          "id": "pron_hoy",
+          "label": "Días naturales que faltan, desde hoy, para la fecha que pronostica el programa actualizado HOY",
+          "unidad": "días",
+          "valor": 78
+        },
+        {
+          "id": "pron_ant",
+          "label": "Fecha que pronosticaba el programa en una actualización anterior, expresada también en días desde hoy (ej. pronosticaba el 9-mar y hoy es 21-dic → 78; si pronosticaba el 3-mar → 72)",
+          "unidad": "días",
+          "valor": 72
+        },
+        {
+          "id": "semanas",
+          "label": "Semanas entre esa actualización anterior y hoy (usa 4 a 8 semanas, no solo la última)",
+          "unidad": "semanas",
+          "valor": 4
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Deslizamiento del pronóstico por semana (+ = se aleja, − = se adelanta)",
+          "formula": "semanas>0?(pron_hoy-pron_ant)/semanas:0",
+          "unidad": "días/sem",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Días que se recorre el hito por cada día de obra (pendiente; 1 o más = el hito se aleja tan rápido como avanzas y nunca llega)",
+          "formula": "semanas>0?(pron_hoy-pron_ant)/(semanas*7):0",
+          "unidad": "",
+          "decimales": 2
+        },
+        {
+          "label": "Atraso contra la meta según el pronóstico de hoy (+ = tarde)",
+          "formula": "pron_hoy-meta",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Días desde hoy a los que llegarías si el deslizamiento sigue igual (cruce con la diagonal; 9999 = no converge)",
+          "formula": "(function(){var r=semanas>0?(pron_hoy-pron_ant)/(semanas*7):0;return r<1?pron_hoy/(1-r):9999})()",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Atraso proyectado contra la meta si sigue la tendencia (+ = tarde)",
+          "formula": "(function(){var r=semanas>0?(pron_hoy-pron_ant)/(semanas*7):0;return r<1?pron_hoy/(1-r)-meta:9999})()",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Margen proyectado contra la meta (verde ≥ 0 · amarillo hasta −7 días · rojo menos de −7)",
+          "formula": "(function(){var r=semanas>0?(pron_hoy-pron_ant)/(semanas*7):0;return r<1?meta-pron_hoy/(1-r):-9999})()",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            0,
+            -7
+          ]
+        },
+        {
+          "label": "Días que hay que recortar HOY al pronóstico si el deslizamiento NO se frena (para cumplir la meta)",
+          "formula": "(function(){var r=semanas>0?(pron_hoy-pron_ant)/(semanas*7):0;return r<1?Math.max(0,pron_hoy-meta*(1-r)):9999})()",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días que hay que recortar si SÍ frenas el deslizamiento a cero",
+          "formula": "Math.max(0,pron_hoy-meta)",
+          "unidad": "días",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Elige 3 a 5 hitos que importan al cliente o al contrato (ej. cimentación terminada, obra negra, losa de azotea, acometida CFE, entrega) y anota su fecha meta. Cada viernes, después de actualizar el programa con 'Actualización del programa en la fecha de corte', anota la fecha que pronostica el programa para cada hito en el 'Registro de tendencia de hitos'.",
+        "Para la calculadora convierte las fechas a días naturales contados desde hoy (en Excel: =fecha−HOY()). Usa el pronóstico de hoy y el de hace 4 a 8 semanas: una sola semana tiene demasiado ruido.",
+        "Ejemplo: meta a 70 días, hoy el programa dice 78 y hace 4 semanas decía 72. El hito se recorre 1.5 días por semana (pendiente 0.21). Hoy vas 8 días tarde, pero si sigue igual llegarías a los 99 días: 29 días tarde, semáforo rojo. Recortar solo los 8 días no basta: con el deslizamiento corriendo, hay que bajar el pronóstico a 55 días (recortar 23) o frenar el deslizamiento y recortar 8.",
+        "Si la pendiente es 1 o más (salida 9999), el hito se recorre tan rápido como pasa el tiempo: no es un atraso, es un hito sin plan. Revisa en la junta semanal qué restricción lo está empujando (planos, material, contratista) con el 'Análisis de restricciones' y el 'Registro de procura'.",
+        "Lee el patrón de las últimas semanas: plano = estable; escalera que sube = atraso continuo (busca la causa repetida en el 'Registro diario de demoras'); zigzag = el programa no se está actualizando con avance real; salto brusco cerca de la fecha ('pared vertical') = el atraso se escondió. Repórtalo al cliente en la narrativa de la actualización.",
+        "PDCA de 8 semanas: registra la proyección de esta calculadora en cada corte y compárala con la fecha real en que se cumplió el primer hito. Adóptala si la proyección se acercó más a la fecha real que el pronóstico del programa solo."
+      ],
+      "fuentes": [
+        {
+          "titulo": "microTOOL (31-jul-2026, act. 23-sep-2026) – What is a Milestone Trend Analysis?: eje vertical = fecha pronosticada del hito, eje horizontal = fecha de reporte; línea horizontal = hito estable, línea que sube = se está gestando un atraso; patrones escalera, zigzag y 'pared vertical'; actualizar en cada fecha oficial de reporte (semanal o quincenal). Página de un fabricante de software",
+          "url": "https://www.microtool.de/en/knowledge-base/milestone-trend-analysis/"
+        },
+        {
+          "titulo": "Oracle Primavera Analytics, Reference Guide v25 (publicado 2-dic-2025) – Milestone Trend Analysis: gráfica para pronosticar la fecha de término de los hitos con base en los pronósticos anteriores (x = fecha de reporte, y = fecha de término del hito)",
+          "url": "https://docs.oracle.com/cd/G19667_01/English/user/analytics_ref/83916.htm"
+        },
+        {
+          "titulo": "Equipment World (8-dic-2026) – Trimble lanza Trimble Connect Scheduling: programación asistida por IA que cruza RFIs, clima, reportes diarios, submittals y lookaheads para avisar riesgos del programa; importa P6 y MS Project; disponible en Norteamérica, precio no publicado",
+          "url": "https://www.equipmentworld.com/technology/article/16579868/trimble-launches-ai-construction-scheduling-tool"
+        }
+      ]
+    },
+    {
+      "id": "fmt-tendencia-hitos",
+      "tipo": "formato",
+      "categoria": "Control de avance",
+      "titulo": "Registro de tendencia de hitos (MTA) para la junta semanal: pronóstico de cada hito en cada corte, patrón de la línea, causa del movimiento y acción con responsable",
+      "resumen": "Una hoja por obra donde cada viernes se escribe, para cada hito, la fecha que pronostica el programa en ese corte. Con 4 a 6 cortes ya ves si el hito está estable (línea horizontal), si se recorre poco a poco (escalera) o si el programa no se está actualizando (zigzag). Es la gráfica de tendencia de hitos que traen Primavera y otros programas, hecha en papel o en Excel para que la lea el cliente en un minuto, y el soporte de la narrativa mensual y de cualquier prórroga.",
+      "agregada": "2026-12-21",
+      "campos": [
+        "Obra",
+        "Cliente / contrato",
+        "Programa base (versión y fecha) y fecha de término contractual",
+        "Hitos a seguir (3 a 5): nombre, fecha meta y quién la comprometió",
+        "Fecha de corte No. 1, 2, 3… (cada viernes o en cada actualización oficial)",
+        "Pronóstico de cada hito en este corte (fecha del programa actualizado)",
+        "Movimiento contra el corte anterior (días, + = se recorrió)",
+        "Deslizamiento promedio de las últimas 4 semanas (días/semana, de la calculadora 'Tendencia de hitos')",
+        "Fecha proyectada si sigue la tendencia y margen contra la meta (semáforo)",
+        "Patrón de la línea: estable / escalera / zigzag / salto brusco / adelanto",
+        "Causa del movimiento (folio del 'Registro diario de demoras', restricción o RFI)",
+        "Acción acordada, responsable y fecha compromiso",
+        "Hito cumplido: fecha real",
+        "Elaboró (residente / programador)",
+        "Revisó (superintendente)",
+        "Enterado (cliente o supervisión)"
+      ],
+      "items": [
+        "El pronóstico de cada hito sale del programa actualizado con avance real a la fecha de corte, no de un cálculo a mano",
+        "Se registraron todos los hitos en todos los cortes, sin saltarse semanas",
+        "Los pronósticos anteriores no se corrigieron ni se borraron (la historia se queda como estaba)",
+        "Cada movimiento mayor a 2 días tiene causa anotada",
+        "Los hitos con escalera de 3 o más cortes seguidos tienen acción con responsable y fecha",
+        "Los hitos en rojo según la proyección se informaron al cliente en la junta o en la narrativa de la actualización",
+        "La causa de los movimientos imputables al cliente está respaldada con nota de bitácora",
+        "La gráfica (fecha de corte en el eje horizontal, fecha pronosticada en el vertical, con diagonal) se presentó en la junta semanal",
+        "Si la fecha meta del hito cambió por convenio, se anotó la nueva meta sin borrar la original"
+      ],
+      "como_usar": [
+        "El primer viernes elige 3 a 5 hitos y copia su fecha meta; llena el corte No. 1 con lo que dice el programa actualizado.",
+        "Cada viernes, en la 'Junta semanal de producción', agrega una columna con el pronóstico de cada hito y el movimiento contra la semana pasada; anota la causa de todo movimiento mayor a 2 días.",
+        "Cada 4 semanas pasa el pronóstico de hoy y el de hace 4 semanas a la calculadora 'Tendencia de hitos' y escribe la fecha proyectada y el semáforo.",
+        "En Excel haz una gráfica de dispersión con líneas: eje horizontal la fecha de corte, eje vertical la fecha pronosticada, una serie por hito y una diagonal (y = x). Donde la línea del hito cruce la diagonal es la fecha en que se va a cumplir.",
+        "Firma con el cliente o la supervisión cada mes y anexa la hoja a la narrativa de 'Actualización del programa' y, si hay atraso no imputable, al 'Análisis de impacto (TIA)'."
+      ],
+      "fuentes": [
+        {
+          "titulo": "microTOOL (31-jul-2026, act. 23-sep-2026) – What is a Milestone Trend Analysis?: eje vertical = fecha pronosticada del hito, eje horizontal = fecha de reporte; línea horizontal = hito estable, línea que sube = se está gestando un atraso; patrones escalera, zigzag y 'pared vertical'; actualizar en cada fecha oficial de reporte (semanal o quincenal). Página de un fabricante de software",
+          "url": "https://www.microtool.de/en/knowledge-base/milestone-trend-analysis/"
+        },
+        {
+          "titulo": "Oracle Primavera Analytics, Reference Guide v25 (publicado 2-dic-2025) – Milestone Trend Analysis: gráfica para pronosticar la fecha de término de los hitos con base en los pronósticos anteriores (x = fecha de reporte, y = fecha de término del hito)",
+          "url": "https://docs.oracle.com/cd/G19667_01/English/user/analytics_ref/83916.htm"
         }
       ]
     }
