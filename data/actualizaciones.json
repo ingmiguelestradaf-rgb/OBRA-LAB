@@ -1,6 +1,35 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-22",
+      "titulo": "Calidad: recubrimiento de la varilla — cuánto puede faltar como máximo, si lo que mediste antes de colar pasa y cuántos separadores pedir",
+      "resumen": "La varilla sin recubrimiento suficiente se oxida y en un incendio pierde resistencia antes; en obra se pierde por silletas que se hunden, calzas de piedra o block, puntas de alambre hacia afuera y ductos que empujan el acero. 1) 'Recubrimiento de la varilla' da el mínimo de ACI 318-19 por condición y varilla, toma el del plano si pide más, calcula la tolerancia (−10 mm con d hasta 20 cm, −13 mm arriba, −6 mm en fondos cimbrados, nunca más de un tercio) y dice si tu medida más baja pasa. Ejemplo: losa de 12 cm con 2.5 cm en plano y 1.5 cm medidos en el fondo: el mínimo aceptable es 19 mm, faltan 4 mm. También cuenta separadores y su costo por m². 2) 'Revisión de recubrimientos' es la hoja por elemento: 5 puntos medidos con foto, tipo de separador, amarres, ductos, liberación y revisión después del descimbrado. Mejora: 'Liberación de colado' ya no se conforma con 'recubrimientos garantizados': pide la medida y el formato firmado. Notas: las cifras son de ACI 318-19; ACI 318-25 ya salió (impreso en julio de 2025) y no verifiqué si cambió la tabla de recubrimientos; la tolerancia se tomó de una guía de estudio secundaria que cita ACI 318-19 y ACI 117-10; confírmala con tu copia de la norma. La separación entre separadores no tiene valor normativo verificado: usa la del proyecto o la ficha del fabricante. No agregué un pacómetro como recurso porque no pude verificar precio ni distribuidor en México.",
+      "herramientas": [
+        "calc-recubrimiento-varilla",
+        "fmt-revision-recubrimiento",
+        "fmt-precolado"
+      ],
+      "como_aplicarlo": "1) En el próximo armado de losa o trabe corre la calculadora con el recubrimiento del plano y llena 'Revisión de recubrimientos' con 5 puntos medidos antes de liberar. 2) Si sale rojo o amarillo, cambia calzas por separadores de concreto o plástico y vuelve a medir. 3) Mide el % de puntos que cumplen en los primeros 3 colados contra los 3 siguientes; si sube y no hay varilla visible al descimbrar, adóptalo en todos los frentes.",
+      "fuentes": [
+        {
+          "titulo": "ACI, Technical Questions (FAQ 903) – Epoxy-coated reinforcement and cover depth against ground: ACI 318-19, Tabla 20.5.1.3.1, concreto colado contra el terreno y en contacto permanente con él = 3 in (76 mm) de recubrimiento especificado; reducirlo solo con aprobación de la autoridad",
+          "url": "https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=903"
+        },
+        {
+          "titulo": "AECOM Hunt, Precision Points Concrete – Rebar Coverage (abr-2026): tabla de campo de recubrimientos de ACI 318 (terreno 3 in; intemperie #6 a #18 2 in y #5 o menor 1½ in; protegido losas y muros #11 o menor ¾ in; trabes y columnas 1½ in) y aviso de que la medida incluye el alambre de amarre: puntas hacia adentro",
+          "url": "https://aecom.com/wp-content/uploads/documents/hunt-quality/bulletins/Points-040626/033000_Concrete_01_Rebar_Coverage_042626.pdf"
+        },
+        {
+          "titulo": "OpenExamPrep (guía de estudio, act. nov-2026; fuente secundaria) – Tolerancias de colocación ACI 318-19 Tabla 26.6.2.1(a) y ACI 117-10 2.2.2: recubrimiento −3/8 in con d ≤ 8 in y −1/2 in con d > 8 in, sin pasar de un tercio del recubrimiento especificado; −1/4 in en fondos cimbrados",
+          "url": "https://open-exam-prep.com/study-guides/icc-reinforced-concrete-inspector/rebar-placement/placement-tolerances-aci117"
+        },
+        {
+          "titulo": "ENR (18-jul-2025) – ACI 318-25: ACI publicó la edición impresa el 9 de julio de 2025 (versión digital ACI 318 PLUS). Revisa con tu estructurista si el proyecto se diseñó con 318-19, 318-25 o las NTC; las cifras de esta herramienta son de 318-19",
+          "url": "https://www.enr.com/articles/61066-aci-318-25-structural-concrete-code-update-adds-sustainability-guide-performance-based-wind-design"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-21",
       "titulo": "Avance y programa: tendencia de hitos — cuántos días se recorre tu hito cada semana y a qué fecha llegarías de verdad si nada cambia",
       "resumen": "El atraso casi nunca llega de golpe: el pronóstico del hito se recorre uno o dos días por semana y en la junta solo se ve el número de hoy. 1) 'Tendencia de hitos (MTA)' toma el pronóstico de hoy y el de hace unas semanas, mide la velocidad del deslizamiento y proyecta la fecha real si sigue igual. Ejemplo: 8 días tarde hoy, pero con 1.5 días por semana de deslizamiento llegarías 29 días tarde, y para cumplir habría que recortar 23 días, no 8. 2) 'Registro de tendencia de hitos' es la hoja semanal con el pronóstico de cada hito por corte, el patrón de la línea (estable, escalera, zigzag, salto) y la causa con responsable. Es la misma gráfica de Primavera Analytics, en Excel o papel. Mejora: 'Actualización del programa' ahora pide la tendencia de los últimos 4 cortes en la narrativa. Novedad: Trimble lanzó el 8 de diciembre Trimble Connect Scheduling, programación con IA que cruza RFIs, clima y reportes diarios. Está disponible en Norteamérica y no publica precio: no se agregó como recurso hasta verificar costo y si opera en México. La fuente de microTOOL es de un fabricante de software.",

@@ -1684,7 +1684,7 @@
         "Cimbra limpia, con desmoldante y sin fugas",
         "Acero conforme a plano: diámetros, separaciones y número de piezas",
         "Traslapes y anclajes con longitud correcta",
-        "Recubrimientos garantizados con silletas o separadores",
+        "Recubrimientos medidos (mínimo 5 puntos por elemento) y la medida más baja igual o mayor al mínimo aceptable de la calculadora 'Recubrimiento de la varilla'; separadores de concreto o plástico, sin piedras ni block; formato 'Revisión de recubrimientos' firmado",
         "Instalaciones eléctricas, hidráulicas y pasos de ductos colocados",
         "Juntas de colado definidas y tratadas",
         "Bomba, vibradores y personal confirmados",
@@ -20101,6 +20101,232 @@
         {
           "titulo": "Oracle Primavera Analytics, Reference Guide v25 (publicado 2-dic-2025) – Milestone Trend Analysis: gráfica para pronosticar la fecha de término de los hitos con base en los pronósticos anteriores (x = fecha de reporte, y = fecha de término del hito)",
           "url": "https://docs.oracle.com/cd/G19667_01/English/user/analytics_ref/83916.htm"
+        }
+      ]
+    },
+    {
+      "id": "calc-recubrimiento-varilla",
+      "tipo": "calculadora",
+      "categoria": "Acero",
+      "titulo": "Recubrimiento de la varilla: cuánto pide el código y el plano, cuánto puede faltar como máximo (tolerancia ACI 318-19) y si lo que mediste antes de colar se acepta, más los separadores que necesitas",
+      "resumen": "El recubrimiento es lo que protege la varilla del óxido y del fuego, y es lo que más se pierde en obra: silletas que se hunden al caminar sobre la parrilla, 'pollos' de block o piedra, puntas de alambre hacia afuera y cimbra que se abre. Con la condición del elemento y el número de varilla da el recubrimiento mínimo de ACI 318-19 (Tabla 20.5.1.3.1, valores en mm), toma el del plano si pide más, calcula la tolerancia que se permite (−10 mm con peralte efectivo hasta 20 cm, −13 mm arriba de 20 cm, −6 mm en fondos cimbrados, y nunca más de un tercio del recubrimiento) y te dice si la medida más baja que encontraste pasa. También cuenta las piezas de separador o silleta y su costo. Ejemplo verificado: losa protegida de 12 cm con #4 y 2.5 cm en plano, medida mínima de 1.5 cm en el fondo: rige 25 mm, tolerancia 6 mm, mínimo aceptable 19 mm → faltan 4 mm (rojo). Zapata colada contra el terreno de 50 cm con #5 y 5 cm medidos: rige 75 mm, mínimo aceptable 62 mm → faltan 12 mm. El plano estructural y las notas del corresponsable mandan; ambiente marino (costa de Tijuana y Rosarito) o requisitos de fuego pueden pedir más.",
+      "agregada": "2026-12-22",
+      "entradas": [
+        {
+          "id": "cond",
+          "label": "Condición del elemento: 1 = colado directo contra el terreno (zapata, losa de cimentación sin plantilla cimbrada); 2 = cimbrado pero expuesto a intemperie o en contacto con el terreno (muro de contención, columna exterior, contratrabe cimbrada); 3 = protegido: losa, muro o nervadura interior; 4 = protegido: trabe, columna o pedestal interior",
+          "unidad": "1-4",
+          "valor": 3
+        },
+        {
+          "id": "n",
+          "label": "Número de la varilla más gruesa del lecho que revisas (#3, #4, #5 …); en trabes y columnas el estribo también cuenta: el recubrimiento se mide a su cara",
+          "unidad": "#",
+          "valor": 4
+        },
+        {
+          "id": "rp",
+          "label": "Recubrimiento libre que pide el plano (0 si no lo indica)",
+          "unidad": "cm",
+          "valor": 2.5
+        },
+        {
+          "id": "h",
+          "label": "Espesor o peralte total del elemento",
+          "unidad": "cm",
+          "valor": 12
+        },
+        {
+          "id": "fondo",
+          "label": "¿Revisas la cara inferior cimbrada (fondo de losa o de trabe)? 1 = sí, 0 = no (costados, cara superior)",
+          "unidad": "0/1",
+          "valor": 1
+        },
+        {
+          "id": "med",
+          "label": "Recubrimiento libre más bajo que mediste (de la cimbra a la cara del acero o del alambre de amarre)",
+          "unidad": "cm",
+          "valor": 1.5
+        },
+        {
+          "id": "area",
+          "label": "Área o longitud a soportar con separadores (m² de losa o de muro; para trabes y columnas usa la cara cimbrada)",
+          "unidad": "m²",
+          "valor": 60
+        },
+        {
+          "id": "s",
+          "label": "Separación entre separadores en cada sentido (la del proyecto o la ficha del separador; 0.8 m es solo un ejemplo, no una norma)",
+          "unidad": "m",
+          "valor": 0.8
+        },
+        {
+          "id": "merma",
+          "label": "Merma de separadores (rotos, perdidos)",
+          "unidad": "%",
+          "valor": 10
+        },
+        {
+          "id": "pu",
+          "label": "Precio por pieza de separador o silleta",
+          "unidad": "$",
+          "valor": 4
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Recubrimiento mínimo de ACI 318-19 (Tabla 20.5.1.3.1)",
+          "formula": "(cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40)",
+          "unidad": "mm",
+          "decimales": 0
+        },
+        {
+          "label": "Recubrimiento que rige (el mayor entre código y plano)",
+          "formula": "Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Peralte efectivo estimado d (espesor − recubrimiento − medio diámetro)",
+          "formula": "(h*10-Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-n*3.175/2)",
+          "unidad": "mm",
+          "decimales": 0
+        },
+        {
+          "label": "Tolerancia permitida (lo más que puede faltar)",
+          "formula": "Math.min(fondo?6:((h*10-Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-n*3.175/2)<=200?10:13), Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)/3)",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Recubrimiento mínimo aceptable en obra",
+          "formula": "(Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-Math.min(fondo?6:((h*10-Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-n*3.175/2)<=200?10:13), Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)/3))",
+          "unidad": "mm",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Margen de tu medida sobre el mínimo aceptable (negativo = falta; corrige antes de colar)",
+          "formula": "med*10-(Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-Math.min(fondo?6:((h*10-Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)-n*3.175/2)<=200?10:13), Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)/3))",
+          "unidad": "mm",
+          "decimales": 1,
+          "destacar": true,
+          "semaforo": [
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Exceso sobre el que rige (más de 15 mm también es problema: baja el peralte efectivo y la resistencia)",
+          "formula": "med*10-Math.max((cond==1?75:cond==2?(n>=6?50:40):cond==3?(n>=14?40:20):40), rp*10)",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Separadores o silletas a comprar (con merma)",
+          "formula": "Math.ceil(area/(s*s)*(1+merma/100))",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Costo de separadores",
+          "formula": "Math.ceil(area/(s*s)*(1+merma/100))*pu",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo de separadores por m²",
+          "formula": "Math.ceil(area/(s*s)*(1+merma/100))*pu/area",
+          "unidad": "$/m²",
+          "decimales": 2
+        }
+      ],
+      "como_usar": [
+        "Un día antes de la liberación del armado toma del plano estructural el recubrimiento de cada elemento y captura la condición, la varilla más gruesa (o el estribo en trabes y columnas) y el espesor.",
+        "Mide con flexómetro o escantillón en al menos 5 puntos por tablero o elemento (centro de claro, junto a columnas, bajo instalaciones y donde caminó la cuadrilla) y captura la medida más baja; si hay varias zonas, corre la calculadora por zona.",
+        "Rojo = no se cuela esa zona hasta levantar el acero con separadores; amarillo (menos de 5 mm de margen) = agrega separadores y vuelve a medir. Anota el resultado en 'Revisión de recubrimientos'.",
+        "Revisa también el exceso: más de 15 mm arriba del que rige en el lecho superior de una losa o trabe reduce el peralte efectivo; avisa al estructurista.",
+        "Con el área y la separación del proyecto pide los separadores con anticipación; prefiere separadores de concreto o plástico con base ancha sobre piedras, pedazos de block o madera, que se hunden, se rompen o dejan un camino para el agua.",
+        "Mide antes y después: % de puntos medidos que cumplen en los primeros 3 colados contra los 3 siguientes con la calculadora y el formato en uso."
+      ],
+      "fuentes": [
+        {
+          "titulo": "ACI, Technical Questions (FAQ 903) – Epoxy-coated reinforcement and cover depth against ground: ACI 318-19, Tabla 20.5.1.3.1, concreto colado contra el terreno y en contacto permanente con él = 3 in (76 mm) de recubrimiento especificado; reducirlo solo con aprobación de la autoridad",
+          "url": "https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=903"
+        },
+        {
+          "titulo": "AECOM Hunt, Precision Points Concrete – Rebar Coverage (abr-2026): tabla de campo de recubrimientos de ACI 318 (terreno 3 in; intemperie #6 a #18 2 in y #5 o menor 1½ in; protegido losas y muros #11 o menor ¾ in; trabes y columnas 1½ in) y aviso de que la medida incluye el alambre de amarre: puntas hacia adentro",
+          "url": "https://aecom.com/wp-content/uploads/documents/hunt-quality/bulletins/Points-040626/033000_Concrete_01_Rebar_Coverage_042626.pdf"
+        },
+        {
+          "titulo": "OpenExamPrep (guía de estudio, act. nov-2026; fuente secundaria) – Tolerancias de colocación ACI 318-19 Tabla 26.6.2.1(a) y ACI 117-10 2.2.2: recubrimiento −3/8 in con d ≤ 8 in y −1/2 in con d > 8 in, sin pasar de un tercio del recubrimiento especificado; −1/4 in en fondos cimbrados",
+          "url": "https://open-exam-prep.com/study-guides/icc-reinforced-concrete-inspector/rebar-placement/placement-tolerances-aci117"
+        },
+        {
+          "titulo": "ENR (18-jul-2025) – ACI 318-25: ACI publicó la edición impresa el 9 de julio de 2025 (versión digital ACI 318 PLUS). Revisa con tu estructurista si el proyecto se diseñó con 318-19, 318-25 o las NTC; las cifras de esta herramienta son de 318-19",
+          "url": "https://www.enr.com/articles/61066-aci-318-25-structural-concrete-code-update-adds-sustainability-guide-performance-based-wind-design"
+        }
+      ]
+    },
+    {
+      "id": "fmt-revision-recubrimiento",
+      "tipo": "formato",
+      "categoria": "Acero",
+      "titulo": "Revisión de recubrimientos antes del colado (y comprobación después del descimbrado): puntos medidos, separadores, amarres y liberación por zona",
+      "resumen": "Un formato por elemento o tablero. Deja constancia de lo que el concreto va a tapar: dónde se midió, cuánto dio el punto más bajo, qué separador se usó y quién liberó. Se llena con la calculadora 'Recubrimiento de la varilla' para el mínimo aceptable. Después del descimbrado sirve para revisar fondos con la medida en bordes, ventanas de instalaciones y, si hay, pacómetro o detector de varilla.",
+      "agregada": "2026-12-22",
+      "campos": [
+        "Obra",
+        "Elemento, eje, tramo y nivel",
+        "Fecha y hora de la revisión",
+        "Plano y revisión vigente (recubrimiento indicado por cara: fondo, costados, superior)",
+        "Condición: contra terreno / intemperie o terreno / protegido losa-muro / protegido trabe-columna",
+        "Recubrimiento que rige (mm) y mínimo aceptable (mm) según la calculadora",
+        "Tipo de separador o silleta (concreto, plástico, metálica con punta protegida), altura y separación colocada (m)",
+        "Puntos medidos: ubicación y medida (mm) de cada uno (mínimo 5)",
+        "Medida más baja (mm) y medida más alta (mm)",
+        "Zonas corregidas: qué se hizo y medida después de corregir",
+        "Fotos con flexómetro a la vista (número y ubicación)",
+        "Después del descimbrado: zonas con varilla visible o manchas de óxido, medidas en bordes y ventanas, lecturas de pacómetro si se usó",
+        "Fierrero, residente y supervisión (nombre y firma)"
+      ],
+      "items": [
+        "Plano vigente en obra con el recubrimiento de cada cara anotado",
+        "Separadores de concreto o plástico de la altura correcta; ninguna piedra, pedazo de block, ladrillo o madera como calza",
+        "Separadores colocados a la separación del proyecto o de la ficha, también bajo los traslapes y los paquetes de varilla",
+        "Silletas del lecho superior firmes, amarradas y sin hundirse al pisar; tablones o pasarelas para caminar sobre la parrilla",
+        "Puntas del alambre de amarre dobladas hacia adentro (no hacia la cimbra)",
+        "Estribos y grapas con el recubrimiento medido a su cara, no a la de la varilla longitudinal",
+        "Costados de trabes, columnas y muros con separadores laterales (rueda o clip) en las cuatro caras",
+        "Ductos, cajas y tubería sin empujar el acero hacia la cimbra; donde se cruzan, recubrimiento medido",
+        "Cimbra cerrada y a plomo: ningún tablero abierto que cambie el recubrimiento lateral",
+        "Elementos contra el terreno con plantilla o separadores de concreto, nunca acero sobre la tierra",
+        "Mínimo 5 puntos medidos por elemento y la medida más baja igual o mayor al mínimo aceptable",
+        "Ninguna medida más de 15 mm arriba del recubrimiento que rige en lechos superiores (si la hay, avisada al estructurista)",
+        "Revisión repetida justo antes de colar si hubo tránsito de instaladores después de la liberación",
+        "Durante el colado: nadie camina sobre la parrilla sin tablones y el vibrador no se apoya en el acero",
+        "Después del descimbrado: sin varilla ni estribos visibles, sin 'fantasmas' de óxido ni nidos de grava en fondos y aristas; reparaciones definidas por el estructurista"
+      ],
+      "como_usar": [
+        "Antes de la liberación del armado corre la calculadora 'Recubrimiento de la varilla' y anota en el formato el recubrimiento que rige y el mínimo aceptable de cada cara.",
+        "Recorre el elemento con el fierrero y mide al menos 5 puntos, empezando por donde más se pierde: centro de claro, junto a columnas, bajo ductos y donde se caminó. Foto de cada medida con el flexómetro a la vista.",
+        "Cualquier 'No cumple' bloquea el colado de esa zona hasta corregir y volver a medir; anota la corrección.",
+        "Si después de liberar entraron instaladores, repite la revisión rápida 1 hora antes del colado.",
+        "Después del descimbrado llena la parte final y archiva el formato con la 'Liberación de colado' y las fotos en el expediente de calidad; anota la liberación en la bitácora."
+      ],
+      "fuentes": [
+        {
+          "titulo": "AECOM Hunt, Precision Points Concrete – Rebar Coverage (abr-2026): tabla de campo de recubrimientos de ACI 318 (terreno 3 in; intemperie #6 a #18 2 in y #5 o menor 1½ in; protegido losas y muros #11 o menor ¾ in; trabes y columnas 1½ in) y aviso de que la medida incluye el alambre de amarre: puntas hacia adentro",
+          "url": "https://aecom.com/wp-content/uploads/documents/hunt-quality/bulletins/Points-040626/033000_Concrete_01_Rebar_Coverage_042626.pdf"
+        },
+        {
+          "titulo": "OpenExamPrep (guía de estudio, act. nov-2026; fuente secundaria) – Tolerancias de colocación ACI 318-19 Tabla 26.6.2.1(a) y ACI 117-10 2.2.2: recubrimiento −3/8 in con d ≤ 8 in y −1/2 in con d > 8 in, sin pasar de un tercio del recubrimiento especificado; −1/4 in en fondos cimbrados",
+          "url": "https://open-exam-prep.com/study-guides/icc-reinforced-concrete-inspector/rebar-placement/placement-tolerances-aci117"
+        },
+        {
+          "titulo": "ACI, Technical Questions (FAQ 903) – Epoxy-coated reinforcement and cover depth against ground: ACI 318-19, Tabla 20.5.1.3.1, concreto colado contra el terreno y en contacto permanente con él = 3 in (76 mm) de recubrimiento especificado; reducirlo solo con aprobación de la autoridad",
+          "url": "https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=903"
         }
       ]
     }
