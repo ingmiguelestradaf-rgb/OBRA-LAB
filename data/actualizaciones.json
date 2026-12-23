@@ -1,6 +1,49 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-23",
+      "titulo": "Seguridad: que la cimbra de losa no se venga abajo al colar y que ningún hueco quede abierto — carga por puntal, liberación del apuntalamiento y revisión diaria de huecos y bordes",
+      "resumen": "Dos de las caídas más graves en obra son de altura: el trabajador que cae por un hueco o un borde de losa sin barandal y la losa que se cae con la gente encima porque el apuntalamiento no aguantó. 1) 'Puntales de la cimbra de losa' suma concreto, cimbra y carga viva de construcción con los mínimos de ACI 347R-14 (2.4 kPa de viva; 4.8 kPa ≈ 490 kg/m² combinado; 6.0 kPa con carros motorizados) y lo compara con la capacidad del puntal a su extensión. Ejemplo: losa de 12 cm, cimbra de 50 kg/m², puntales a 1.5 × 1.5 m y puntal de 2,000 kg: carga de diseño 583 kg/m², 1,312 kg por puntal, 66 % de capacidad (verde); separación máxima 1.85 m; 27 puntales para 60 m². 2) 'Liberación de apuntalamiento de losa' revisa plomo, base firme, pernos originales, contraventeo, reapuntalamiento y el descimbrado con orden escrita (NOM-031 5.7 y 16.7). 3) 'Huecos, bordes de losa y cubos' es el recorrido diario con plano de huecos numerado, tapas fijas y rotuladas y control de quién quita una protección. Mejoras: 'Liberación de colado' ahora pide el apuntalamiento liberado y el 'Recorrido de seguridad semanal' detalla bordes y huecos. Contexto: el informe de México a la OIT (may-2026) cita que los accidentes de trabajo por caídas, en todos los sectores, pasaron de 79 491 (2020) a 126 154 (2024) según el IMSS. Notas: la NOM-009 pide barreras o protección perimetral pero no da altura ni resistencia del barandal de borde de losa; esas cifras son de OSHA 1926.502 como referencia técnica. Las cargas de ACI 347R-14 se leyeron en un extracto oficial de ACI; los 50 kg/m² de cimbra y los 2,000 kg del puntal son valores de ejemplo: captura los tuyos (Doka publica para su Eurex 20 top un mínimo de 20 kN ≈ 2,040 kg en cualquier extensión, pero cada marca y modelo cambia). No verifiqué precios de renta de puntales en Tijuana.",
+      "herramientas": [
+        "calc-puntales-losa",
+        "fmt-apuntalamiento-losa",
+        "fmt-huecos-bordes-losa",
+        "fmt-precolado",
+        "fmt-seguridad"
+      ],
+      "como_aplicarlo": "1) En el próximo colado de losa corre la calculadora con la ficha de tus puntales y libera el tablero con 'Liberación de apuntalamiento de losa' el día anterior. 2) Mañana arranca el recorrido diario de huecos en los niveles con losa colada, con el plano de huecos pegado en la escalera. 3) Durante 2 semanas cuenta huecos encontrados sin protección y tableros liberados con 'No cumple'; si los huecos abiertos bajan a cero y no hay cimbras deformadas, déjalo como obligatorio para todos los contratistas.",
+      "fuentes": [
+        {
+          "titulo": "ACI 347R-14, Guide to Formwork for Concrete, sección 4.2.1 (extracto CEU de ACI): carga viva de construcción mínima 50 lb/ft² (2.4 kPa) y 75 lb/ft² (3.6 kPa) con carros motorizados; carga muerta + viva mínima combinada 100 lb/ft² (4.8 kPa) y 125 lb/ft² (6.0 kPa) con carros",
+          "url": "https://concrete.org/Portals/0/Files/PDF/CEU-347R-14.pdf"
+        },
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción (DOF 4-may-2011): 5.7 instrucciones para fabricación y manejo de cimbra; 16.7 b) redes, barandales y señalamientos en huecos de cimbra; 16.7 c) acceso por escalera o canastilla; 16.7 d) puntas de varilla cubiertas; 16.7 f) nadie abajo al izar puntales y armados; 16.7 h) descimbrado con bastón metálico",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "NOM-009-STPS-2011 Trabajos en altura: 4.33 trabajo en altura a más de 1.80 m; 7.1 barreras fijas, protecciones perimetrales o redes en bordes y aberturas (cubos, perforaciones, pozos); 7.12 delimitar la zona de abajo con acordonamiento y señalización (NOM-026)",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/009stps2011.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.502 (referencia técnica): (b)(1) barandal a 107 cm ± 8 cm; (b)(3) resiste 890 N (≈ 90 kg) sin bajar de 1.0 m; (b)(5) intermedio 666 N; (b)(12) hueco de paso de material con máximo 2 lados removibles; (i) tapas que resisten el doble de la carga, fijas y rotuladas; (j) rodapié de 9 cm mínimo",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502"
+        },
+        {
+          "titulo": "Doka, folleto del puntal Eurex top: Eurex 20 top carga mínima 20 kN en cualquier extensión (hasta 36.7 kN según extensión), Eurex 30 top mínimo 30 kN (hasta 41.2 kN), EN 1065; ejemplo de cómo leer la capacidad del fabricante",
+          "url": "https://direct.doka.com/web/media/files/DOA_20_Leaflet_Floor-Prop_Eurex_top_4p_en-GB_201015ca_web.pdf"
+        },
+        {
+          "titulo": "OIT, Comisión de Aplicación de Normas (may-2026), informe de México sobre el Convenio 155: según la Memoria Estadística del IMSS, los accidentes de trabajo por caídas (todos los sectores) subieron de 79 491 en 2020 a 126 154 en 2024",
+          "url": "https://www.ilo.org/sites/default/files/2026-05/ILC114-CAN-D-M%C3%A9xico-C155-%5BNORMES-260520-028%5D-SP.pdf"
+        },
+        {
+          "titulo": "Por Esto! (16-jul-2026) – Colegio de Arquitectos de Mérida alerta por dos accidentes recientes en obra (un trabajador fallecido y otro grave): pide línea de vida (NOM-009), revisar andamios con piezas faltantes y supervisión permanente",
+          "url": "https://www.poresto.com/yucatan/merida/2026/7/16/arquitectos-de-merida-alertan-por-riesgos-en-obras-tras-recientes-accidentes-laborales.html"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-22",
       "titulo": "Calidad: recubrimiento de la varilla — cuánto puede faltar como máximo, si lo que mediste antes de colar pasa y cuántos separadores pedir",
       "resumen": "La varilla sin recubrimiento suficiente se oxida y en un incendio pierde resistencia antes; en obra se pierde por silletas que se hunden, calzas de piedra o block, puntas de alambre hacia afuera y ductos que empujan el acero. 1) 'Recubrimiento de la varilla' da el mínimo de ACI 318-19 por condición y varilla, toma el del plano si pide más, calcula la tolerancia (−10 mm con d hasta 20 cm, −13 mm arriba, −6 mm en fondos cimbrados, nunca más de un tercio) y dice si tu medida más baja pasa. Ejemplo: losa de 12 cm con 2.5 cm en plano y 1.5 cm medidos en el fondo: el mínimo aceptable es 19 mm, faltan 4 mm. También cuenta separadores y su costo por m². 2) 'Revisión de recubrimientos' es la hoja por elemento: 5 puntos medidos con foto, tipo de separador, amarres, ductos, liberación y revisión después del descimbrado. Mejora: 'Liberación de colado' ya no se conforma con 'recubrimientos garantizados': pide la medida y el formato firmado. Notas: las cifras son de ACI 318-19; ACI 318-25 ya salió (impreso en julio de 2025) y no verifiqué si cambió la tabla de recubrimientos; la tolerancia se tomó de una guía de estudio secundaria que cita ACI 318-19 y ACI 117-10; confírmala con tu copia de la norma. La separación entre separadores no tiene valor normativo verificado: usa la del proyecto o la ficha del fabricante. No agregué un pacómetro como recurso porque no pude verificar precio ni distribuidor en México.",

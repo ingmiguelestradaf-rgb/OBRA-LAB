@@ -1681,6 +1681,7 @@
       ],
       "items": [
         "Cimbra alineada, a plomo y con niveles revisados",
+        "Apuntalamiento liberado: separación medida dentro de la calculadora 'Puntales de la cimbra de losa' (capacidad libre en verde), puntales sobre base firme y con pernos originales, y 'Liberación de apuntalamiento de losa' firmada",
         "Cimbra limpia, con desmoldante y sin fugas",
         "Acero conforme a plano: diámetros, separaciones y número de piezas",
         "Traslapes y anclajes con longitud correcta",
@@ -1761,7 +1762,7 @@
         "Todo trabajo a más de 1.80 m tiene Permiso de trabajo en altura firmado y vigente, con claro libre calculado",
         "Anclajes arriba de la argolla D, nunca abajo de los pies; sin líneas de vida improvisadas ni extendidas",
         "Andamios con base firme (placa base y durmiente), plataforma completa, rodapiés y barandal; si la altura pasa de 4 veces la base, amarrados al edificio según 'Andamio tubular: relación altura/base 4:1'",
-        "Bordes de losa y huecos protegidos",
+        "Bordes de losa, cubos de escalera y elevador y huecos protegidos con barandal fijo o tapa clavada y rotulada 'HUECO – NO QUITAR'; plano de huecos del nivel con la revisión diaria de 'Huecos, bordes de losa y cubos' firmada",
         "Excavaciones con talud o ademe según la Tabla 6, acopio a 2 m o más del borde, escalera desde 1.20 m y 'Inspección diaria de excavación' del día firmada",
         "Orden y limpieza en áreas de trabajo y circulaciones",
         "Extintores ABC por nivel según 'Extintores para la obra' (NOM-002): cargados, con revisión mensual firmada, colgados a no más de 1.50 m, señalizados, sin material enfrente; extintor clase B junto al almacén de combustibles y la planta de luz",
@@ -20327,6 +20328,274 @@
         {
           "titulo": "ACI, Technical Questions (FAQ 903) – Epoxy-coated reinforcement and cover depth against ground: ACI 318-19, Tabla 20.5.1.3.1, concreto colado contra el terreno y en contacto permanente con él = 3 in (76 mm) de recubrimiento especificado; reducirlo solo con aprobación de la autoridad",
           "url": "https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=903"
+        }
+      ]
+    },
+    {
+      "id": "calc-puntales-losa",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Puntales de la cimbra de losa: cuánta carga recibe cada puntal durante el colado, a qué separación máxima ponerlos y cuántos pedir (cargas mínimas de ACI 347R-14)",
+      "resumen": "Antes de colar dice si el apuntalamiento aguanta: suma el peso del concreto fresco, la cimbra y la carga viva de construcción (gente, vibradores, manguera de bomba y concreto amontonado), aplica el mínimo de ACI 347R-14 (4.8 kPa ≈ 490 kg/m², o 6.0 kPa ≈ 612 kg/m² con carros motorizados), y compara la carga de cada puntal contra la capacidad que da el fabricante a la extensión con que lo vas a usar. También da la separación máxima en cuadrícula y cuántos puntales necesitas para el tablero. No sustituye el diseño de la cimbra (madrinas, vigas y contraventeo) ni la revisión del reapuntalamiento de los niveles de abajo.",
+      "agregada": "2026-12-23",
+      "entradas": [
+        {
+          "id": "e",
+          "label": "Espesor de la losa (en losa aligerada o reticular, espesor equivalente de concreto)",
+          "unidad": "cm",
+          "valor": 12
+        },
+        {
+          "id": "g",
+          "label": "Peso volumétrico del concreto fresco con acero",
+          "unidad": "kg/m³",
+          "valor": 2400
+        },
+        {
+          "id": "c",
+          "label": "Peso propio de la cimbra (triplay, polines, vigas y madrinas; usa el de tu sistema)",
+          "unidad": "kg/m²",
+          "valor": 50
+        },
+        {
+          "id": "bm",
+          "label": "¿Se usarán carros motorizados (buggies) sobre la losa? 1 = sí, 0 = no",
+          "unidad": "",
+          "valor": 0
+        },
+        {
+          "id": "sx",
+          "label": "Separación de puntales en un sentido",
+          "unidad": "m",
+          "valor": 1.5
+        },
+        {
+          "id": "sy",
+          "label": "Separación de puntales en el otro sentido",
+          "unidad": "m",
+          "valor": 1.5
+        },
+        {
+          "id": "cap",
+          "label": "Capacidad admisible del puntal A LA EXTENSIÓN DE USO, según ficha o placa del fabricante (no de memoria)",
+          "unidad": "kg",
+          "valor": 2000
+        },
+        {
+          "id": "a",
+          "label": "Área del tablero a apuntalar",
+          "unidad": "m²",
+          "valor": 60
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Carga muerta: concreto + cimbra",
+          "formula": "e/100*g+c",
+          "unidad": "kg/m²",
+          "decimales": 0
+        },
+        {
+          "label": "Carga viva de construcción mínima (2.4 kPa; 3.6 kPa con carros)",
+          "formula": "bm?367:245",
+          "unidad": "kg/m²",
+          "decimales": 0
+        },
+        {
+          "label": "Carga de diseño (la mayor entre muerta + viva y el mínimo combinado de 490 kg/m², o 612 kg/m² con carros)",
+          "formula": "Math.max(e/100*g+c+(bm?367:245),bm?612:490)",
+          "unidad": "kg/m²",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Carga sobre cada puntal con tu separación",
+          "formula": "Math.max(e/100*g+c+(bm?367:245),bm?612:490)*sx*sy",
+          "unidad": "kg",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Uso de la capacidad del puntal",
+          "formula": "Math.max(e/100*g+c+(bm?367:245),bm?612:490)*sx*sy/cap*100",
+          "unidad": "%",
+          "decimales": 0
+        },
+        {
+          "label": "Capacidad libre (verde ≥ 20 %; amarillo ≥ 0 %; rojo = puntal sobrecargado, cerrar la separación antes de colar)",
+          "formula": "100-Math.max(e/100*g+c+(bm?367:245),bm?612:490)*sx*sy/cap*100",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            20,
+            0
+          ]
+        },
+        {
+          "label": "Área máxima que puede cargar un puntal",
+          "formula": "cap/Math.max(e/100*g+c+(bm?367:245),bm?612:490)",
+          "unidad": "m²",
+          "decimales": 2
+        },
+        {
+          "label": "Separación máxima en cuadrícula cuadrada (sin contar lo que permitan las madrinas y vigas)",
+          "formula": "Math.sqrt(cap/Math.max(e/100*g+c+(bm?367:245),bm?612:490))",
+          "unidad": "m",
+          "decimales": 2
+        },
+        {
+          "label": "Puntales para el tablero con tu separación (más las filas de orilla)",
+          "formula": "Math.ceil(a/(sx*sy))",
+          "unidad": "pza",
+          "decimales": 0
+        },
+        {
+          "label": "Mínimo absoluto de puntales por carga (sin holgura; no apuntales con menos)",
+          "formula": "Math.ceil(a*Math.max(e/100*g+c+(bm?367:245),bm?612:490)/cap)",
+          "unidad": "pza",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Lee en la ficha o la placa del puntal la capacidad admisible a la extensión real (la altura de entrepiso menos cimbra y vigas). Casi siempre baja al extenderlo; si no tienes ficha, no lo uses en losa.",
+        "Captura espesor, peso de tu cimbra, si habrá carros motorizados y la separación que trae el plano de cimbra o la que pusiste en campo.",
+        "Si la capacidad libre sale roja o amarilla, cierra la separación (la salida 'Separación máxima' te dice hasta dónde) o cambia a un puntal de más capacidad, y vuelve a calcular.",
+        "Revisa aparte que las madrinas y vigas aguanten el claro entre puntales y que el nivel de abajo esté reapuntalado si todavía no tiene resistencia.",
+        "Anota el resultado en 'Liberación de apuntalamiento de losa' y en la 'Liberación de colado'; el día del colado no dejes que se amontone el concreto en un punto."
+      ],
+      "fuentes": [
+        {
+          "titulo": "ACI 347R-14, Guide to Formwork for Concrete, sección 4.2.1 (extracto CEU de ACI): carga viva de construcción mínima 50 lb/ft² (2.4 kPa) y 75 lb/ft² (3.6 kPa) con carros motorizados; carga muerta + viva mínima combinada 100 lb/ft² (4.8 kPa) y 125 lb/ft² (6.0 kPa) con carros",
+          "url": "https://concrete.org/Portals/0/Files/PDF/CEU-347R-14.pdf"
+        },
+        {
+          "titulo": "Doka, folleto del puntal Eurex top: Eurex 20 top carga mínima 20 kN en cualquier extensión (hasta 36.7 kN según extensión), Eurex 30 top mínimo 30 kN (hasta 41.2 kN), EN 1065; ejemplo de cómo leer la capacidad del fabricante",
+          "url": "https://direct.doka.com/web/media/files/DOA_20_Leaflet_Floor-Prop_Eurex_top_4p_en-GB_201015ca_web.pdf"
+        },
+        {
+          "titulo": "Doka México, puntales de losa (página es-MX)",
+          "url": "https://www.doka.com/mx/system-groups/doka-system-components/floor-props/index"
+        },
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción (DOF 4-may-2011): 5.7 instrucciones para fabricación y manejo de cimbra; 16.7 b) redes, barandales y señalamientos en huecos de cimbra; 16.7 c) acceso por escalera o canastilla; 16.7 d) puntas de varilla cubiertas; 16.7 f) nadie abajo al izar puntales y armados; 16.7 h) descimbrado con bastón metálico",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-apuntalamiento-losa",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Liberación de apuntalamiento de losa antes del colado y control del descimbrado: puntales a plomo, base firme, pernos originales, contraventeo y nadie abajo al colar",
+      "resumen": "Hoja de una página para que el cabo de cimbra y el residente liberen el apuntalamiento el día antes del colado y controlen el descimbrado. Amarra la separación medida con la calculadora 'Puntales de la cimbra de losa', revisa lo que más tumba cimbras en obra (puntal sobre tierra suelta, perno sustituido por varilla, puntal empalmado o torcido, falta de contraventeo, reapuntalamiento olvidado) y retoma lo que pide la NOM-031-STPS-2011 en 5.7 y 16.7.",
+      "agregada": "2026-12-23",
+      "campos": [
+        "Obra",
+        "Nivel / tablero / ejes",
+        "Fecha y hora de revisión",
+        "Fecha programada del colado",
+        "Sistema de puntal (marca y modelo) y capacidad a la extensión de uso (kg)",
+        "Separación medida (m × m) y % de capacidad de la calculadora",
+        "Cabo de cimbra",
+        "Residente que libera"
+      ],
+      "items": [
+        "Separación medida en campo igual o menor a la de la calculadora 'Puntales de la cimbra de losa' (capacidad libre en verde) y a la del plano de cimbra",
+        "Ficha o placa del puntal en obra con la capacidad a la extensión de uso; sin puntales de otra marca mezclados en el mismo tablero",
+        "Cada puntal a plomo, centrado bajo la madrina y con su cabezal o placa completa",
+        "Puntales sobre base firme: firme de concreto o durmiente de madera sobre terreno compactado; ninguno sobre tierra suelta, relleno recién hecho, block suelto o tabique",
+        "Pernos y pasadores originales del fabricante en todos los puntales; ninguno con varilla, clavo o alambre en lugar del perno",
+        "Sin puntales empalmados, torcidos, abollados, oxidados de más o con rosca dañada; los dañados apartados y marcados para desecho (NOM-031 16.7 i)",
+        "Puntales de madera (polín) sin nudos grandes ni rajaduras, de una sola pieza y con cuñas clavadas",
+        "Contraventeo o arriostrado colocado según el sistema, sobre todo en entrepisos altos y en orillas y voladizos",
+        "Nivel de abajo reapuntalado si su losa todavía no alcanza la resistencia de descimbrado (calculadora de madurez o cilindros)",
+        "Huecos de la cimbra con red, barandal o tapa y señal (NOM-031 16.7 b); subida a la cimbra por escalera o canastilla (16.7 c)",
+        "Puntas de varilla con capuchón o señalizadas (NOM-031 16.7 d)",
+        "Plan del colado: dónde arranca la bomba, cómo se reparte el concreto sin amontonarlo y quién vigila los puntales debajo durante el colado desde fuera del área",
+        "Área bajo la losa acordonada durante el colado: nadie trabajando abajo salvo el vigilante de puntales, y nadie bajo el izado de puntales y armados (16.7 f)",
+        "Descimbrado solo con la orden escrita del residente (resistencia o días alcanzados), de afuera hacia adentro según el procedimiento, con bastón metálico y del lado donde no cae la madera (16.7 h)"
+      ],
+      "como_usar": [
+        "El día antes del colado corre 'Puntales de la cimbra de losa' con la separación que mediste y anota el % de capacidad en el encabezado.",
+        "Recorre el tablero con el cabo de cimbra; cada 'No cumple' lleva foto, quién lo corrige y la hora; el colado no se libera hasta cerrarlo.",
+        "Durante el colado deja a una persona revisando los puntales desde la orilla del área acordonada; si uno se mueve, se para la bomba.",
+        "Para descimbrar usa la misma hoja: anota la fecha, la resistencia o madurez alcanzada y quién dio la orden.",
+        "Mide cada mes: tableros liberados sin 'No cumple' y deflexiones o reparaciones de losa por cimbra; la meta es bajar ambos."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción (DOF 4-may-2011): 5.7 instrucciones para fabricación y manejo de cimbra; 16.7 b) redes, barandales y señalamientos en huecos de cimbra; 16.7 c) acceso por escalera o canastilla; 16.7 d) puntas de varilla cubiertas; 16.7 f) nadie abajo al izar puntales y armados; 16.7 h) descimbrado con bastón metálico",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "ACI 347R-14, Guide to Formwork for Concrete, sección 4.2.1 (extracto CEU de ACI): carga viva de construcción mínima 50 lb/ft² (2.4 kPa) y 75 lb/ft² (3.6 kPa) con carros motorizados; carga muerta + viva mínima combinada 100 lb/ft² (4.8 kPa) y 125 lb/ft² (6.0 kPa) con carros",
+          "url": "https://concrete.org/Portals/0/Files/PDF/CEU-347R-14.pdf"
+        },
+        {
+          "titulo": "Doka, folleto del puntal Eurex top: Eurex 20 top carga mínima 20 kN en cualquier extensión (hasta 36.7 kN según extensión), Eurex 30 top mínimo 30 kN (hasta 41.2 kN), EN 1065; ejemplo de cómo leer la capacidad del fabricante",
+          "url": "https://direct.doka.com/web/media/files/DOA_20_Leaflet_Floor-Prop_Eurex_top_4p_en-GB_201015ca_web.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-huecos-bordes-losa",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Huecos, bordes de losa y cubos de escalera y elevador: revisión diaria de barandales y tapas (NOM-009-STPS-2011 7.1 y NOM-031-STPS-2011 16.7)",
+      "resumen": "Recorrido diario por nivel para que ningún hueco ni borde quede abierto: barandal fijo en bordes de losa, azoteas, cubos de escalera y elevador, tapas fijas y rotuladas en ductos y pasos de instalaciones, y control de quién quita una protección y cuándo la repone. Lleva un registro numerado de huecos por nivel para que el que aparece sin tapa se note. La NOM-009 pide barreras, protecciones perimetrales o redes donde hay riesgo de caída a más de 1.80 m, pero no da medidas ni resistencia para el barandal de borde de losa; donde la norma mexicana no las fija se usan como referencia técnica las de OSHA 1926.502 (pasamanos a 107 ± 8 cm, resistencia de 90 kg, tapa que aguanta el doble de la carga).",
+      "agregada": "2026-12-23",
+      "campos": [
+        "Obra",
+        "Fecha",
+        "Nivel / zona",
+        "Huecos registrados en el plano de huecos del nivel (núm.)",
+        "Huecos encontrados sin tapa o sin barandal (núm.)",
+        "Responsable de seguridad",
+        "Contratistas trabajando en el nivel"
+      ],
+      "items": [
+        "Plano o croquis del nivel con cada hueco numerado (ductos, pasos de instalaciones, cubos de escalera, elevador, montacargas, tragaluces) pegado en el acceso del nivel",
+        "Bordes de losa, azoteas y terrazas a más de 1.80 m con barandal fijo, red o protección perimetral en todo el perímetro (NOM-009 7.1)",
+        "Pasamanos del barandal a 90 cm o más; referencia OSHA: 107 cm ± 8 cm, con travesaño intermedio a media altura donde no haya muro o pretil de 53 cm o más",
+        "Rodapié en el borde para que no caiga material (15 cm en andamio según NOM-009; 9 cm mínimo según OSHA)",
+        "Barandal probado a mano: aguanta un empujón fuerte hacia afuera y hacia abajo (referencia OSHA: 890 N ≈ 90 kg) sin aflojarse ni bajar de 1.0 m; postes anclados a la losa, no amarrados con alambre a la varilla",
+        "Huecos en losa tapados con tapa de triplay grueso, tablón o lámina que aguanta el doble del peso de gente, equipo y material que pueda pasar, clavada o con tope para que no se recorra",
+        "Cada tapa rotulada 'HUECO – NO QUITAR' con pintura de color visible",
+        "Cubos de escalera y elevador con barandal en todos los lados abiertos; el hueco de izaje de material con máximo dos lados removibles y cerrado cuando no se usa",
+        "Huecos de la cimbra con redes, barandales y señalamientos (NOM-031 16.7 b)",
+        "Quien quita una tapa o un tramo de barandal para trabajar tiene permiso de trabajo en altura y arnés anclado, y la repone en el mismo turno; anotado en este formato",
+        "Zona abajo de bordes y huecos acordonada y señalizada (NOM-009 7.12 y NOM-026) y sin gente cuando arriba se trabaja en el borde",
+        "Ventanas y vanos de fachada a piso abierto (sin antepecho de 53 cm) protegidos igual que un borde de losa",
+        "Protecciones revisadas después de viento fuerte o de un izaje cerca del borde"
+      ],
+      "como_usar": [
+        "Al terminar cada colado dibuja el plano de huecos del nivel y numéralos; pégalo en la escalera de acceso.",
+        "Cada mañana, antes de subir cuadrillas, recorre el nivel con el formato: cuenta los huecos registrados contra los que encuentras protegidos y anota la diferencia en el encabezado.",
+        "Todo hueco o borde abierto se cierra en ese momento con tapa o barandal; no se sube la cuadrilla hasta cerrarlo. Anota quién lo dejó abierto.",
+        "Si una cuadrilla necesita quitar una protección, que llene el 'Permiso de trabajo en altura' y la reponga en su turno; revisa en la tarde.",
+        "Mide semanalmente los huecos encontrados sin protección por nivel; la meta es cero dos semanas seguidas."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-009-STPS-2011 Trabajos en altura: 4.33 trabajo en altura a más de 1.80 m; 7.1 barreras fijas, protecciones perimetrales o redes en bordes y aberturas (cubos, perforaciones, pozos); 7.12 delimitar la zona de abajo con acordonamiento y señalización (NOM-026)",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/009stps2011.pdf"
+        },
+        {
+          "titulo": "STPS, Guía informativa de la NOM-009-STPS-2011 (julio de 2022): barandal de 90 cm, baranda intermedia y rodapié de 15 cm mínimo en andamios tipo torre",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/807421/GUIA_INFORMATIVA_NOM-009.pdf"
+        },
+        {
+          "titulo": "NOM-031-STPS-2011 Construcción (DOF 4-may-2011): 5.7 instrucciones para fabricación y manejo de cimbra; 16.7 b) redes, barandales y señalamientos en huecos de cimbra; 16.7 c) acceso por escalera o canastilla; 16.7 d) puntas de varilla cubiertas; 16.7 f) nadie abajo al izar puntales y armados; 16.7 h) descimbrado con bastón metálico",
+          "url": "https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/031stps2011.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.502 (referencia técnica): (b)(1) barandal a 107 cm ± 8 cm; (b)(3) resiste 890 N (≈ 90 kg) sin bajar de 1.0 m; (b)(5) intermedio 666 N; (b)(12) hueco de paso de material con máximo 2 lados removibles; (i) tapas que resisten el doble de la carga, fijas y rotuladas; (j) rodapié de 9 cm mínimo",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502"
+        },
+        {
+          "titulo": "OIT, Comisión de Aplicación de Normas (may-2026), informe de México sobre el Convenio 155: según la Memoria Estadística del IMSS, los accidentes de trabajo por caídas (todos los sectores) subieron de 79 491 en 2020 a 126 154 en 2024",
+          "url": "https://www.ilo.org/sites/default/files/2026-05/ILC114-CAN-D-M%C3%A9xico-C155-%5BNORMES-260520-028%5D-SP.pdf"
         }
       ]
     }
