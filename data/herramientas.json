@@ -8849,6 +8849,7 @@
         "Hay contrato o pedido firmado con precio, alcance y forma de pago",
         "El subcontratista entregó comprobante de pago de IMSS e INFONAVIT del periodo, tiene REPSE vigente y está ligado a la obra en SIROC (ver formato Expediente IMSS y REPSE)",
         "La factura o recibo coincide con el neto autorizado",
+        "El CFDI del subcontratista trae su régimen correcto, la tasa de IVA que le corresponde (8 % solo con aviso del estímulo de la frontera) y, si es persona física del RESICO y tu empresa es persona moral, la retención de 1.25 % de ISR (calcúlalo con 'Pago al destajista o subcontratista que factura')",
         "Las cantidades de la semana alimentan el generador de la estimación al cliente"
       ],
       "como_usar": [
@@ -8865,6 +8866,10 @@
         {
           "titulo": "Obraflow – Estimaciones de obra: integración, números generadores y errores que causan rechazo (2026)",
           "url": "https://obraflow.mx/estimaciones-de-obra/"
+        },
+        {
+          "titulo": "LISR art. 113-J – Retención de 1.25 % que hacen las personas morales a personas físicas del RESICO (compendio SDV)",
+          "url": "https://sdv.com.mx/compendio/ley-isr/articulo-113-j/"
         }
       ]
     },
@@ -20596,6 +20601,385 @@
         {
           "titulo": "OIT, Comisión de Aplicación de Normas (may-2026), informe de México sobre el Convenio 155: según la Memoria Estadística del IMSS, los accidentes de trabajo por caídas (todos los sectores) subieron de 79 491 en 2020 a 126 154 en 2024",
           "url": "https://www.ilo.org/sites/default/files/2026-05/ILC114-CAN-D-M%C3%A9xico-C155-%5BNORMES-260520-028%5D-SP.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-pago-subcontratista-pf",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Pago al destajista o subcontratista que factura: IVA 8 % de la frontera en 2027, retención de 1.25 % de ISR si es persona física del RESICO, fondo de garantía y anticipo, neto a transferir y lo que enteras al SAT el día 17",
+      "resumen": "Del importe medido en campo resta la amortización del anticipo, calcula el IVA (8 % si el subcontratista tiene el aviso del estímulo de la frontera norte; 16 % si no), la retención de ISR de 1.25 % que la LISR art. 113-J obliga a hacer cuando tu empresa es persona moral y el subcontratista es persona física del RESICO, la retención de IVA de 2/3 solo si el servicio es personal independiente (en construcción como actividad empresarial normalmente no aplica; la de 6 % está derogada desde 2021), el fondo de garantía y los descuentos por retrabajo. Te da el neto a transferir, lo que debes enterar al SAT a más tardar el día 17 del mes siguiente y cuánto arriesgas si no retienes: el gasto deja de ser deducible (LISR art. 27 fracc. V) y quedas como responsable solidario. Ejemplo verificado: destajo medido de $100,000, 20 % de anticipo, 5 % de garantía, $2,000 de retrabajo, IVA 8 %, RESICO → factura con subtotal $80,000, IVA $6,400, retención ISR $1,000, neto a transferir $78,400 y $25,000 en riesgo si no retienes. Indicador que mejora: pagos sin diferencia contra la factura y $0 de deducciones rechazadas. Es para planear: el tratamiento final lo confirma tu contador.",
+      "agregada": "2026-12-24",
+      "entradas": [
+        {
+          "id": "S",
+          "label": "Importe medido en campo a precio del destajo o subcontrato (sin IVA)",
+          "unidad": "$",
+          "valor": 100000
+        },
+        {
+          "id": "PA",
+          "label": "Anticipo entregado al subcontratista que se amortiza en este pago (0 si no hubo)",
+          "unidad": "%",
+          "valor": 20
+        },
+        {
+          "id": "FG",
+          "label": "Fondo de garantía que le retienes (pactado en su contrato; 0 si no hay)",
+          "unidad": "%",
+          "valor": 5
+        },
+        {
+          "id": "D",
+          "label": "Descuentos por retrabajo, material o equipo que le prestaste (sin IVA)",
+          "unidad": "$",
+          "valor": 2000
+        },
+        {
+          "id": "IVA",
+          "label": "IVA de su factura (8 si tiene el aviso del estímulo de la frontera norte; 16 si no)",
+          "unidad": "%",
+          "valor": 8
+        },
+        {
+          "id": "R",
+          "label": "¿Tu empresa es persona moral y el subcontratista es persona física del RESICO? (1 = sí, retienes 1.25 % de ISR; 0 = no)",
+          "unidad": "1/0",
+          "valor": 1
+        },
+        {
+          "id": "RI",
+          "label": "¿Retienes 2/3 del IVA? (1 solo si es servicio personal independiente u honorarios; 0 en destajo de construcción como actividad empresarial)",
+          "unidad": "1/0",
+          "valor": 0
+        },
+        {
+          "id": "TISR",
+          "label": "Tasa de ISR de tu empresa para medir el riesgo de perder la deducción (30 general; 20 si aplicas el estímulo de la frontera)",
+          "unidad": "%",
+          "valor": 30
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Amortización del anticipo",
+          "formula": "S*PA/100",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Subtotal de la factura (importe − amortización)",
+          "formula": "S*(1-PA/100)",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "IVA trasladado en la factura",
+          "formula": "S*(1-PA/100)*IVA/100",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Retención de ISR 1.25 % (RESICO)",
+          "formula": "S*(1-PA/100)*0.0125*R",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Retención de IVA (2/3 del IVA trasladado)",
+          "formula": "S*(1-PA/100)*IVA/100*2/3*RI",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Fondo de garantía retenido",
+          "formula": "S*FG/100",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "NETO A TRANSFERIR AL SUBCONTRATISTA",
+          "formula": "S*(1-PA/100)*(1+IVA/100)-S*(1-PA/100)*0.0125*R-S*(1-PA/100)*IVA/100*2/3*RI-S*FG/100-D",
+          "unidad": "$",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Por enterar al SAT a más tardar el día 17 del mes siguiente (retenciones)",
+          "formula": "S*(1-PA/100)*0.0125*R+S*(1-PA/100)*IVA/100*2/3*RI",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Lo que arriesgas si no retienes ni enteras: ISR de la deducción perdida + retención que pagas como responsable solidario",
+          "formula": "S*(1-PA/100)*TISR/100+S*(1-PA/100)*0.0125*R+S*(1-PA/100)*IVA/100*2/3*RI",
+          "unidad": "$",
+          "decimales": 2
+        },
+        {
+          "label": "Del importe medido con IVA, le llega al subcontratista",
+          "formula": "100*(S*(1-PA/100)*(1+IVA/100)-S*(1-PA/100)*0.0125*R-S*(1-PA/100)*IVA/100*2/3*RI-S*FG/100-D)/(S*(1+IVA/100))",
+          "unidad": "%",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "Pide a cada destajista o subcontratista su Constancia de Situación Fiscal reciente: ahí dice si es persona física en RESICO o en otro régimen, y su domicilio (si no está en la región fronteriza norte o no presentó el aviso del estímulo, factura con 16 %).",
+        "Captura el importe medido en campo con el formato 'Pago semanal de destajos y subcontratos' (cantidad medida × precio pactado, sin IVA), el anticipo que se amortiza, la garantía y los descuentos por retrabajo.",
+        "Pon R = 1 solo si tu empresa es persona moral y él es persona física del RESICO; RI = 1 solo si tu contador confirma que el servicio es personal independiente (en destajo de albañilería, fierro o cimbra por actividad empresarial suele ser 0).",
+        "Revisa que la factura (CFDI) traiga exactamente el subtotal, el IVA y la retención que da la calculadora antes de autorizar la transferencia; si no cuadra, pide que la cancele y la emita de nuevo.",
+        "Entrega a administración el monto 'Por enterar al SAT' de cada semana: se paga a más tardar el día 17 del mes siguiente; si no se entera, el pago no es deducible.",
+        "Prueba en la raya de enero con todos los subcontratistas que facturan: si al cierre del mes hay $0 en facturas rechazadas por contabilidad y las retenciones cuadran contra los CFDI, déjala como paso fijo antes de pagar."
+      ],
+      "fuentes": [
+        {
+          "titulo": "LISR art. 113-J – Retención de 1.25 % que hacen las personas morales a personas físicas del RESICO (compendio SDV)",
+          "url": "https://sdv.com.mx/compendio/ley-isr/articulo-113-j/"
+        },
+        {
+          "titulo": "Siempre al Día – Retención del ISR en el RESICO: 1.25 % sobre el subtotal sin IVA, entero a más tardar el día 17 del mes siguiente (act. 22 dic 2026)",
+          "url": "https://siemprealdia.co/mexico/fiscal/retencion-del-isr-en-el-resico/"
+        },
+        {
+          "titulo": "Siempre al Día – Retención de IVA en el RESICO 2026: 2/3 solo en servicios personales independientes y arrendamiento, no en actividad empresarial ordinaria (oct 2026)",
+          "url": "https://siemprealdia.co/mexico/fiscal/retencion-de-iva-en-el-resico/"
+        },
+        {
+          "titulo": "Siempre al Día – Retenciones de ISR e IVA: la retención de 6 % de IVA (art. 1-A fracc. IV LIVA) está derogada desde el 23 de abril de 2021 (nov 2026)",
+          "url": "https://siemprealdia.co/mexico/fiscal/retenciones-isr-e-iva/"
+        },
+        {
+          "titulo": "SAT – Estímulo de IVA región fronteriza norte: crédito de 50 % sobre la tasa de 16 % (tasa de 8 %)",
+          "url": "https://www.sat.gob.mx/minisitio/EstimulosFiscalesFronteraNorteSur/region_fronteriza_norte_iva/en_que_consiste.html"
+        },
+        {
+          "titulo": "SAT – Quién puede aplicar el estímulo de IVA: domicilio, sucursal o establecimiento en la región y aviso en el portal con e.firma",
+          "url": "https://www.sat.gob.mx/minisitio/EstimulosFiscalesFronteraNorteSur/region_fronteriza_norte_iva/quien_puede_aplicar.html"
+        },
+        {
+          "titulo": "Infobae – Sheinbaum firma el decreto para ampliar los estímulos fiscales de la frontera norte (IVA 8 %, ISR 20 %) el próximo año; publicación en el DOF por confirmar (11 dic 2026)",
+          "url": "https://www.infobae.com/mexico/2026/12/11/mexico-mantendra-iva-del-8-en-la-frontera-norte-sheinbaum-firma-decreto-para-ampliar-la-vigencia-de-estimulos-fiscales/"
+        },
+        {
+          "titulo": "El Tiempo – Firma del decreto para mantener el IVA de 8 % en la frontera norte durante 2027; el periodo exacto se confirma con la publicación oficial (11 dic 2026)",
+          "url": "https://eltiempomx.com/noticia/2026/sheinbaum-firma-decreto-para-mantener-el-iva-de-8-en-la-frontera-norte-durante-2027.html"
+        }
+      ]
+    },
+    {
+      "id": "calc-obra-por-estimar-cierre",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Cierre de mes o de año: obra ejecutada que todavía no estimas, estimaciones que no te pagan, cuánto estás financiando al cliente con tu dinero y cuánto te cuesta cada mes",
+      "resumen": "Compara el avance físico real contra lo estimado y lo cobrado del contrato. Te dice cuánta obra hiciste y no has estimado (y cuántos días de trabajo son), cuánto estimaste y no te han pagado, el saldo de caja de la obra (anticipo + cobranza neta de amortización − costo ejercido) y, si es negativo, cuánto te cuesta al mes financiar al cliente. También calcula cuánto entraría a caja si estimas todo lo ejecutado y te pagan lo pendiente. Ejemplo verificado: contrato de $6,000,000 con 30 % de anticipo, 62 % de avance a 180 días, $3,300,000 estimados, $2,700,000 cobrados y $3,900,000 de costo ejercido → $420,000 sin estimar (20 días de obra), solo 88.7 % de lo ejecutado está estimado (amarillo), $600,000 estimados sin cobrar, caja de la obra −$210,000 que te cuesta $3,150 al mes al 18 % anual, y $714,000 (sin IVA) que entrarían si estimas y te pagan todo. Indicador que mejora: % de lo ejecutado ya estimado (meta ≥ 95 %) y días de obra sin estimar. Útil hoy: con la inflación de la construcción en 6.71 % anual (CMIC con datos del INEGI, nov 2026), cada mes que no estimas cobras pesos que valen menos.",
+      "agregada": "2026-12-24",
+      "entradas": [
+        {
+          "id": "C",
+          "label": "Monto del contrato vigente sin IVA (con convenios)",
+          "unidad": "$",
+          "valor": 6000000
+        },
+        {
+          "id": "AF",
+          "label": "Avance físico real medido en la fecha de corte (no el programado)",
+          "unidad": "%",
+          "valor": 62
+        },
+        {
+          "id": "DT",
+          "label": "Días transcurridos desde el inicio de la obra",
+          "unidad": "días",
+          "valor": 180
+        },
+        {
+          "id": "EA",
+          "label": "Estimado acumulado (importe de las estimaciones presentadas, antes de amortización y sin IVA)",
+          "unidad": "$",
+          "valor": 3300000
+        },
+        {
+          "id": "CO",
+          "label": "De lo estimado, ya cobrado (importe de las estimaciones pagadas, antes de amortización y sin IVA)",
+          "unidad": "$",
+          "valor": 2700000
+        },
+        {
+          "id": "PA",
+          "label": "Anticipo recibido (se amortiza en la misma proporción en cada estimación)",
+          "unidad": "%",
+          "valor": 30
+        },
+        {
+          "id": "CR",
+          "label": "Costo ejercido acumulado de la obra (pagado a proveedores, nómina, destajos e indirectos, sin IVA)",
+          "unidad": "$",
+          "valor": 3900000
+        },
+        {
+          "id": "TA",
+          "label": "Costo de tu dinero (tasa anual de tu crédito o de lo que deja de ganar tu efectivo)",
+          "unidad": "% anual",
+          "valor": 18
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Obra ejecutada a la fecha de corte",
+          "formula": "C*AF/100",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "OBRA EJECUTADA QUE NO HAS ESTIMADO",
+          "formula": "C*AF/100-EA",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días de obra sin estimar (a tu ritmo promedio)",
+          "formula": "(C*AF/100-EA)/(C*AF/100/DT)",
+          "unidad": "días",
+          "decimales": 1
+        },
+        {
+          "label": "% de lo ejecutado que ya estimaste (verde ≥ 95; amarillo ≥ 85)",
+          "formula": "100*EA/(C*AF/100)",
+          "unidad": "%",
+          "decimales": 1,
+          "semaforo": [
+            95,
+            85
+          ]
+        },
+        {
+          "label": "Estimado que todavía no te pagan",
+          "formula": "EA-CO",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Saldo de caja de la obra: anticipo + cobranza neta − costo ejercido (negativo = financias al cliente)",
+          "formula": "C*PA/100+CO*(1-PA/100)-CR",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Costo financiero mensual de lo que financias",
+          "formula": "Math.max(0,-(C*PA/100+CO*(1-PA/100)-CR))*TA/100/12",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "Entraría a caja si estimas todo lo ejecutado y te pagan lo pendiente (neto de amortización, sin IVA)",
+          "formula": "(C*AF/100-CO)*(1-PA/100)",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Saldo de caja de la obra después de esa cobranza",
+          "formula": "C*PA/100+CO*(1-PA/100)-CR+(C*AF/100-CO)*(1-PA/100)",
+          "unidad": "$",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "En la fecha de corte (fin de mes, y este año el último día trabajado de diciembre) toma el avance físico real del 'Corte semanal de avance físico por frente', no el del programa.",
+        "Pide a administración tres números del mismo corte: estimado acumulado, cobrado acumulado (antes de amortización) y costo ejercido; captúralos con el monto del contrato vigente.",
+        "Si el % estimado sale amarillo o rojo, arma esta semana la estimación de lo pendiente con 'Números generadores y soporte de estimación' y la evidencia fotográfica fechada.",
+        "Si el saldo de caja sale negativo, lleva a la junta con el cliente el monto, los días sin estimar y el costo mensual: es el argumento para que revisen y paguen en plazo (en obra pública, LOPSRM art. 54 y la calculadora de plazos de estimación).",
+        "Corre la calculadora cada fin de mes durante tres meses: se adopta si los días de obra sin estimar bajan a menos de 10 y el % estimado se mantiene en verde."
+      ],
+      "fuentes": [
+        {
+          "titulo": "La Razón / CEICO-CMIC con datos del INEGI – Inflación de la construcción 6.71 % anual en noviembre de 2026; cobre +31.05 %, cables +22.58 %, tubería de plástico +17.07 %, diésel +15.08 % (22 dic 2026)",
+          "url": "https://www.razon.com.mx/negocios/2026/12/22/repunta-construccion-pero-se-encarecen-insumos/"
+        },
+        {
+          "titulo": "INEGI – Boletín del Índice Nacional de Precios Productor (INPP), diciembre de 2026",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpp/inpp2026_12.pdf"
+        },
+        {
+          "titulo": "DOF – Decreto que modifica los de estímulos fiscales región fronteriza norte y sur: vigencia hasta el 31 de diciembre de 2026 (firmado el 30 dic 2025)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5777697"
+        },
+        {
+          "titulo": "El Tiempo – Firma del decreto para mantener el IVA de 8 % en la frontera norte durante 2027; el periodo exacto se confirma con la publicación oficial (11 dic 2026)",
+          "url": "https://eltiempomx.com/noticia/2026/sheinbaum-firma-decreto-para-mantener-el-iva-de-8-en-la-frontera-norte-durante-2027.html"
+        }
+      ]
+    },
+    {
+      "id": "fmt-expediente-fiscal-subcontratistas",
+      "tipo": "formato",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Expediente fiscal del destajista y subcontratista antes de pagar en 2027: régimen (RESICO o no), aviso del IVA 8 % de la frontera, CFDI con la retención correcta, entero el día 17 y listas negras del SAT",
+      "resumen": "Revisión de una hoja por subcontratista para que en enero no se pague una factura que contabilidad después rechaza: régimen fiscal en la Constancia de Situación Fiscal, domicilio en la región fronteriza norte y aviso del estímulo para facturar al 8 % (el decreto vigente vence el 31 de diciembre de 2026; la presidenta firmó la prórroga para 2027 el 11 de diciembre y su publicación en el DOF está por confirmar), retención de 1.25 % de ISR si es persona física del RESICO y tu empresa es persona moral, que no aparezca en las listas de los artículos 69 y 69-B del CFF, y el entero de las retenciones a más tardar el día 17. Complementa el 'Expediente IMSS y REPSE de la obra' (lo laboral) con lo fiscal. Indicador que mejora: facturas rechazadas por contabilidad (meta 0) y retenciones enteradas a tiempo (meta 100 %).",
+      "agregada": "2026-12-24",
+      "campos": [
+        "Obra / frente / contrato o pedido del subcontratista",
+        "Subcontratista o destajista (nombre o razón social) y RFC",
+        "Persona física o moral; régimen fiscal según su Constancia de Situación Fiscal (RESICO, actividad empresarial, general de ley) y fecha de emisión de la constancia",
+        "Domicilio fiscal o establecimiento en la región fronteriza norte (sí / no) y aviso del estímulo de IVA presentado (sí / no, fecha)",
+        "Tasa de IVA con la que factura en 2027 (8 % o 16 %) y fecha en que se confirmó la publicación del decreto 2027 en el DOF",
+        "Retenciones que le aplicas: ISR 1.25 % RESICO (sí / no), IVA 2/3 (sí / no, con visto bueno del contador)",
+        "Forma de pago del CFDI (PUE / PPD) y responsable de pedir el complemento de pago",
+        "Revisó (administrador de obra) / Validó (contador) / Fecha"
+      ],
+      "items": [
+        "Constancia de Situación Fiscal con menos de 3 meses de antigüedad en el expediente, con el régimen y el código postal que van en su CFDI",
+        "El subcontratista no aparece en el listado del artículo 69-B del CFF (operaciones inexistentes) ni en el del artículo 69 (no localizados, créditos firmes); revisado en el portal del SAT antes del primer pago del año",
+        "Si factura con IVA 8 %: tiene domicilio, sucursal o establecimiento en la región fronteriza norte y presentó el aviso del estímulo; si no, su factura va al 16 %",
+        "El decreto de estímulos de la frontera para 2027 ya está publicado en el DOF antes de aceptar la primera factura al 8 % de enero",
+        "Si es persona física del RESICO y tu empresa es persona moral: el CFDI trae la retención de ISR de 1.25 % sobre el subtotal sin IVA",
+        "No se retiene IVA de 6 % (derogado desde 2021) y la retención de 2/3 de IVA solo se aplica con el visto bueno escrito del contador",
+        "El CFDI coincide con el neto autorizado en 'Pago al destajista o subcontratista que factura' (subtotal, IVA, retenciones)",
+        "Las retenciones del mes están en la lista para enterarse al SAT a más tardar el día 17 del mes siguiente",
+        "Si el CFDI es PPD (pago en parcialidades o diferido), se pidió el complemento de pago después de transferir",
+        "Si el servicio es especializado (no destajo de mano de obra común), está cubierto también el 'Expediente IMSS y REPSE de la obra'"
+      ],
+      "como_usar": [
+        "Antes de la primera raya de enero, llena una hoja por cada destajista y subcontratista que factura, con su Constancia de Situación Fiscal en la mano.",
+        "Marca No en lo que falte, con responsable y fecha; sin constancia vigente ni revisión de listas 69 y 69-B no se autoriza el pago.",
+        "Calcula cada pago con 'Pago al destajista o subcontratista que factura' y compara el CFDI contra el resultado antes de transferir.",
+        "Revisa la hoja cada mes junto con el cierre de costos y cuando un subcontratista cambie de régimen o de domicilio.",
+        "Prueba en enero con todos los subcontratistas de la obra más grande: se adopta si contabilidad no rechaza ninguna factura y las retenciones se enteran completas el día 17 de febrero."
+      ],
+      "fuentes": [
+        {
+          "titulo": "SAT – Quién puede aplicar el estímulo de IVA: domicilio, sucursal o establecimiento en la región y aviso en el portal con e.firma",
+          "url": "https://www.sat.gob.mx/minisitio/EstimulosFiscalesFronteraNorteSur/region_fronteriza_norte_iva/quien_puede_aplicar.html"
+        },
+        {
+          "titulo": "SAT – En qué casos no aplica el estímulo de IVA (inmuebles, intangibles, contribuyentes en listas 69 y 69-B del CFF)",
+          "url": "https://www.sat.gob.mx/minisitio/EstimulosFiscalesFronteraNorteSur/region_fronteriza_norte_iva/en_que_casos_no_aplica.html"
+        },
+        {
+          "titulo": "SAT – Estímulo de IVA región fronteriza norte: crédito de 50 % sobre la tasa de 16 % (tasa de 8 %)",
+          "url": "https://www.sat.gob.mx/minisitio/EstimulosFiscalesFronteraNorteSur/region_fronteriza_norte_iva/en_que_consiste.html"
+        },
+        {
+          "titulo": "LISR art. 113-J – Retención de 1.25 % que hacen las personas morales a personas físicas del RESICO (compendio SDV)",
+          "url": "https://sdv.com.mx/compendio/ley-isr/articulo-113-j/"
+        },
+        {
+          "titulo": "Siempre al Día – Retención del ISR en el RESICO: 1.25 % sobre el subtotal sin IVA, entero a más tardar el día 17 del mes siguiente (act. 22 dic 2026)",
+          "url": "https://siemprealdia.co/mexico/fiscal/retencion-del-isr-en-el-resico/"
+        },
+        {
+          "titulo": "Siempre al Día – Retenciones de ISR e IVA: la retención de 6 % de IVA (art. 1-A fracc. IV LIVA) está derogada desde el 23 de abril de 2021 (nov 2026)",
+          "url": "https://siemprealdia.co/mexico/fiscal/retenciones-isr-e-iva/"
+        },
+        {
+          "titulo": "DOF – Decreto que modifica los de estímulos fiscales región fronteriza norte y sur: vigencia hasta el 31 de diciembre de 2026 (firmado el 30 dic 2025)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5777697"
+        },
+        {
+          "titulo": "Infobae – Sheinbaum firma el decreto para ampliar los estímulos fiscales de la frontera norte (IVA 8 %, ISR 20 %) el próximo año; publicación en el DOF por confirmar (11 dic 2026)",
+          "url": "https://www.infobae.com/mexico/2026/12/11/mexico-mantendra-iva-del-8-en-la-frontera-norte-sheinbaum-firma-decreto-para-ampliar-la-vigencia-de-estimulos-fiscales/"
         }
       ]
     }
