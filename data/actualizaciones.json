@@ -1,6 +1,52 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-25",
+      "titulo": "Herramientas digitales: GNSS RTK con el celular para terracerías, replanteos y puntos de dron — cuándo la precisión alcanza, cómo comprobarla en un banco y qué hace falta en Tijuana para recibir correcciones",
+      "resumen": "Un receptor RTK de bolsillo (como el Emlid Reach RX2, USD 2,399) deja que el residente levante terreno, replantee excavaciones y mida puntos de control del dron sin esperar al topógrafo, pero solo si la precisión alcanza para la tarea y las coordenadas son las del proyecto. 1) 'GNSS RTK en obra' calcula el error horizontal y vertical a 1σ y 95 % con la distancia a la base y la inclinación del bastón y lo compara contra tu tolerancia. Ejemplo: 7 mm + 1 ppm, base a 10 km y bastón a 15° → ±47 mm horizontal y ±48 mm vertical al 95 %: sirve para una subrasante de ±50 mm (amarillo, comprobar en banco), no para ejes de columnas; un sesgo de ese tamaño en 2,000 m² mueve ~96 m³. 2) 'Levantamiento o replanteo con GNSS RTK' exige banco de comprobación antes y después, solo puntos FIX, mismo sistema de coordenadas y respaldo del CSV. 3) Ficha del Reach RX2 con precio verificado y el hallazgo clave: el servicio de correcciones incluido no cubre México; en Tijuana se requiere base propia (Reach RS4, USD 3,899) o registro en la red CRTN de San Diego (NAD83, calibrar a bancos de la obra). INEGI no tiene estación en Tijuana ni tiempo real (la más cercana es MEXI, Mexicali). Mejora: el 'Checklist de vuelo de dron' ahora pide puntos de control medidos en FIX y comprobados en banco.",
+      "herramientas": [
+        "calc-gnss-rtk-tolerancia",
+        "fmt-control-gnss-rtk",
+        "dig-emlid-reach-rx2",
+        "fmt-vuelo-dron"
+      ],
+      "como_aplicarlo": "1) Corre 'GNSS RTK en obra' para tus próximas 3 tareas de topografía (subrasante, excavación, puntos de dron) con la distancia real a la base que usarías. 2) Si alguna sale verde, define la fuente de correcciones (base propia o registro CRTN, que tarda ~7 días) antes de cotizar el equipo. 3) Haz la prueba de 10 puntos RTK contra estación total con el formato de levantamiento RTK y decide si lo adoptas.",
+      "fuentes": [
+        {
+          "titulo": "Emlid – Reach RX2 (tienda oficial, 25-dic-2026): USD 2,399 el receptor; kit con bastón USD 2,885; RTK H 7 mm + 1 ppm, V 14 mm + 1 ppm; inclinación RTK + 2 mm + 0.3 mm/°; solo recibe correcciones NTRIP (RTCM3); envío desde Chicago",
+          "url": "https://store.emlid.com/products/reachrx"
+        },
+        {
+          "titulo": "Emlid – Reach RX2: Emlid Flow gratis (configuración, levantamiento, replanteo y nube); el año de correcciones incluido cubre EUA, Reino Unido, Europa, Australia y Nueva Zelanda, no México; después USD 699 al año",
+          "url": "https://emlid.com/reachrx2/"
+        },
+        {
+          "titulo": "Emlid – Hoja técnica Reach RX2: precisión RTK, compensación de inclinación, 16 h de batería, IP68, GPS/GLONASS/Galileo/BeiDou",
+          "url": "https://cdn.emlid.com/rx2-landing/Reach+RX2+datasheet.pdf"
+        },
+        {
+          "titulo": "Emlid – Reach RS4 (tienda oficial, 25-dic-2026): USD 3,899; radio LoRa hasta 8 km para trabajar como base propia; RTK H 7 mm + 1 ppm, V 14 mm + 1 ppm",
+          "url": "https://store.emlid.com/products/reach-rs4"
+        },
+        {
+          "titulo": "SOPAC/UCSD – California Real Time Network (CRTN): correcciones NTRIP en RTCM3 a 1 Hz, coordenadas NAD83 época 2025.00; registro con usuario y contraseña (puede tardar 7 días; la página menciona cuota de trámite de USD 100)",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn/"
+        },
+        {
+          "titulo": "SOPAC/UCSD – Conexión a CRTN: requisitos (receptor doble frecuencia, NTRIP, RTCM 3) y revisión '¿estás a menos de 20 km de la estación?'",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn-connecting/"
+        },
+        {
+          "titulo": "INEGI – Red Geodésica Nacional Activa: descarga gratuita de archivos RINEX 2.11 y 3.04 (sin servicio en tiempo real)",
+          "url": "https://inegi.org.mx/app/geo2/rgna/"
+        },
+        {
+          "titulo": "INEGI – Coordenadas de las estaciones de la RGNA en ITRF2008 época 2010.0 (act. 13-ene-2026): en Baja California solo MEXI (Mexicali) e IMIE (Ensenada, cooperativa); ninguna en Tijuana",
+          "url": "https://www.inegi.org.mx/contenidos/temas/geodesia_activa/doc/cale2026_itrf2008.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-24",
       "titulo": "Costos: pagar bien al subcontratista que factura en 2027 (IVA 8 % de la frontera, retención de 1.25 % RESICO) y medir cuánta obra hiciste sin estimar y cuánto le estás financiando al cliente",
       "resumen": "El cierre de año junta dos fugas de dinero. 1) 'Pago al destajista o subcontratista que factura' calcula subtotal, IVA (8 % con aviso del estímulo de la frontera; 16 % sin él), retención de ISR de 1.25 % cuando tu empresa es persona moral y el subcontratista persona física del RESICO (LISR art. 113-J), fondo de garantía, anticipo y descuentos, el neto a transferir y lo que enteras al SAT el día 17. Ejemplo: $100,000 medidos, 20 % de anticipo, 5 % de garantía y $2,000 de retrabajo → subtotal $80,000, IVA $6,400, retención $1,000, neto $78,400; si no retienes arriesgas $25,000 (deducción perdida y responsabilidad solidaria). 2) 'Cierre de mes o de año: obra por estimar' compara avance real contra estimado y cobrado: en el ejemplo de $6 M quedan $420,000 sin estimar (20 días de obra), $600,000 sin cobrar y la caja de la obra en −$210,000 ($3,150 al mes al 18 %). 3) 'Expediente fiscal del destajista y subcontratista' revisa constancia, régimen, aviso de IVA 8 %, listas 69 y 69-B del SAT y entero de retenciones antes del primer pago de enero. Mejora: 'Pago semanal de destajos y subcontratos' ahora revisa régimen, tasa de IVA y retención RESICO en el CFDI. Contexto verificado: el decreto de la frontera vigente vence el 31 de diciembre de 2026; la presidenta informó el 11 de diciembre que ya firmó la prórroga para 2027, pero la publicación en el DOF y la fecha exacta de vigencia siguen por confirmar. La inflación de la construcción llegó a 6.71 % anual en noviembre (CEICO-CMIC con datos del INEGI), con cobre +31 % y cables +22.6 %.",

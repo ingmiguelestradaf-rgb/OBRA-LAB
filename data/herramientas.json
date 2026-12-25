@@ -4082,6 +4082,7 @@
         "Geocerca (altura y distancia) configurada en la app",
         "Parámetros de misión iguales a los del vuelo anterior (altura, traslapes, velocidad, hora del día similar)",
         "Puntos de control colocados, visibles y con coordenadas levantadas",
+        "Coordenadas de los puntos de control medidas con estación total o GNSS RTK en solución FIX, en el mismo sistema de coordenadas del proyecto, con comprobación en un banco antes y después (formato 'Levantamiento o replanteo con GNSS RTK')",
         "Fotos revisadas en campo antes de retirar los puntos de control (sin borrosas ni huecos)",
         "Datos descargados, respaldados y con acceso restringido (contienen imágenes de vecinos y personas)"
       ],
@@ -4090,7 +4091,8 @@
         "Copia del Plan de vuelo fotogramétrico la altura, traslapes y GSD para que todos los vuelos semanales usen los mismos parámetros.",
         "Si un punto sale en No cumple (sin seguro, dentro de 9.2 km sin autorización, gente bajo la ruta) no se vuela: anota la causa y reprograma.",
         "Guarda el CSV junto con el ortomosaico del día; es tu soporte si la supervisión cuestiona un volumen o un avance.",
-        "Si la foto es para cartografía con cámara métrica, consulta además el requisito de autorización de INEGI que señala la NOM-107 (5.2.1 c)."
+        "Si la foto es para cartografía con cámara métrica, consulta además el requisito de autorización de INEGI que señala la NOM-107 (5.2.1 c).",
+        "Si mides los puntos de control con GNSS RTK, corre antes la calculadora 'GNSS RTK en obra' (el error vertical al 95 % debe ser menor que el que aceptas en el volumen) y adjunta el formato de levantamiento RTK al ortomosaico."
       ],
       "fuentes": [
         {
@@ -20980,6 +20982,265 @@
         {
           "titulo": "Infobae – Sheinbaum firma el decreto para ampliar los estímulos fiscales de la frontera norte (IVA 8 %, ISR 20 %) el próximo año; publicación en el DOF por confirmar (11 dic 2026)",
           "url": "https://www.infobae.com/mexico/2026/12/11/mexico-mantendra-iva-del-8-en-la-frontera-norte-sheinbaum-firma-decreto-para-ampliar-la-vigencia-de-estimulos-fiscales/"
+        }
+      ]
+    },
+    {
+      "id": "calc-gnss-rtk-tolerancia",
+      "tipo": "calculadora",
+      "categoria": "Herramientas digitales",
+      "titulo": "GNSS RTK en obra: ¿la precisión alcanza para esta tarea? Error esperado por distancia a la base e inclinación del bastón contra tu tolerancia, distancia máxima a la base y m³ que puede mover un sesgo vertical",
+      "resumen": "Antes de usar un receptor GNSS RTK (Emlid, CHC, Trimble, etc.) para levantar terreno, replantear o medir volúmenes, calcula cuánto error trae con tu base o red de correcciones. Con la precisión de la hoja técnica (mm + ppm), la distancia a la base y la inclinación del bastón obtienes el error horizontal y vertical a 1σ y al 95 % (×2), lo comparas contra la tolerancia de la tarea y ves cuántos m³ puede mover un sesgo vertical en todo el levantamiento. Regla que sale sola: el RTK sirve para terracerías, plataformas, ubicación de excavaciones, puntos de control de dron y as-built de redes; NO para trazar ejes de columnas, anclas o niveles de losa (±3 a ±5 mm): ahí, estación total y nivel.",
+      "agregada": "2026-12-25",
+      "entradas": [
+        {
+          "id": "h0",
+          "label": "Precisión horizontal RTK de la hoja técnica (parte fija)",
+          "unidad": "mm",
+          "valor": 7
+        },
+        {
+          "id": "v0",
+          "label": "Precisión vertical RTK de la hoja técnica (parte fija)",
+          "unidad": "mm",
+          "valor": 14
+        },
+        {
+          "id": "ppm",
+          "label": "Parte proporcional (ppm = mm por km de distancia a la base)",
+          "unidad": "ppm",
+          "valor": 1
+        },
+        {
+          "id": "d",
+          "label": "Distancia de la obra a la base o estación de correcciones",
+          "unidad": "km",
+          "valor": 10
+        },
+        {
+          "id": "inc",
+          "label": "Inclinación del bastón con compensación (0 si lo nivelas con burbuja)",
+          "unidad": "°",
+          "valor": 15
+        },
+        {
+          "id": "th",
+          "label": "Tolerancia horizontal de la tarea (ej. 50 mm ubicación de excavación; 5 mm ejes de columnas)",
+          "unidad": "mm",
+          "valor": 50
+        },
+        {
+          "id": "tv",
+          "label": "Tolerancia vertical de la tarea (ej. ±50 mm subrasante; ±20 mm plataforma terminada)",
+          "unidad": "mm",
+          "valor": 50
+        },
+        {
+          "id": "S",
+          "label": "Área levantada para volumen (corte, relleno, acopio)",
+          "unidad": "m²",
+          "valor": 2000
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Error horizontal esperado (1σ)",
+          "formula": "h0+ppm*d+(inc>0?2+0.3*inc:0)",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Error vertical esperado (1σ)",
+          "formula": "v0+ppm*d",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Error horizontal al 95 % (≈ 2σ)",
+          "formula": "2*(h0+ppm*d+(inc>0?2+0.3*inc:0))",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Error vertical al 95 % (≈ 2σ)",
+          "formula": "2*(v0+ppm*d)",
+          "unidad": "mm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Tolerancia horizontal ÷ error 95 % (verde ≥ 1.5 úsalo; amarillo 1 a 1.5 compruébalo en un punto conocido; rojo: estación total)",
+          "formula": "th/(2*(h0+ppm*d+(inc>0?2+0.3*inc:0)))",
+          "unidad": "veces",
+          "decimales": 2,
+          "destacar": true,
+          "semaforo": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "label": "Tolerancia vertical ÷ error 95 % (verde ≥ 1.5; amarillo 1 a 1.5; rojo: nivel fijo o estación total)",
+          "formula": "tv/(2*(v0+ppm*d))",
+          "unidad": "veces",
+          "decimales": 2,
+          "destacar": true,
+          "semaforo": [
+            1.5,
+            1
+          ]
+        },
+        {
+          "label": "Distancia máxima a la base para cumplir la tolerancia vertical (0 = no alcanza ni junto a la base)",
+          "formula": "Math.max(0,(tv/2-v0)/ppm)",
+          "unidad": "km",
+          "decimales": 1
+        },
+        {
+          "label": "Volumen que movería un sesgo vertical del tamaño del error 95 % en toda el área (por eso se comprueba en un banco de nivel)",
+          "formula": "S*2*(v0+ppm*d)/1000",
+          "unidad": "m³",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "Copia de la hoja técnica de tu receptor la precisión RTK (ej. Reach RX2: 7 mm + 1 ppm horizontal, 14 mm + 1 ppm vertical) y mide en el mapa la distancia de la obra a tu base o a la estación de la red de correcciones.",
+        "Captura la inclinación con la que trabajará el topógrafo (0 si nivela con burbuja) y la tolerancia de la tarea: la de tus especificaciones o la del plano.",
+        "Verde: usa el RTK. Amarillo: úsalo, pero mide al inicio y al final un punto o banco de coordenadas conocidas. Rojo: acerca la base (base propia en la obra) o cambia a estación total y nivel.",
+        "Para volúmenes mira la última salida: un error vertical de 5 cm en 2,000 m² son ~100 m³. Ese sesgo se elimina comprobando contra un banco de nivel antes y después; regístralo en el formato 'Levantamiento o replanteo con GNSS RTK'.",
+        "Indicador PDCA (2 semanas): diferencia entre RTK y estación total en 10 puntos de la obra; si el 95 % queda dentro de tu tolerancia, adopta el RTK para esa tarea y mide horas de cuadrilla de topografía por levantamiento, antes y después."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Emlid – Hoja técnica Reach RX2: precisión RTK, compensación de inclinación, 16 h de batería, IP68, GPS/GLONASS/Galileo/BeiDou",
+          "url": "https://cdn.emlid.com/rx2-landing/Reach+RX2+datasheet.pdf"
+        },
+        {
+          "titulo": "Emlid – Reach RX2 (tienda oficial, 25-dic-2026): USD 2,399 el receptor; kit con bastón USD 2,885; RTK H 7 mm + 1 ppm, V 14 mm + 1 ppm; inclinación RTK + 2 mm + 0.3 mm/°; solo recibe correcciones NTRIP (RTCM3); envío desde Chicago",
+          "url": "https://store.emlid.com/products/reachrx"
+        },
+        {
+          "titulo": "SOPAC/UCSD – Conexión a CRTN: requisitos (receptor doble frecuencia, NTRIP, RTCM 3) y revisión '¿estás a menos de 20 km de la estación?'",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn-connecting/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-control-gnss-rtk",
+      "tipo": "formato",
+      "categoria": "Herramientas digitales",
+      "titulo": "Levantamiento o replanteo con GNSS RTK: comprobación en punto conocido antes y después, solución FIX, sistema de coordenadas del proyecto y respaldo de los datos",
+      "resumen": "Hoja para cada jornada con receptor GNSS RTK. Deja evidencia de que los puntos tomados o replanteados están en las mismas coordenadas y niveles del proyecto: con qué base o red se corrigió, en qué sistema de referencia (en México el oficial es ITRF2008 época 2010.0; una red de EUA como CRTN entrega NAD83 y no se debe mezclar sin calibrar), comprobación en un banco al iniciar y al terminar, solo puntos con solución FIX y archivo respaldado. Sirve como soporte de generadores de terracería y de los puntos de control del dron.",
+      "agregada": "2026-12-25",
+      "campos": [
+        "Obra",
+        "Fecha y hora de inicio / fin",
+        "Topógrafo o residente",
+        "Receptor (marca, modelo, número de serie) y app de campo",
+        "Fuente de correcciones (base propia en obra, red NTRIP y estación, o post-proceso)",
+        "Distancia de la obra a la base o estación (km)",
+        "Sistema de coordenadas y proyección del proyecto (ej. UTM zona 11 N, ITRF2008 época 2010.0 o coordenadas locales)",
+        "Calibración o localización usada (archivo y bancos que la definen)",
+        "Banco o punto de control de comprobación (nombre y coordenadas X, Y, Z)",
+        "Diferencia al inicio en el banco (ΔH y ΔZ, mm)",
+        "Diferencia al final en el banco (ΔH y ΔZ, mm)",
+        "Tolerancia de la tarea (H y Z, mm) y resultado de la calculadora GNSS RTK",
+        "Trabajo realizado (levantamiento, replanteo, puntos de control de dron, as-built)",
+        "Número de puntos tomados / replanteados",
+        "Archivo exportado (CSV, DXF) y enlace del respaldo",
+        "Elaboró / Revisó"
+      ],
+      "items": [
+        "La calculadora 'GNSS RTK en obra' da verde o amarillo para la tolerancia de esta tarea (si da rojo no se usa el RTK para esta tarea)",
+        "El proyecto en la app está en el mismo sistema de coordenadas y proyección que los planos (no se mezclan NAD83 de una red de EUA con ITRF2008 de México sin calibración en bancos de la obra)",
+        "Calibración o localización hecha con al menos 3 bancos de la obra que rodean la zona de trabajo, con residuales anotados",
+        "Altura del bastón y modelo de antena correctos en la app; bastón sin golpes y burbuja calibrada",
+        "Comprobación en el banco al iniciar dentro de tolerancia antes de tomar el primer punto",
+        "Todos los puntos guardados con solución FIX (los puntos en FLOAT o autónomo se borran o se repiten)",
+        "Sin puntos tomados pegados a muros, cimbra metálica, grúa o bajo árboles y losas (multitrayectoria); si no hay cielo abierto, estación total",
+        "Si se usa la compensación de inclinación, se inicializó caminando como indica el fabricante y la inclinación no pasó del valor capturado en la calculadora",
+        "En replanteo de terracerías y excavaciones, cada estaca lleva marcado el corte o relleno y se comprobó una de cada 10 con nivel",
+        "Comprobación en el banco al terminar dentro de tolerancia (si no, se repite lo levantado desde la última comprobación buena)",
+        "Datos exportados en CSV con fecha, respaldados en la carpeta de la obra el mismo día y ligados al generador o al reporte de vuelo de dron",
+        "Firma del residente y del topógrafo; copia al expediente de estimaciones si el levantamiento soporta volúmenes"
+      ],
+      "como_usar": [
+        "Antes de salir a campo corre la calculadora 'GNSS RTK en obra' con la distancia a tu base y la tolerancia de la tarea; anota el resultado en el encabezado.",
+        "Llena los datos del receptor, la fuente de correcciones y el sistema de coordenadas; si usas una red de San Diego (NAD83) calibra contra al menos 3 bancos de la obra antes de medir.",
+        "Mide el banco de comprobación al iniciar y anota ΔH y ΔZ; si se pasa de la tolerancia no levantes: revisa altura del bastón, calibración y solución FIX.",
+        "Marca cada punto del checklist durante la jornada y al terminar vuelve a medir el banco.",
+        "Exporta el CSV, respáldalo el mismo día y adjunta este formato al generador de terracería o al vuelo de dron que soporte."
+      ],
+      "fuentes": [
+        {
+          "titulo": "INEGI – Coordenadas de las estaciones de la RGNA en ITRF2008 época 2010.0 (act. 13-ene-2026): en Baja California solo MEXI (Mexicali) e IMIE (Ensenada, cooperativa); ninguna en Tijuana",
+          "url": "https://www.inegi.org.mx/contenidos/temas/geodesia_activa/doc/cale2026_itrf2008.pdf"
+        },
+        {
+          "titulo": "SOPAC/UCSD – California Real Time Network (CRTN): correcciones NTRIP en RTCM3 a 1 Hz, coordenadas NAD83 época 2025.00; registro con usuario y contraseña (puede tardar 7 días; la página menciona cuota de trámite de USD 100)",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn/"
+        },
+        {
+          "titulo": "Emlid – Hoja técnica Reach RX2: precisión RTK, compensación de inclinación, 16 h de batería, IP68, GPS/GLONASS/Galileo/BeiDou",
+          "url": "https://cdn.emlid.com/rx2-landing/Reach+RX2+datasheet.pdf"
+        }
+      ]
+    },
+    {
+      "id": "dig-emlid-reach-rx2",
+      "tipo": "recurso",
+      "categoria": "Herramientas digitales",
+      "titulo": "Emlid Reach RX2: receptor GNSS RTK de bolsillo con el celular para levantar terracerías, replantear y poner puntos de control de dron (en Tijuana necesita base propia o red NTRIP: el servicio incluido no cubre México)",
+      "resumen": "Receptor RTK de 280 g que se monta en un bastón con el celular y se maneja con la app Emlid Flow (iOS y Android). Precisión publicada: 7 mm + 1 ppm horizontal y 14 mm + 1 ppm vertical, con compensación de inclinación. Sirve para levantar el terreno natural y las plataformas, replantear excavaciones y terracerías, levantar redes enterradas antes de taparlas y medir los puntos de control del dron sin esperar al topógrafo. Ojo: el RX2 solo trabaja con correcciones por internet (NTRIP); el año de correcciones Emlid incluido NO cubre México, así que en Tijuana necesitas tu propia base (Reach RS4 u otra) o registrarte en una red de San Diego como CRTN (estación a menos de ~20 km, coordenadas NAD83 que hay que calibrar a las del proyecto). INEGI no tiene estación en Tijuana ni servicio en tiempo real. Información tomada de los sitios de los proveedores; no se probó el equipo.",
+      "agregada": "2026-12-25",
+      "beneficio": "Levantamientos y replanteos de terracería en horas en lugar de días de espera al topógrafo, y volúmenes con soporte. Indicador: horas-cuadrilla de topografía por levantamiento y diferencia de volumen RTK contra estación total (meta < 2 %), antes y después.",
+      "plataforma": "Celular Android o iPhone con la app Emlid Flow; también funciona con QField, ArcGIS Field Maps, Survey123 y otras. Necesita datos móviles en el celular para recibir correcciones NTRIP",
+      "costo": "Verificado el 25-dic-2026 en la tienda oficial de Emlid: Reach RX2 USD 2,399 (solo receptor y cable); Rover Kit USD 2,885 (con bastón y soporte para celular). Envío gratis desde Chicago dentro de EUA; no publica envío a México (cotiza con distribuidor o recógelo del lado de San Diego e importa según tu agente aduanal). Correcciones Emlid: primer año incluido pero no disponible en México; después USD 699 al año. Base propia Reach RS4: USD 3,899 (radio LoRa hasta 8 km). Red CRTN de UCSD: registro obligatorio; la página menciona cuota de trámite de USD 100. Emlid Flow: levantamiento, replanteo y nube gratis. Precios sin IVA ni impuestos de importación.",
+      "url": "https://emlid.com/reachrx2/",
+      "como_usar": [
+        "Antes de comprar, define de dónde saldrán las correcciones: base propia en la obra (Reach RS4 u otra base con NTRIP o radio) o red CRTN; pide el registro con 7 días de anticipación y revisa en su lista de estaciones cuál queda a menos de 20 km de tu obra.",
+        "Corre la calculadora 'GNSS RTK en obra' con esa distancia y la tolerancia de cada tarea; anota cuáles quedan en verde (terracerías, excavaciones, puntos de dron) y cuáles se siguen haciendo con estación total (ejes, anclas, niveles de losa).",
+        "Crea el proyecto en Emlid Flow en el sistema de coordenadas de tus planos y calibra con al menos 3 bancos de la obra; mide un banco de comprobación y compáralo antes de levantar.",
+        "Haz la prueba de 2 semanas: 10 puntos medidos con RTK y con estación total; si el 95 % queda dentro de tolerancia, adopta el RTK para esas tareas.",
+        "Llena el formato 'Levantamiento o replanteo con GNSS RTK' en cada jornada y exporta el CSV al generador o al vuelo de dron."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Emlid – Reach RX2 (tienda oficial, 25-dic-2026): USD 2,399 el receptor; kit con bastón USD 2,885; RTK H 7 mm + 1 ppm, V 14 mm + 1 ppm; inclinación RTK + 2 mm + 0.3 mm/°; solo recibe correcciones NTRIP (RTCM3); envío desde Chicago",
+          "url": "https://store.emlid.com/products/reachrx"
+        },
+        {
+          "titulo": "Emlid – Reach RX2 Rover Kit (tienda oficial, 25-dic-2026): USD 2,885 con adaptador y bastón con soporte para celular",
+          "url": "https://store.emlid.com/products/reach-rx2-rover-kit"
+        },
+        {
+          "titulo": "Emlid – Reach RX2: Emlid Flow gratis (configuración, levantamiento, replanteo y nube); el año de correcciones incluido cubre EUA, Reino Unido, Europa, Australia y Nueva Zelanda, no México; después USD 699 al año",
+          "url": "https://emlid.com/reachrx2/"
+        },
+        {
+          "titulo": "Emlid – Hoja técnica Reach RX2: precisión RTK, compensación de inclinación, 16 h de batería, IP68, GPS/GLONASS/Galileo/BeiDou",
+          "url": "https://cdn.emlid.com/rx2-landing/Reach+RX2+datasheet.pdf"
+        },
+        {
+          "titulo": "Emlid – Reach RS4 (tienda oficial, 25-dic-2026): USD 3,899; radio LoRa hasta 8 km para trabajar como base propia; RTK H 7 mm + 1 ppm, V 14 mm + 1 ppm",
+          "url": "https://store.emlid.com/products/reach-rs4"
+        },
+        {
+          "titulo": "SOPAC/UCSD – California Real Time Network (CRTN): correcciones NTRIP en RTCM3 a 1 Hz, coordenadas NAD83 época 2025.00; registro con usuario y contraseña (puede tardar 7 días; la página menciona cuota de trámite de USD 100)",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn/"
+        },
+        {
+          "titulo": "SOPAC/UCSD – Conexión a CRTN: requisitos (receptor doble frecuencia, NTRIP, RTCM 3) y revisión '¿estás a menos de 20 km de la estación?'",
+          "url": "https://sopac-csrc.ucsd.edu/index.php/crtn-connecting/"
+        },
+        {
+          "titulo": "INEGI – Red Geodésica Nacional Activa: descarga gratuita de archivos RINEX 2.11 y 3.04 (sin servicio en tiempo real)",
+          "url": "https://inegi.org.mx/app/geo2/rgna/"
+        },
+        {
+          "titulo": "INEGI – Coordenadas de las estaciones de la RGNA en ITRF2008 época 2010.0 (act. 13-ene-2026): en Baja California solo MEXI (Mexicali) e IMIE (Ensenada, cooperativa); ninguna en Tijuana",
+          "url": "https://www.inegi.org.mx/contenidos/temas/geodesia_activa/doc/cale2026_itrf2008.pdf"
         }
       ]
     }
