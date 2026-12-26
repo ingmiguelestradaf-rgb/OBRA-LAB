@@ -9778,6 +9778,7 @@
         "Meta de hoy por cuadrilla: actividad, cantidad y zona (sale del plan semanal) — ej. 'Tablaroca: 60 m² muro, depto 302'",
         "Cumplimiento de ayer por cuadrilla: Sí / No, cantidad real y causa de no cumplimiento (usa las categorías del Pareto CNC)",
         "Restricciones nuevas: qué falta (plano, material, frente, equipo, permiso), quién la libera y a qué hora",
+        "Andon abiertos desde ayer: folio, nivel en que va, horas de espera y medida provisional (ver 'Andon de obra y matriz de escalación')",
         "Seguridad del día: riesgo principal y permisos que deben estar vigentes (altura, excavación, espacio confinado, izaje, caliente)",
         "Entregas y maniobras de hoy con hora: ollas, bomba, varilla, grúa, retiro de escombro",
         "Interferencias: zonas compartidas entre cuadrillas y quién entra primero",
@@ -9792,6 +9793,7 @@
         "Cada cuadrilla dijo su meta de hoy con cantidad y zona",
         "Se revisó el cumplimiento de ayer con dato y se anotó la causa de cada incumplimiento",
         "Cada restricción nueva quedó con responsable y hora",
+        "Se revisaron los andon abiertos: ninguno lleva más tiempo que su nivel sin subir al siguiente",
         "Se dijo el riesgo principal del día y se confirmó que los permisos están vigentes",
         "Las entregas y maniobras del día quedaron con hora y lugar de descarga",
         "Los Delta de ayer se cerraron o se reprogramaron con fecha",
@@ -9817,6 +9819,10 @@
         {
           "titulo": "LCI Weekly, 29 oct 2026 – 'Make Morning Huddles More Effective': pizarrón Más/Delta para convertir problemas en acciones con dueño (Southland Industries)",
           "url": "https://leanconstruction.org/newsletters/october-29-2026/"
+        },
+        {
+          "titulo": "Lean Construction Institute – Andon & Declaring Breakdowns: cualquier integrante puede declarar una falla en cuanto la detecta; se decide la solución con los involucrados o se ponen acciones provisionales para limitar el desperdicio (página actualizada 28 ago 2024)",
+          "url": "https://leanconstruction.org/lean-topics/andon-declaring-breakdowns/"
         }
       ]
     },
@@ -21241,6 +21247,245 @@
         {
           "titulo": "INEGI – Coordenadas de las estaciones de la RGNA en ITRF2008 época 2010.0 (act. 13-ene-2026): en Baja California solo MEXI (Mexicali) e IMIE (Ensenada, cooperativa); ninguna en Tijuana",
           "url": "https://www.inegi.org.mx/contenidos/temas/geodesia_activa/doc/cale2026_itrf2008.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-espera-respuesta",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Cuadrillas esperando respuesta (andon y consultas al proyectista): horas-hombre y pesos que se pierden mientras nadie decide, y cuánto recuperas con tiempos de escalación fijos",
+      "resumen": "Mide el desperdicio de espera que casi nunca se anota: la cuadrilla parada porque el cabo no sabe a quién preguntar, el residente no contesta o la consulta (RFI) al proyectista lleva una semana sin respuesta. Parte A (frente, día a día): problemas por semana × horas que tarda la respuesta × trabajadores detenidos. Parte B (consultas al proyectista): consultas que faltan × % que detienen un frente × días de respuesta × costo del frente que no puedes reasignar. Compara contra una meta de respuesta (ej. 30 min en frente, 3 días el proyectista) para saber cuánto vale implantar el andon y la matriz de escalación.",
+      "agregada": "2026-12-26",
+      "entradas": [
+        {
+          "id": "ev",
+          "label": "A · Problemas por semana que detienen a una cuadrilla (duda de plano, falta material, interferencia, equipo)",
+          "unidad": "eventos/semana",
+          "valor": 12
+        },
+        {
+          "id": "esp",
+          "label": "A · Horas promedio desde que aparece el problema hasta que alguien decide",
+          "unidad": "h",
+          "valor": 3
+        },
+        {
+          "id": "trab",
+          "label": "A · Trabajadores de la cuadrilla afectada",
+          "unidad": "personas",
+          "valor": 4
+        },
+        {
+          "id": "par",
+          "label": "A · % del tiempo de espera en que realmente no producen (si se mueven a otra tarea, baja)",
+          "unidad": "%",
+          "valor": 50
+        },
+        {
+          "id": "chh",
+          "label": "Costo de la hora-hombre con factor de salario real (ejemplo, usa el tuyo)",
+          "unidad": "$/h",
+          "valor": 95
+        },
+        {
+          "id": "meta",
+          "label": "A · Meta de respuesta en el frente (andon)",
+          "unidad": "h",
+          "valor": 0.5
+        },
+        {
+          "id": "rfi",
+          "label": "B · Consultas (RFI) al proyectista que esperas en lo que falta de obra (referencia Navigant: 9.9 por cada USD 1 millón de contrato)",
+          "unidad": "consultas",
+          "valor": 40
+        },
+        {
+          "id": "prfi",
+          "label": "B · % de consultas que detienen un frente mientras se contestan",
+          "unidad": "%",
+          "valor": 25
+        },
+        {
+          "id": "drfi",
+          "label": "B · Días promedio de respuesta actuales (referencia publicada: 9.7 días)",
+          "unidad": "días",
+          "valor": 9.7
+        },
+        {
+          "id": "cfr",
+          "label": "B · Costo diario del frente detenido (cuadrilla + equipo rentado + indirectos del frente)",
+          "unidad": "$/día",
+          "valor": 4000
+        },
+        {
+          "id": "nrec",
+          "label": "B · % de ese costo que NO puedes reasignar a otro frente",
+          "unidad": "%",
+          "valor": 30
+        },
+        {
+          "id": "mrfi",
+          "label": "B · Meta de respuesta del proyectista (pactada en junta o contrato)",
+          "unidad": "días",
+          "valor": 3
+        },
+        {
+          "id": "sem",
+          "label": "Semanas que faltan de obra",
+          "unidad": "semanas",
+          "valor": 20
+        }
+      ],
+      "salidas": [
+        {
+          "label": "A · Horas-hombre perdidas por semana esperando respuesta en el frente",
+          "formula": "ev*esp*trab*par/100",
+          "unidad": "HH",
+          "decimales": 1
+        },
+        {
+          "label": "A · Costo semanal de la espera en el frente",
+          "formula": "ev*esp*trab*par/100*chh",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "A · Costo semanal si se cumple la meta de respuesta",
+          "formula": "ev*Math.min(esp,meta)*trab*par/100*chh",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "A · Cumplimiento de la meta de respuesta en el frente",
+          "formula": "esp>0?Math.min(100,meta/esp*100):100",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            80,
+            50
+          ]
+        },
+        {
+          "label": "A · Ahorro en lo que falta de obra con andon y escalación",
+          "formula": "ev*Math.max(0,esp-meta)*trab*par/100*chh*sem",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "B · Días-frente detenidos por consultas con la respuesta actual",
+          "formula": "rfi*prfi/100*drfi",
+          "unidad": "días-frente",
+          "decimales": 1
+        },
+        {
+          "label": "B · Costo de las consultas lentas en lo que falta de obra",
+          "formula": "rfi*prfi/100*drfi*cfr*nrec/100",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "B · Ahorro si el proyectista cumple la meta de respuesta",
+          "formula": "rfi*prfi/100*Math.max(0,drfi-mrfi)*cfr*nrec/100",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "B · Horas de oficina para atender las consultas (≈8 h por consulta, referencia Procore)",
+          "formula": "rfi*8",
+          "unidad": "h",
+          "decimales": 0
+        },
+        {
+          "label": "Ahorro total posible (A + B)",
+          "formula": "ev*Math.max(0,esp-meta)*trab*par/100*chh*sem+rfi*prfi/100*Math.max(0,drfi-mrfi)*cfr*nrec/100",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        }
+      ],
+      "como_usar": [
+        "Durante una semana pide a cada cabo que anote en la junta diaria (o en el registro de andon) cada vez que su cuadrilla se detuvo esperando una decisión: hora en que lo avisó, hora en que le contestaron y cuántos trabajadores esperaron.",
+        "Captura el promedio en la parte A. Usa tu costo real de hora-hombre (calculadora 'Factor de salario real'); el $95/h del ejemplo es solo ilustrativo (≈ $462.91 de mínimo 2027 de la frontera × factor 1.6 ÷ 8 h), no verificado para tu obra.",
+        "Para la parte B cuenta las consultas abiertas en tu bitácora o minutas y cuántas paran un frente; si no tienes historial, estima con la referencia de Navigant (9.9 por cada USD 1 millón de contrato) y los 9.7 días publicados, y cámbialos por tus datos en cuanto los tengas.",
+        "Ejemplo: 12 eventos/semana de 3 h con 4 trabajadores a la mitad de productividad = 72 HH ($6,840) por semana; con meta de 30 min baja a $1,140 y en 20 semanas ahorras $114,000. 40 consultas, 25 % paran frente, 9.7 días y $4,000/día con 30 % no reasignable = $116,400; con respuesta en 3 días ahorras $80,400.",
+        "Lleva el resultado a la junta con el cliente y el proyectista para pactar por escrito el tiempo de respuesta de las consultas (anótalo en bitácora) y arranca la matriz de escalación con el formato 'Andon de obra'.",
+        "Vuelve a medir 2 semanas después con el mismo registro: la meta es que el cumplimiento de respuesta en frente pase a verde (≥ 80 %) y que bajen los días-frente detenidos."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Andon & Declaring Breakdowns: cualquier integrante puede declarar una falla en cuanto la detecta; se decide la solución con los involucrados o se ponen acciones provisionales para limitar el desperdicio (página actualizada 28 ago 2024)",
+          "url": "https://leanconstruction.org/lean-topics/andon-declaring-breakdowns/"
+        },
+        {
+          "titulo": "Lean Construction Institute – How to Detect & Reduce Bottlenecks in Design and Construction (T. McConaughy, 26 ene 2026): andon, 5 porqués, Last Planner y junta diaria; ejemplo del estructurista que debe aprobar todas las consultas",
+          "url": "https://leanconstruction.org/blog/how-to-detect-and-reduce-bottlenecks-in-design-and-construction/"
+        },
+        {
+          "titulo": "Autodesk Construction Blog – 5 Ways to Speed Up the RFI Process (act. 12 may 2025): 9.9 consultas por cada USD 1 millón de contrato (Navigant Construction Forum) y 9.7 días de respuesta promedio",
+          "url": "https://www.autodesk.com/blogs/construction/say-goodbye-to-inefficient-rfis-5-ways-to-speed-up-the-process/"
+        },
+        {
+          "titulo": "Stealth Agents – Construction RFI response statistics 2026 (5 oct 2026, recopilación secundaria): 7.3 días a la primera respuesta (Procore Benchmarks 2020) y ~8 horas de oficina por consulta (guía Procore, oct 2025)",
+          "url": "https://stealthagents.com/research/construction-rfi-response-coordination-workload-statistics-2026"
+        }
+      ]
+    },
+    {
+      "id": "fmt-andon-escalacion",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Andon de obra y matriz de escalación: cualquier trabajador puede declarar un paro, y cada problema sube de nivel a tiempo fijo hasta que alguien decide",
+      "resumen": "Convierte el 'andon' del Lean (la señal de que el flujo se rompió) en una regla de obra: cualquiera, del ayudante al superintendente, puede declarar un problema; el cabo tiene 15 minutos, el residente 1 hora, el superintendente 4 horas y el proyectista o cliente el plazo pactado. Si nadie decide en ese tiempo, el problema sube solo al siguiente nivel, sin pedir permiso. Mientras se resuelve, se anota la medida provisional para que la cuadrilla no se quede parada (como recomienda el Lean Construction Institute), y al cierre se registra la causa para el Pareto y el A3. Los tiempos del ejemplo son una propuesta para ajustar a tu obra, no una norma.",
+      "agregada": "2026-12-26",
+      "campos": [
+        "Obra / frente o zona / folio del andon / fecha",
+        "Quién declara (nombre, cuadrilla o empresa) y hora exacta en que avisa",
+        "Qué se detuvo o se va a detener: actividad, zona y trabajadores afectados",
+        "Tipo de problema: plano o especificación (duda, contradicción) / material / frente no liberado / interferencia con otro oficio / equipo / seguridad / calidad (defecto)",
+        "Nivel 1 – Cabo o encargado del oficio: hora de respuesta (meta 15 min) y qué decidió",
+        "Nivel 2 – Residente: hora de respuesta (meta 1 h) y qué decidió",
+        "Nivel 3 – Superintendente: hora de respuesta (meta 4 h) y qué decidió",
+        "Nivel 4 – Proyectista, supervisión o cliente: folio de consulta (RFI), nota de bitácora y plazo pactado (ej. 3 días hábiles)",
+        "Medida provisional mientras se resuelve: a qué tarea o frente se movió la cuadrilla (o 'sin alternativa')",
+        "Hora de solución definitiva y quién la autorizó",
+        "Tiempo total de espera (h) y horas-hombre detenidas",
+        "Causa raíz (5 porqués) y contramedida para que no se repita; ¿va a A3, a Registro de retrabajos o a restricciones del lookahead?"
+      ],
+      "items": [
+        "La matriz de escalación (nombres, teléfonos y tiempos de cada nivel) está impresa en el acceso de la obra y en el grupo de WhatsApp de cabos",
+        "Todos los cabos y contratistas saben que pueden declarar un problema sin miedo a regaño y a quién avisar primero",
+        "Los problemas de seguridad paran la actividad de inmediato y van directo al residente y al responsable de seguridad, sin esperar los niveles",
+        "Cada andon quedó con folio, hora de aviso y hora de cada respuesta",
+        "El problema subió de nivel solo cuando se venció el tiempo, sin esperar a que alguien lo autorizara",
+        "La cuadrilla tuvo una medida provisional (otra tarea o frente) en menos de 15 minutos",
+        "Las consultas que llegan al nivel 4 quedaron en bitácora con plazo de respuesta pactado",
+        "Se revisaron los andon abiertos en la junta diaria y se cerraron o se reprogramaron con fecha",
+        "Cada viernes se contaron los andon de la semana por tipo y se anotó el tiempo promedio de respuesta por nivel",
+        "Los problemas que se repitieron 2 o más veces pasaron a A3 o a restricción del lookahead"
+      ],
+      "como_usar": [
+        "Arma la matriz de 4 niveles con nombres y teléfonos reales y ajusta los tiempos a tu obra (15 min / 1 h / 4 h / plazo del proyectista); preséntala en la junta diaria y pégala en el acceso.",
+        "Explica a los cabos la regla: quien detecta el problema avisa en ese momento al nivel 1 por radio o WhatsApp con foto; se llena un folio del formato en el celular.",
+        "Si el nivel no responde en su tiempo, el problema sube solo al siguiente. Seguridad salta directo al residente y para la actividad.",
+        "Mientras se decide, mueve la cuadrilla a otra tarea del plan semanal y anota la medida provisional; si no hay alternativa, anótalo: eso es lo que cuesta dinero.",
+        "Cada viernes exporta a CSV, cuenta andon por tipo y tiempo promedio por nivel, y captura los promedios en la calculadora 'Cuadrillas esperando respuesta' para ver horas-hombre y pesos recuperados.",
+        "Prueba 2 semanas en un solo frente; adóptalo si el tiempo promedio de respuesta baja a la mitad y las causas repetidas ya se están atacando con A3."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Andon & Declaring Breakdowns: cualquier integrante puede declarar una falla en cuanto la detecta; se decide la solución con los involucrados o se ponen acciones provisionales para limitar el desperdicio (página actualizada 28 ago 2024)",
+          "url": "https://leanconstruction.org/lean-topics/andon-declaring-breakdowns/"
+        },
+        {
+          "titulo": "Lean Construction Institute – How to Detect & Reduce Bottlenecks in Design and Construction (T. McConaughy, 26 ene 2026): andon, 5 porqués, Last Planner y junta diaria; ejemplo del estructurista que debe aprobar todas las consultas",
+          "url": "https://leanconstruction.org/blog/how-to-detect-and-reduce-bottlenecks-in-design-and-construction/"
+        },
+        {
+          "titulo": "M365.fm – Andon: diseño de señales, escalación y respuesta (nov 2026): matriz de escalación con tiempos fijos y escalación automática; el primer umbral se deriva del ciclo y del colchón, no de una plantilla",
+          "url": "https://www.m365.fm/learn/shop-floor-management/andon/"
         }
       ]
     }

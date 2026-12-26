@@ -1,6 +1,39 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-26",
+      "titulo": "Lean: que ninguna cuadrilla se quede parada esperando una respuesta — andon de obra con escalación a tiempo fijo y cuánto cuesta la espera en frente y en consultas al proyectista",
+      "resumen": "La espera por una decisión es un desperdicio que casi nunca se anota: el cabo no sabe a quién preguntar, el residente está en otra junta o la consulta al proyectista lleva una semana abierta. El Lean Construction Institute pide que cualquiera pueda declarar una falla en cuanto la ve y que, si no se resuelve rápido, se pongan acciones provisionales para limitar el desperdicio; su artículo de enero de 2026 sobre cuellos de botella pone como ejemplo justo al estructurista que debe aprobar todas las consultas. 1) 'Cuadrillas esperando respuesta' convierte esa espera en horas-hombre y pesos. Ejemplo: 12 paros por semana de 3 h con 4 trabajadores = 72 HH ($6,840/semana a $95/h ilustrativo); con respuesta en 30 min ahorras $114,000 en 20 semanas. 40 consultas al proyectista con 9.7 días de respuesta (cifra publicada por Autodesk) y 25 % que paran un frente cuestan $116,400; con respuesta pactada a 3 días recuperas $80,400. 2) 'Andon de obra y matriz de escalación' fija 4 niveles (cabo 15 min, residente 1 h, superintendente 4 h, proyectista con plazo en bitácora) y el problema sube solo al vencer el tiempo; seguridad salta niveles. Mejora: la 'Junta diaria de arranque' ahora revisa los andon abiertos y que ninguno se quede sin subir de nivel. Los tiempos de escalación son una propuesta para ajustar a cada obra; las referencias de consultas (9.9 por USD 1 millón, 9.7 días, ~8 h de oficina por consulta) son de EE. UU. y sirven solo mientras juntas tus propios datos.",
+      "herramientas": [
+        "calc-espera-respuesta",
+        "fmt-andon-escalacion",
+        "fmt-junta-diaria"
+      ],
+      "como_aplicarlo": "1) El lunes pide a los cabos que anoten cada paro por espera (hora de aviso, hora de respuesta, trabajadores) y cuenta las consultas abiertas con el proyectista. 2) El miércoles presenta la matriz de escalación en la junta diaria, pégala en el acceso y pacta en bitácora el plazo de respuesta de las consultas. 3) El viernes captura los promedios en 'Cuadrillas esperando respuesta' y compáralos con la semana anterior; adopta el andon si el tiempo de respuesta bajó a la mitad.",
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Andon & Declaring Breakdowns: cualquier integrante puede declarar una falla en cuanto la detecta; se decide la solución con los involucrados o se ponen acciones provisionales para limitar el desperdicio (página actualizada 28 ago 2024)",
+          "url": "https://leanconstruction.org/lean-topics/andon-declaring-breakdowns/"
+        },
+        {
+          "titulo": "Lean Construction Institute – How to Detect & Reduce Bottlenecks in Design and Construction (T. McConaughy, 26 ene 2026): andon, 5 porqués, Last Planner y junta diaria; ejemplo del estructurista que debe aprobar todas las consultas",
+          "url": "https://leanconstruction.org/blog/how-to-detect-and-reduce-bottlenecks-in-design-and-construction/"
+        },
+        {
+          "titulo": "Autodesk Construction Blog – 5 Ways to Speed Up the RFI Process (act. 12 may 2025): 9.9 consultas por cada USD 1 millón de contrato (Navigant Construction Forum) y 9.7 días de respuesta promedio",
+          "url": "https://www.autodesk.com/blogs/construction/say-goodbye-to-inefficient-rfis-5-ways-to-speed-up-the-process/"
+        },
+        {
+          "titulo": "Stealth Agents – Construction RFI response statistics 2026 (5 oct 2026, recopilación secundaria): 7.3 días a la primera respuesta (Procore Benchmarks 2020) y ~8 horas de oficina por consulta (guía Procore, oct 2025)",
+          "url": "https://stealthagents.com/research/construction-rfi-response-coordination-workload-statistics-2026"
+        },
+        {
+          "titulo": "M365.fm – Andon: diseño de señales, escalación y respuesta (nov 2026): matriz de escalación con tiempos fijos y escalación automática; el primer umbral se deriva del ciclo y del colchón, no de una plantilla",
+          "url": "https://www.m365.fm/learn/shop-floor-management/andon/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-25",
       "titulo": "Herramientas digitales: GNSS RTK con el celular para terracerías, replanteos y puntos de dron — cuándo la precisión alcanza, cómo comprobarla en un banco y qué hace falta en Tijuana para recibir correcciones",
       "resumen": "Un receptor RTK de bolsillo (como el Emlid Reach RX2, USD 2,399) deja que el residente levante terreno, replantee excavaciones y mida puntos de control del dron sin esperar al topógrafo, pero solo si la precisión alcanza para la tarea y las coordenadas son las del proyecto. 1) 'GNSS RTK en obra' calcula el error horizontal y vertical a 1σ y 95 % con la distancia a la base y la inclinación del bastón y lo compara contra tu tolerancia. Ejemplo: 7 mm + 1 ppm, base a 10 km y bastón a 15° → ±47 mm horizontal y ±48 mm vertical al 95 %: sirve para una subrasante de ±50 mm (amarillo, comprobar en banco), no para ejes de columnas; un sesgo de ese tamaño en 2,000 m² mueve ~96 m³. 2) 'Levantamiento o replanteo con GNSS RTK' exige banco de comprobación antes y después, solo puntos FIX, mismo sistema de coordenadas y respaldo del CSV. 3) Ficha del Reach RX2 con precio verificado y el hallazgo clave: el servicio de correcciones incluido no cubre México; en Tijuana se requiere base propia (Reach RS4, USD 3,899) o registro en la red CRTN de San Diego (NAD83, calibrar a bancos de la obra). INEGI no tiene estación en Tijuana ni tiempo real (la más cercana es MEXI, Mexicali). Mejora: el 'Checklist de vuelo de dron' ahora pide puntos de control medidos en FIX y comprobados en banco.",
