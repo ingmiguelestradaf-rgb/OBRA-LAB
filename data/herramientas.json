@@ -1904,7 +1904,8 @@
       "items": [
         "Bitácora en obra, foliada y registrada ante la Dirección",
         "Licencia y copia de planos autorizados disponibles en obra",
-        "Letrero de control de obra visible desde la calle",
+        "Letrero de obra visible desde la calle con número y fecha de la licencia, vigencia, ubicación, número de perito del director y número oficial (art. 226; formato 'Letrero de obra y papeles que pide el inspector')",
+        "Licencia vigente con más de 90 días por delante, o prórroga solicitada con firma del director y del propietario (art. 199; calculadora '¿Te alcanza la licencia de construcción?')",
         "Esta semana van al menos 2 visitas del DRO asentadas",
         "Si inicia o termina una etapa, la nota lo dice expresamente con fecha",
         "Especificaciones y control de calidad de materiales asentados (resultados de laboratorio con folio)",
@@ -1937,6 +1938,10 @@
         {
           "titulo": "Garrigues – Reforma a la LOPSRM (DOF 16-04-2025): bitácora electrónica obligatoria y nueva plataforma que sustituye a CompraNet",
           "url": "https://www.garrigues.com/es_ES/noticia/mexico-reforma-ley-obras-publicas-incluyendo-creacion-nueva-plataforma-contrataciones"
+        },
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana: art. 199 vigencia y prórroga de la licencia; art. 226 datos del letrero de obra",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
         }
       ]
     },
@@ -21486,6 +21491,240 @@
         {
           "titulo": "M365.fm – Andon: diseño de señales, escalación y respuesta (nov 2026): matriz de escalación con tiempos fijos y escalación automática; el primer umbral se deriva del ciclo y del colchón, no de una plantilla",
           "url": "https://www.m365.fm/learn/shop-floor-management/andon/"
+        }
+      ]
+    },
+    {
+      "id": "calc-vigencia-licencia",
+      "tipo": "calculadora",
+      "categoria": "Normatividad y documentación",
+      "titulo": "¿Te alcanza la licencia de construcción? Días de vigencia que quedan (18 meses, art. 199), días suspendidos que no cuentan, ritmo de avance contra lo que falta, fecha para pedir la prórroga, plazo del aviso de terminación y multa posible (Tijuana)",
+      "resumen": "En Tijuana la licencia de construcción vale hasta 18 meses (art. 199 del Reglamento de la Ley de Edificaciones) y, si la obra no termina, hay que pedir la prórroga firmada por el director de obra y el propietario; la duración la decide la autoridad. Los días en que la obra estuvo suspendida con aviso anotado en la licencia no cuentan (art. 200). Con la fecha de autorización, la suspensión y tu avance físico te dice cuántos días de vigencia te quedan, cuántos necesitas al ritmo real, si te falta tiempo y hasta cuándo puedes meter la prórroga dejando colchón para el trámite (la propia Dirección de Administración Urbana reconoció en 2026 que no cumple el plazo de las licencias). También cuenta los 15 días hábiles para el aviso de terminación (art. 207) y la multa general de 30 a 500 UMA (art. 319) si la licencia vence: además de la multa, la obra se puede suspender por licencia vencida. Ejemplo: 420 días desde la autorización, sin suspensión, 70 % de avance → quedan 128 días, al ritmo real necesitas 180: pide la prórroga ya.",
+      "agregada": "2026-12-27",
+      "entradas": [
+        {
+          "id": "DA",
+          "label": "Días naturales desde la fecha de autorización de la licencia (dato de la licencia y del letrero)",
+          "unidad": "días",
+          "valor": 420
+        },
+        {
+          "id": "DS",
+          "label": "Días con la obra suspendida y aviso anotado en la licencia (art. 200; 0 si nunca suspendiste)",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "VM",
+          "label": "Vigencia que dice tu licencia (hasta 18 meses)",
+          "unidad": "meses",
+          "valor": 18
+        },
+        {
+          "id": "AV",
+          "label": "Avance físico real de la obra (curva de avance o estimaciones)",
+          "unidad": "%",
+          "valor": 70
+        },
+        {
+          "id": "DT",
+          "label": "Colchón para tramitar la prórroga antes del vencimiento (propuesta: 30 días; el reglamento no fija anticipación)",
+          "unidad": "días",
+          "valor": 30
+        },
+        {
+          "id": "DH",
+          "label": "Días hábiles desde que terminó la obra (0 si no ha terminado)",
+          "unidad": "días hábiles",
+          "valor": 0
+        },
+        {
+          "id": "UMA",
+          "label": "UMA diaria vigente (2026: $117.31 hasta el 31 de enero de 2027)",
+          "unidad": "$",
+          "valor": 117.31
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Vigencia total de la licencia",
+          "formula": "VM*30.4375",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Días de vigencia ya consumidos (sin contar la suspensión)",
+          "formula": "Math.max(0,DA-DS)",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Días de vigencia que te quedan",
+          "formula": "Math.max(0,VM*30.4375-Math.max(0,DA-DS))",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            90,
+            30
+          ]
+        },
+        {
+          "label": "Ritmo real de avance",
+          "formula": "AV/Math.max(1,DA-DS)",
+          "unidad": "% por día",
+          "decimales": 3
+        },
+        {
+          "label": "Días que necesitas para terminar al ritmo real",
+          "formula": "AV>0?(100-AV)/(AV/Math.max(1,DA-DS)):9999",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Margen: días que quedan − días que necesitas − colchón del trámite (negativo = pide la prórroga ya)",
+          "formula": "Math.max(0,VM*30.4375-Math.max(0,DA-DS))-(AV>0?(100-AV)/(AV/Math.max(1,DA-DS)):9999)-DT",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            30,
+            0
+          ]
+        },
+        {
+          "label": "Días que te quedan para ingresar la solicitud de prórroga dejando el colchón",
+          "formula": "Math.max(0,VM*30.4375-Math.max(0,DA-DS)-DT)",
+          "unidad": "días",
+          "decimales": 0,
+          "semaforo": [
+            60,
+            15
+          ]
+        },
+        {
+          "label": "Ritmo necesario para terminar dentro de la vigencia actual",
+          "formula": "(100-AV)/Math.max(1,VM*30.4375-Math.max(0,DA-DS))",
+          "unidad": "% por día",
+          "decimales": 3
+        },
+        {
+          "label": "Veces que tienes que acelerar el ritmo real para terminar sin prórroga",
+          "formula": "((100-AV)/Math.max(1,VM*30.4375-Math.max(0,DA-DS)))/Math.max(0.0001,AV/Math.max(1,DA-DS))",
+          "unidad": "veces",
+          "decimales": 2
+        },
+        {
+          "label": "Días hábiles que quedan para el aviso de terminación (15, art. 207)",
+          "formula": "DH>0?Math.max(0,15-DH):15",
+          "unidad": "días hábiles",
+          "decimales": 0,
+          "semaforo": [
+            6,
+            3
+          ]
+        },
+        {
+          "label": "Multa mínima (30 UMA, art. 319)",
+          "formula": "30*UMA",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Multa máxima (500 UMA, art. 319)",
+          "formula": "500*UMA",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        }
+      ],
+      "como_usar": [
+        "Toma de la licencia la fecha de autorización y la vigencia (los mismos datos que obliga a poner el letrero, art. 226) y cuenta los días naturales hasta hoy.",
+        "Si la obra estuvo parada, captura solo los días con aviso de suspensión anotado en la licencia (art. 200); una suspensión sin aviso sí consume vigencia.",
+        "Pon el avance físico real (no el financiero) de tu curva o de la última estimación y el colchón que quieres para el trámite; 30 días es una propuesta, súbelo si la Dirección va lenta.",
+        "Si el margen sale en amarillo o rojo, prepara esta semana la solicitud de prórroga con firma del director de obra y del propietario, y deja nota en bitácora con el avance y la causa.",
+        "Cuando termines, captura los días hábiles transcurridos: el aviso de terminación conjunto (propietario, director y corresponsables) vence a los 15 días hábiles; sigue el formato 'Expediente de cierre y entrega de obra'.",
+        "Revisa la UMA cada febrero (la de 2027 la publica el INEGI en enero); la multa la fija la autoridad dentro del rango y se paga en 3 días hábiles, y aparte puede suspender la obra."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (P.O. 5-may-2015, última reforma P.O. 29-mar-2019): art. 199 vigencia de hasta 18 meses y prórroga firmada por director y propietario; art. 200 aviso de suspensión que pausa la vigencia; art. 207 aviso de terminación en 15 días hábiles; art. 226 letrero de obra; art. 319 suspensión, clausura y multa de 30 a 500 UMA",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "Zeta Tijuana (1-feb-2026) – Burocracia y falta de personal frenan trámites en Administración Urbana: el director reconoce que no se cumple el plazo de las licencias de construcción; unos 4 mil trámites de edificación al año y 36 inspectores de campo",
+          "url": "https://zetatijuana.com/2026/02/burocracia-y-falta-de-personal-frenan-tramites-en-administracion-urbana-de-tijuana/"
+        },
+        {
+          "titulo": "El Imparcial (29-ene-2026) – Administración Urbana vuelve a clausurar un condominio de 90 departamentos en Tijuana: según la DAU no contaba con la licencia de construcción correspondiente (una vecina afirma que operaba con licencia vencida) y tampoco tenía plan específico de obra",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/01/29/afecta-casas-construccion-irregular-de-condominio-en-tijuana/"
+        },
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 = $117.31 diarios, vigente del 1-feb-2026 al 31-ene-2027 (la UMA 2027 se publica en enero)",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fmt-letrero-licencia-obra",
+      "tipo": "formato",
+      "categoria": "Normatividad y documentación",
+      "titulo": "Letrero de obra y papeles que pide el inspector (Tijuana): licencia vigente o prórroga en trámite, planos autorizados, bitácora registrada y letrero de 1.50 × 1.00 m con los 6 datos del art. 226",
+      "resumen": "Revisión semanal de 10 minutos para que una visita de Administración Urbana no termine en suspensión. El art. 319 del Reglamento de la Ley de Edificaciones de Tijuana permite suspender la obra por no tener visibles la licencia, los planos autorizados, la bitácora o el letrero, por licencia vencida, por modificar el proyecto sin autorización o por falta de supervisión del director de obra, y clausurarla si está en proceso sin licencia; la multa general es de 30 a 500 UMA. El formato junta lo que piden los arts. 17, 199, 200, 207, 226, 230, 238, 276 y 295: letrero de 1.50 × 1.00 m desplantado a 2.00 m con número y fecha de la licencia, vigencia, ubicación, número de perito del director y número oficial; documentos en obra; vigencia con la calculadora '¿Te alcanza la licencia de construcción?'; avisos de suspensión y terminación, y qué hacer si llega el inspector (comparecer en 3 días hábiles si suspende).",
+      "agregada": "2026-12-27",
+      "campos": [
+        "Obra, ubicación y número oficial del inmueble",
+        "Número y fecha de autorización de la licencia de construcción",
+        "Vigencia de la licencia y días que le quedan (calculadora '¿Te alcanza la licencia de construcción?')",
+        "Prórroga: fecha de ingreso de la solicitud y folio (si aplica)",
+        "Director responsable de obra (nombre y número de perito) y corresponsables",
+        "Folio de registro de la bitácora ante la Dirección",
+        "Fecha de la revisión y quién revisa (superintendente / residente)",
+        "Visita de inspector: fecha, hora, nombre, número de credencial y de la orden escrita (si hubo)",
+        "Observaciones, responsable y fecha compromiso"
+      ],
+      "items": [
+        "Letrero colocado al frente de la obra, visible desde la vía pública, desde el inicio y hasta la terminación (art. 226)",
+        "Letrero de 1.50 m de largo por 1.00 m de alto, desplantado a 2.00 m de altura, material resistente a la intemperie, texto oscuro sobre fondo claro",
+        "El letrero dice: número de licencia, fecha de autorización, vigencia, ubicación de la obra, número de perito del director de obra y número oficial del inmueble",
+        "Licencia de construcción (copia) en la caseta y a la vista (art. 17 fr. VI; art. 319 fr. II inciso h)",
+        "Juego de planos autorizados con sello en obra, la última versión aprobada (art. 17 fr. VI)",
+        "Bitácora foliada y registrada ante la Dirección en obra, con las visitas del director de esta semana (mínimo 2, art. 17 fr. V y VII; formato 'Visita del DRO y nota de bitácora')",
+        "Memoria de cálculo y estudio de mecánica de suelos disponibles para exhibir si la autoridad los pide (art. 274)",
+        "Licencia vigente con más de 90 días por delante, o prórroga ya solicitada con firma del director y del propietario y folio de ingreso (art. 199)",
+        "Lo construido coincide con los planos autorizados; cualquier cambio de materiales o procedimiento constructivo tiene autorización escrita previa del director del proyecto y de la autoridad (arts. 230 y 238; art. 319 fr. II inciso f)",
+        "Si aumentó la superficie de construcción o bajaron cajones de estacionamiento por ajustes de trazo: visto bueno de la Dirección (art. 219)",
+        "Si la obra se suspendió: aviso a la autoridad con la licencia para anotarla (art. 200) y nota del director en bitácora (art. 17 fr. XII)",
+        "Si la suspensión pasa de 30 días: predio cerrado hacia la vía pública con barda o vanos cancelados, y medidas de seguridad del inmueble mantenidas (arts. 200 y 276)",
+        "Excavación y movimiento de tierras con su licencia o con la licencia de construcción en obra; el operador de la máquina tiene copia (arts. 255 y 256)",
+        "Carpeta del PEC de Protección Civil en obra (formato 'Carpeta del PEC para Protección Civil de Tijuana')",
+        "Si llega un inspector: se pide la orden escrita y la credencial, se le muestran licencia, planos y bitácora, y se anota la visita en bitácora con hora y nombre (art. 295)",
+        "Si el inspector suspendió: comparecencia programada dentro de los 3 días hábiles siguientes (art. 295 fr. VII) y multa, si la hay, pagada en 3 días hábiles (art. 319)",
+        "Al terminar: aviso de terminación conjunto de propietario, director y corresponsables dentro de 15 días hábiles con copia de licencia y planos (art. 207; formato 'Expediente de cierre y entrega de obra')"
+      ],
+      "como_usar": [
+        "El lunes, antes de la junta, recorre el acceso y la caseta con el formato abierto en el celular: letrero, licencia, planos y bitácora.",
+        "Toma una foto del letrero completo y compara los 6 datos contra la licencia; si falta uno o la vigencia ya cambió por prórroga, manda corregir la lona esta semana.",
+        "Captura en la calculadora '¿Te alcanza la licencia de construcción?' los días y el avance; anota en el formato los días que le quedan y, si salió en amarillo o rojo, la fecha en que ingresarás la prórroga.",
+        "Revisa con el residente si se hizo algún cambio al proyecto sin autorización escrita; si lo hay, detén ese frente y consíguela antes de seguir.",
+        "Exporta el CSV con la fecha en el nombre y guárdalo junto a la bitácora; si llega un inspector, llena su parte el mismo día y avisa al director de obra."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (P.O. 5-may-2015, última reforma P.O. 29-mar-2019): art. 199 vigencia de hasta 18 meses y prórroga firmada por director y propietario; art. 200 aviso de suspensión que pausa la vigencia; art. 207 aviso de terminación en 15 días hábiles; art. 226 letrero de obra; art. 319 suspensión, clausura y multa de 30 a 500 UMA",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "El Imparcial (29-ene-2026) – Administración Urbana vuelve a clausurar un condominio de 90 departamentos en Tijuana: según la DAU no contaba con la licencia de construcción correspondiente (una vecina afirma que operaba con licencia vencida) y tampoco tenía plan específico de obra",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/01/29/afecta-casas-construccion-irregular-de-condominio-en-tijuana/"
+        },
+        {
+          "titulo": "El Imparcial (10-abr-2026) – Operativo 'Obra Verificada': 6 de 8 obras revisadas infraccionadas en el primer trimestre; algunas seguían en regularización con la prórroga ya concluida",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/04/09/infraccionan-seis-de-ocho-obras-revisadas-en-tijuana-por-incumplimientos/"
+        },
+        {
+          "titulo": "Zeta Tijuana (1-feb-2026) – Burocracia y falta de personal frenan trámites en Administración Urbana: el director reconoce que no se cumple el plazo de las licencias de construcción; unos 4 mil trámites de edificación al año y 36 inspectores de campo",
+          "url": "https://zetatijuana.com/2026/02/burocracia-y-falta-de-personal-frenan-tramites-en-administracion-urbana-de-tijuana/"
         }
       ]
     }

@@ -1,6 +1,35 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-27",
+      "titulo": "Normatividad: que la licencia no se te venza a media obra — días de vigencia que quedan contra el ritmo real, cuándo meter la prórroga, y el letrero y los papeles que revisa el inspector en Tijuana",
+      "resumen": "En Tijuana la licencia de construcción vale hasta 18 meses (art. 199 del Reglamento de la Ley de Edificaciones) y, si no terminas, hay que pedir prórroga firmada por el director de obra y el propietario; el reglamento no dice con cuánta anticipación ni por cuánto tiempo la dan. Una licencia vencida, o no tener a la vista licencia, planos autorizados, bitácora y letrero, son causa de suspensión (art. 319), con multa de 30 a 500 UMA ($3,519 a $58,655 con la UMA 2026). En 2026 la Dirección de Administración Urbana reconoció que no cumple el plazo de las licencias (Zeta, 1-feb-2026) y volvió a clausurar un condominio de 90 departamentos sin licencia correspondiente (El Imparcial, 29-ene-2026). 1) '¿Te alcanza la licencia de construcción?' resta los días suspendidos con aviso (art. 200, no cuentan), compara los días que quedan con los que necesitas a tu ritmo real y te da la fecha para pedir la prórroga con colchón; también cuenta los 15 días hábiles del aviso de terminación (art. 207). Ejemplo: 420 días, 70 % de avance → quedan 128 días, necesitas 180: margen −82, pide la prórroga ya. 2) 'Letrero de obra y papeles que pide el inspector' es la revisión semanal de 10 minutos: letrero de 1.50 × 1.00 m a 2.00 m con los 6 datos del art. 226, licencia, planos, bitácora, cambios autorizados, suspensión, visita del inspector y aviso de terminación. Mejora: 'Visita del DRO y nota de bitácora' ahora revisa los datos del letrero y la vigencia de la licencia. El colchón de 30 días para la prórroga es una propuesta, no un plazo del reglamento; los derechos de la prórroga los fija la Ley de Ingresos 2027, que no pude consultar.",
+      "herramientas": [
+        "calc-vigencia-licencia",
+        "fmt-letrero-licencia-obra",
+        "fmt-bitacora-dro"
+      ],
+      "como_aplicarlo": "1) El lunes saca de cada licencia la fecha de autorización y la vigencia y captúralas con el avance físico en '¿Te alcanza la licencia de construcción?'. 2) Ese mismo día recorre el acceso con 'Letrero de obra y papeles que pide el inspector' y corrige letrero, planos o bitácora que falten antes del viernes. 3) Si el margen salió en amarillo o rojo, ingresa la prórroga esta semana con firma del director y del propietario y deja nota en bitácora; repite la revisión cada lunes y adopta el formato si en un mes no hubo observaciones de inspección.",
+      "fuentes": [
+        {
+          "titulo": "Reglamento de la Ley de Edificaciones para el Municipio de Tijuana (P.O. 5-may-2015, última reforma P.O. 29-mar-2019): art. 199 vigencia de hasta 18 meses y prórroga firmada por director y propietario; art. 200 aviso de suspensión que pausa la vigencia; art. 207 aviso de terminación en 15 días hábiles; art. 226 letrero de obra; art. 319 suspensión, clausura y multa de 30 a 500 UMA",
+          "url": "https://www.tijuana.gob.mx/normatividad/documentos/Reglamentos/40_20211126144942_wp.pdf"
+        },
+        {
+          "titulo": "Zeta Tijuana (1-feb-2026) – Burocracia y falta de personal frenan trámites en Administración Urbana: el director reconoce que no se cumple el plazo de las licencias de construcción; unos 4 mil trámites de edificación al año y 36 inspectores de campo",
+          "url": "https://zetatijuana.com/2026/02/burocracia-y-falta-de-personal-frenan-tramites-en-administracion-urbana-de-tijuana/"
+        },
+        {
+          "titulo": "El Imparcial (29-ene-2026) – Administración Urbana vuelve a clausurar un condominio de 90 departamentos en Tijuana: según la DAU no contaba con la licencia de construcción correspondiente (una vecina afirma que operaba con licencia vencida) y tampoco tenía plan específico de obra",
+          "url": "https://www.elimparcial.com/tij/tijuana/2026/01/29/afecta-casas-construccion-irregular-de-condominio-en-tijuana/"
+        },
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 = $117.31 diarios, vigente del 1-feb-2026 al 31-ene-2027 (la UMA 2027 se publica en enero)",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-26",
       "titulo": "Lean: que ninguna cuadrilla se quede parada esperando una respuesta — andon de obra con escalación a tiempo fijo y cuánto cuesta la espera en frente y en consultas al proyectista",
       "resumen": "La espera por una decisión es un desperdicio que casi nunca se anota: el cabo no sabe a quién preguntar, el residente está en otra junta o la consulta al proyectista lleva una semana abierta. El Lean Construction Institute pide que cualquiera pueda declarar una falla en cuanto la ve y que, si no se resuelve rápido, se pongan acciones provisionales para limitar el desperdicio; su artículo de enero de 2026 sobre cuellos de botella pone como ejemplo justo al estructurista que debe aprobar todas las consultas. 1) 'Cuadrillas esperando respuesta' convierte esa espera en horas-hombre y pesos. Ejemplo: 12 paros por semana de 3 h con 4 trabajadores = 72 HH ($6,840/semana a $95/h ilustrativo); con respuesta en 30 min ahorras $114,000 en 20 semanas. 40 consultas al proyectista con 9.7 días de respuesta (cifra publicada por Autodesk) y 25 % que paran un frente cuestan $116,400; con respuesta pactada a 3 días recuperas $80,400. 2) 'Andon de obra y matriz de escalación' fija 4 niveles (cabo 15 min, residente 1 h, superintendente 4 h, proyectista con plazo en bitácora) y el problema sube solo al vencer el tiempo; seguridad salta niveles. Mejora: la 'Junta diaria de arranque' ahora revisa los andon abiertos y que ninguno se quede sin subir de nivel. Los tiempos de escalación son una propuesta para ajustar a cada obra; las referencias de consultas (9.9 por USD 1 millón, 9.7 días, ~8 h de oficina por consulta) son de EE. UU. y sirven solo mientras juntas tus propios datos.",
