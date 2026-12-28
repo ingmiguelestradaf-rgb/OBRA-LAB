@@ -1,6 +1,49 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-28",
+      "titulo": "Avance y programa: saber a media mañana si la cuadrilla va a sacar la meta de hoy (control de intervalo corto) y repartir cada mes de quién es cada día de atraso (ventanas con demoras concurrentes)",
+      "resumen": "Dos huecos del control de avance: el atraso diario se descubre hasta el corte semanal, y los días de atraso se discuten hasta el final de la obra. McKinsey (6-oct-2026) recomienda planear y vigilar con ritmos de producción reales y avance diario por oficio, porque cerca de 80 % de los programas que revisaron tenían supuestos demasiado optimistas. 1) 'Control de intervalo corto' compara lo avanzado a cada corte de 2 horas contra la meta del día, pronostica el cierre y dice qué ritmo necesita el resto de la jornada. Ejemplo: 96 m² de cimbra en 8 h, a las 4 h van 40 → 83 %, rojo; cierran en 80 m² y el resto del día necesita 1.4 veces su ritmo. 2) 'Tablero de control de intervalo corto' es la hoja del frente con los 3 cortes, la causa y la acción tomada en el momento. 3) 'Reparto de demoras por ventanas mensuales' aplica la regla del Protocolo SCL y de AACE 29R-03 (cliente = plazo y pago; concurrente y neutral = plazo sin pago; propio = pena) y la del art. 87 del Reglamento de la LOPSRM. Ejemplo: 27 días de atraso → prórroga sostenible 19, 8 días con pena ($48,000 contra $162,000) y $95,000 de indirectos reclamables. Mejoras: 'Registro diario de demoras' cierra cada mes con el reparto por ventanas, y la 'Junta semanal de producción' revisa los días con meta cumplida. La regla de concurrencia es práctica internacional, no ley mexicana: si tu contrato dice otra cosa, manda el contrato. La fuente de intervalo corto de EC&M es de 2009 y del proveedor del método; Autodesk no publica el precio de Workplan.",
+      "herramientas": [
+        "calc-control-intervalo-corto",
+        "fmt-control-intervalo-corto",
+        "calc-ventanas-demoras",
+        "fmt-registro-demoras",
+        "fmt-junta-produccion-semanal"
+      ],
+      "como_aplicarlo": "1) Esta semana elige un frente repetitivo (cimbra de losa, block o habilitado) y en la junta de arranque deja la meta del día en unidades con el 'Tablero de control de intervalo corto'. 2) Haz los 3 cortes diarios y captúralos en 'Control de intervalo corto'; actúa en menos de 30 minutos en cada rojo y compara en 2 semanas los días con meta cumplida. 3) Con la actualización del programa de fin de mes (o la de cierre de diciembre) reparte los días de atraso en 'Reparto de demoras por ventanas' y, si la prórroga sostenible es mayor que cero, prepara el TIA y la solicitud antes de que termine enero.",
+      "fuentes": [
+        {
+          "titulo": "McKinsey & Company (6-oct-2026) – Using production rates to excel at executing construction projects: planear con ritmos de producción reales (m³ de concreto por día, soldaduras por semana) en vez de solo valor ganado; avance diario por oficio y cuadrillas de refuerzo en los frentes que se quedan; cerca de 80 % de los programas revisados tenían supuestos demasiado optimistas",
+          "url": "https://www.mckinsey.com/capabilities/operations/our-insights/using-production-rates-to-excel-at-executing-construction-projects"
+        },
+        {
+          "titulo": "EC&M (1-feb-2009, MCA Inc., autores del método) – The Secret to Short-Interval Scheduling: programa de tareas del cabo para los siguientes 3 días, revisado por el residente contra el programa general; los obstáculos se registran, se ordenan y se grafican. Fuente antigua y del proveedor del método: úsala como base del concepto, no como resultado medido",
+          "url": "https://www.ecmweb.com/contractor/secret-short-interval-scheduling"
+        },
+        {
+          "titulo": "Autodesk (9-mar-2026, act. 24-mar-2026) – Turning Schedules into Action: Workplan en Forma Build (antes Autodesk Build) para el plan táctico: el cabo fija cuadrilla y compromiso, registra bloqueos y causas, PPC semana a semana y actualización desde el celular. Precio y disponibilidad no publicados en la nota",
+          "url": "https://www.autodesk.com/blogs/construction/turning-schedules-into-action-a-practical-guide-to-workplan/"
+        },
+        {
+          "titulo": "Ankura / SCL International (5-nov-2025, act. 16-mar-2026) – Harmonizing SCL DD2 and AACE 29R-03: el análisis por ventanas (time slice) se hace normalmente en intervalos mensuales con actualizaciones del programa hechas en su momento; la demora concurrente verdadera es poco frecuente",
+          "url": "https://ankura.com/insights/harmonizing-scl-dd2-and-aace-29r-03-complementary-frameworks-for-forensic-delay-analysis-in-international-arbitration"
+        },
+        {
+          "titulo": "Exponent (17-oct-2025, act. 8-ene-2026) – Managing concurrent construction delays: el análisis por ventanas compara avance real contra programado en intervalos (ej. mensuales); la demora concurrente normalmente da plazo al contratista pero no pago; una demora que no toca la ruta crítica puede no ser concurrente",
+          "url": "https://www.exponent.com/article/managing-concurrent-construction-delays-post-pandemic-world"
+        },
+        {
+          "titulo": "FTI Consulting (13-abr-2026) – Concurrency and competing causes: con demora concurrente el Protocolo SCL da la prórroga completa por la demora del cliente sin pena por ese periodo ('concurrency grants time, but not money'); el contratista generalmente no recupera indirectos de esos días salvo costos causados solo por el cliente",
+          "url": "https://www.fticonsulting.com/insights/articles/concurrency-competing-causes-untangling-responsibility-construction-delay"
+        },
+        {
+          "titulo": "Reglamento de la LOPSRM art. 87 – Las penas proceden solo por causas imputables al contratista y no aplican en caso fortuito o fuerza mayor acreditados",
+          "url": "https://mley.mx/Reg_LOPSRM/articulo/87/"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-27",
       "titulo": "Normatividad: que la licencia no se te venza a media obra — días de vigencia que quedan contra el ritmo real, cuándo meter la prórroga, y el letrero y los papeles que revisa el inspector en Tijuana",
       "resumen": "En Tijuana la licencia de construcción vale hasta 18 meses (art. 199 del Reglamento de la Ley de Edificaciones) y, si no terminas, hay que pedir prórroga firmada por el director de obra y el propietario; el reglamento no dice con cuánta anticipación ni por cuánto tiempo la dan. Una licencia vencida, o no tener a la vista licencia, planos autorizados, bitácora y letrero, son causa de suspensión (art. 319), con multa de 30 a 500 UMA ($3,519 a $58,655 con la UMA 2026). En 2026 la Dirección de Administración Urbana reconoció que no cumple el plazo de las licencias (Zeta, 1-feb-2026) y volvió a clausurar un condominio de 90 departamentos sin licencia correspondiente (El Imparcial, 29-ene-2026). 1) '¿Te alcanza la licencia de construcción?' resta los días suspendidos con aviso (art. 200, no cuentan), compara los días que quedan con los que necesitas a tu ritmo real y te da la fecha para pedir la prórroga con colchón; también cuenta los 15 días hábiles del aviso de terminación (art. 207). Ejemplo: 420 días, 70 % de avance → quedan 128 días, necesitas 180: margen −82, pide la prórroga ya. 2) 'Letrero de obra y papeles que pide el inspector' es la revisión semanal de 10 minutos: letrero de 1.50 × 1.00 m a 2.00 m con los 6 datos del art. 226, licencia, planos, bitácora, cambios autorizados, suspensión, visita del inspector y aviso de terminación. Mejora: 'Visita del DRO y nota de bitácora' ahora revisa los datos del letrero y la vigencia de la licencia. El colchón de 30 días para la prórroga es una propuesta, no un plazo del reglamento; los derechos de la prórroga los fija la Ley de Ingresos 2027, que no pude consultar.",

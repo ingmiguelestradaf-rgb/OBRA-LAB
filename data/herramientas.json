@@ -12641,7 +12641,8 @@
         "Las actividades en rojo (ritmo real < 90 % del requerido) tienen contramedida concreta con responsable y fecha",
         "Se revisó el estado del colchón del programa y la zona (verde, amarilla o roja) quedó anotada",
         "Si la zona es roja, el plan de recuperación se presentó y se asentó en bitácora",
-        "Los acuerdos se enviaron por escrito a los asistentes el mismo día"
+        "Los acuerdos se enviaron por escrito a los asistentes el mismo día",
+        "Se revisó el % de días con meta cumplida de cada cuadrilla en el 'Tablero de control de intervalo corto' y sus causas repetidas"
       ],
       "como_usar": [
         "Fija un día y hora (el LCI sugiere viernes por la tarde) y antes de la junta corre el 'Corte semanal de avance físico', la calculadora 'Ritmo requerido contra ritmo real' para las actividades críticas y 'Consumo del colchón del programa'.",
@@ -14362,13 +14363,15 @@
         "Se anotó la mitigación aplicada antes de pedir días",
         "Los eventos que tocan ruta crítica se pasaron al formato TIA en menos de 10 días",
         "El registro de la semana se mostró al cliente en la junta semanal y quedó en la minuta",
-        "Se guardó la actualización del programa de esa semana junto con el registro"
+        "Se guardó la actualización del programa de esa semana junto con el registro",
+        "Al cierre de cada mes los días de la ventana se repartieron (cliente, propio, concurrente, neutral) en 'Reparto de demoras por ventanas'"
       ],
       "como_usar": [
         "Imprime o abre el formato en el celular del residente; cada evento que detenga o frene un frente se registra ese mismo día con folio DEM, causa, imputable a quién y actividades del programa afectadas.",
         "Asiéntalo en bitácora y manda el aviso escrito (oficio, correo o RFI); anota los dos números en el registro y toma fotos con fecha y GPS ('Evidencia fotográfica').",
         "En la junta semanal de producción del viernes revisa los eventos abiertos con el cliente, cierra los que terminaron y marca cuáles tocan la ruta crítica.",
         "Los que mueven la fecha de término pásalos al 'Análisis de impacto en el programa (TIA)'; los que caben en la holgura se archivan con esa nota. Si hay demora propia en el mismo periodo, declárala: normalmente da plazo pero no pago.",
+        "Cada mes, con la actualización del programa, reparte los días que se movió la fecha de término en 'Reparto de demoras por ventanas mensuales': así sabes cuánta prórroga sostienes y cuántos días te pueden cobrar antes de que termine la obra.",
         "Indicador PDCA: % de eventos registrados el mismo día (meta 90 %) y % de días de prórroga solicitados que el cliente reconoce; compáralo con el trimestre anterior."
       ],
       "fuentes": [
@@ -20120,6 +20123,412 @@
         {
           "titulo": "Oracle Primavera Analytics, Reference Guide v25 (publicado 2-dic-2025) – Milestone Trend Analysis: gráfica para pronosticar la fecha de término de los hitos con base en los pronósticos anteriores (x = fecha de reporte, y = fecha de término del hito)",
           "url": "https://docs.oracle.com/cd/G19667_01/English/user/analytics_ref/83916.htm"
+        }
+      ]
+    },
+    {
+      "id": "calc-control-intervalo-corto",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Control de intervalo corto: ¿la cuadrilla va a sacar la meta de HOY? Avance cada 2 horas contra la meta, pronóstico al cierre de la jornada, ritmo que necesita lo que queda del día y horas que faltarían",
+      "resumen": "El corte semanal te avisa del atraso cuando ya se perdieron cinco días. El control de intervalo corto parte la meta del día en bloques de 2 horas (o la hora del almuerzo y la de la tarde) y compara a media mañana lo que lleva la cuadrilla contra lo que debía llevar. Si a las 11:00 va en 83 %, todavía hay tiempo de mover gente, pedir el material o quitar el obstáculo antes de que termine el día. Capturas la meta del día en unidades (m² de cimbra, m² de block, kg de acero habilitado, m de tubería), las horas de la jornada, las horas que van y lo avanzado medido; te da el % de cumplimiento a esta hora, el pronóstico al cierre si sigue el mismo ritmo, el ritmo por hora que necesita el resto del día y cuántas horas de la cuadrilla (y cuánto dinero) faltarían para cerrar la meta.",
+      "agregada": "2026-12-28",
+      "entradas": [
+        {
+          "id": "meta",
+          "label": "Meta del día de la cuadrilla en unidades (la que sale del plan semanal o del 'Ritmo requerido')",
+          "unidad": "m², m³, kg o pzas",
+          "valor": 96
+        },
+        {
+          "id": "jornada",
+          "label": "Horas efectivas de la jornada (sin comida; con la semana de 46 h de 2027 en 6 días ≈ 7.7 h)",
+          "unidad": "h",
+          "valor": 8
+        },
+        {
+          "id": "horas",
+          "label": "Horas trabajadas hasta este corte (ej. 2 bloques de 2 h = 4)",
+          "unidad": "h",
+          "valor": 4
+        },
+        {
+          "id": "real",
+          "label": "Avance real medido en obra hasta este corte (no el que dice el cabo de memoria)",
+          "unidad": "m², m³, kg o pzas",
+          "valor": 40
+        },
+        {
+          "id": "gente",
+          "label": "Trabajadores en la cuadrilla",
+          "unidad": "personas",
+          "valor": 6
+        },
+        {
+          "id": "costo_hh",
+          "label": "Costo de la hora-hombre con salario real (de 'Factor de salario real')",
+          "unidad": "$/h",
+          "valor": 95
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Lo que debía llevar a esta hora (meta proporcional)",
+          "formula": "jornada>0?meta*horas/jornada:0",
+          "unidad": "unidades",
+          "decimales": 1
+        },
+        {
+          "label": "Diferencia contra la meta a esta hora (− = atrás)",
+          "formula": "real-(jornada>0?meta*horas/jornada:0)",
+          "unidad": "unidades",
+          "decimales": 1
+        },
+        {
+          "label": "Cumplimiento a esta hora (verde ≥ 95 % · amarillo 85–95 % · rojo < 85 %: actuar ya)",
+          "formula": "meta>0&&horas>0&&jornada>0?100*real/(meta*horas/jornada):0",
+          "unidad": "%",
+          "decimales": 0,
+          "destacar": true,
+          "semaforo": [
+            95,
+            85
+          ]
+        },
+        {
+          "label": "Ritmo real de la cuadrilla",
+          "formula": "horas>0?real/horas:0",
+          "unidad": "unid/h",
+          "decimales": 1
+        },
+        {
+          "label": "Pronóstico al cierre de la jornada si sigue el mismo ritmo",
+          "formula": "horas>0?real/horas*jornada:0",
+          "unidad": "unidades",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Faltante al cierre contra la meta (0 = la saca)",
+          "formula": "Math.max(0,meta-(horas>0?real/horas*jornada:0))",
+          "unidad": "unidades",
+          "decimales": 0
+        },
+        {
+          "label": "Ritmo que necesita lo que queda del día para cerrar la meta",
+          "formula": "jornada-horas>0?Math.max(0,meta-real)/(jornada-horas):0",
+          "unidad": "unid/h",
+          "decimales": 1
+        },
+        {
+          "label": "Veces el ritmo real que necesita el resto del día (más de 1.2 = no sale sin ayuda: mueve gente o quita el obstáculo)",
+          "formula": "horas>0&&real>0&&jornada-horas>0?(Math.max(0,meta-real)/(jornada-horas))/(real/horas):0",
+          "unidad": "×",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Horas extra de toda la cuadrilla para cerrar el faltante al ritmo real",
+          "formula": "horas>0&&real>0?Math.max(0,meta-real/horas*jornada)/(real/horas):0",
+          "unidad": "h",
+          "decimales": 1
+        },
+        {
+          "label": "Costo del faltante en horas-hombre a tarifa normal (el tiempo extra cuesta el doble o el triple)",
+          "formula": "horas>0&&real>0?Math.max(0,meta-real/horas*jornada)/(real/horas)*gente*costo_hh:0",
+          "unidad": "$",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Desde la junta de arranque deja escrita la meta del día de cada cuadrilla en unidades medibles (no en %) y quién la mide; usa el 'Tablero de control de intervalo corto' del frente.",
+        "Fija 3 cortes en la jornada: a las 2 h, antes de la comida y a 2 h del cierre. En cada corte mide lo avanzado (cinta, conteo de piezas, m² marcados en el plano) y captúralo aquí con las horas que van.",
+        "Ejemplo: meta 96 m² de cimbra de losa en 8 h; a las 4 h van 40 m². Debían llevar 48: cumplimiento 83 %, rojo. A ese ritmo (10 m²/h) cierran en 80 m², faltan 16. El resto del día necesita 14 m²/h, 1.4 veces su ritmo: no sale solo. Faltarían 1.6 h de toda la cuadrilla, unos $912 de horas-hombre a tarifa normal.",
+        "Si sale amarillo o rojo, pregunta en el frente qué lo frena (material, herramienta, instrucción, frente ocupado, equipo) y decide en ese momento: mover un ayudante, pedir el material, quitar al otro oficio o bajar la meta y avisar. Anota la causa en el tablero; al final de la semana pásala al 'Pareto de causas de no cumplimiento'.",
+        "No uses el semáforo para regañar: si la meta no salió por algo que la cuadrilla no controla, la causa es del plan. Lo que se mide es qué tan rápido se reaccionó.",
+        "PDCA de 2 semanas en un frente: compara el % de días con meta cumplida y el ritmo diario contra las 2 semanas anteriores sin cortes. Adóptalo si el ritmo sube 10 % o más o si los días con meta cumplida pasan de la mitad a 3 de cada 4."
+      ],
+      "fuentes": [
+        {
+          "titulo": "McKinsey & Company (6-oct-2026) – Using production rates to excel at executing construction projects: planear con ritmos de producción reales (m³ de concreto por día, soldaduras por semana) en vez de solo valor ganado; avance diario por oficio y cuadrillas de refuerzo en los frentes que se quedan; cerca de 80 % de los programas revisados tenían supuestos demasiado optimistas",
+          "url": "https://www.mckinsey.com/capabilities/operations/our-insights/using-production-rates-to-excel-at-executing-construction-projects"
+        },
+        {
+          "titulo": "EC&M (1-feb-2009, MCA Inc., autores del método) – The Secret to Short-Interval Scheduling: programa de tareas del cabo para los siguientes 3 días, revisado por el residente contra el programa general; los obstáculos se registran, se ordenan y se grafican. Fuente antigua y del proveedor del método: úsala como base del concepto, no como resultado medido",
+          "url": "https://www.ecmweb.com/contractor/secret-short-interval-scheduling"
+        },
+        {
+          "titulo": "Autodesk (9-mar-2026, act. 24-mar-2026) – Turning Schedules into Action: Workplan en Forma Build (antes Autodesk Build) para el plan táctico: el cabo fija cuadrilla y compromiso, registra bloqueos y causas, PPC semana a semana y actualización desde el celular. Precio y disponibilidad no publicados en la nota",
+          "url": "https://www.autodesk.com/blogs/construction/turning-schedules-into-action-a-practical-guide-to-workplan/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-control-intervalo-corto",
+      "tipo": "formato",
+      "categoria": "Control de avance",
+      "titulo": "Tablero de control de intervalo corto por frente: meta del día, avance medido cada 2 horas, causa del desfase y acción tomada en el momento",
+      "resumen": "Hoja de una página (o pizarrón en el frente) para que el cabo y el residente revisen 3 veces al día si la cuadrilla va a sacar su meta. Cada corte se anota con la hora, lo que debía llevar, lo que lleva medido, el color (verde, amarillo, rojo), la causa si va atrás y la acción que se tomó ahí mismo. Al final del día queda la cantidad real que alimenta el corte semanal y la junta de producción, y la lista de causas que va al Pareto.",
+      "agregada": "2026-12-28",
+      "campos": [
+        "Obra",
+        "Fecha",
+        "Frente / nivel / zona",
+        "Actividad y unidad de medida (m², m³, kg, piezas, m)",
+        "Cuadrilla (cabo) y número de trabajadores",
+        "Meta del día en unidades (del plan semanal)",
+        "Horas efectivas de la jornada y hora de inicio",
+        "Corte 1 – hora, debía llevar, lleva medido, % y color",
+        "Corte 2 (antes de la comida) – hora, debía llevar, lleva medido, % y color",
+        "Corte 3 (2 h antes del cierre) – hora, debía llevar, lleva medido, % y color",
+        "Causa del desfase en cada corte: material, herramienta o equipo, instrucción o plano, frente ocupado por otro oficio, clima, gente faltante, retrabajo, otra",
+        "Acción tomada en el momento, quién y a qué hora",
+        "Avance real al cierre del día y % de la meta",
+        "Midió (cabo) / Revisó (residente)"
+      ],
+      "items": [
+        "La meta del día está escrita en unidades medibles antes de empezar, no en % ni 'lo que se pueda'",
+        "La meta no supera el ritmo real demostrado por la cuadrilla, salvo que se agregó gente u horas y quedó anotado",
+        "El avance de cada corte se midió en obra (cinta, conteo, plano marcado), no se preguntó de memoria",
+        "Se hicieron los 3 cortes a la hora fijada",
+        "Cada corte en amarillo o rojo tiene causa anotada",
+        "Cada corte en rojo tiene una acción tomada en menos de 30 minutos con responsable",
+        "Cuando la causa fue de otro oficio, del material o del plano, se avisó al residente en el momento",
+        "La cantidad real al cierre se pasó al corte semanal de avance",
+        "Las causas del día se capturaron para el Pareto de causas de no cumplimiento",
+        "El tablero quedó a la vista de la cuadrilla en el frente"
+      ],
+      "como_usar": [
+        "En la junta de arranque escribe para cada cuadrilla la actividad, la unidad y la meta del día; ponle hora a los 3 cortes (ej. 9:00, 12:00 y 15:00 en una jornada de 7:00 a 17:00).",
+        "En cada corte el cabo mide lo avanzado y lo anota; el residente lo captura en la calculadora 'Control de intervalo corto' para saber el pronóstico al cierre y el ritmo que necesita lo que queda del día.",
+        "Si va en amarillo o rojo, anota la causa y la acción que se tomó ahí mismo (mover gente, pedir material, liberar frente, bajar la meta y avisar).",
+        "Al cierre anota el avance real y pásalo al 'Corte semanal de avance físico'; el viernes, en la 'Junta semanal de producción', revisa cuántos días se cumplió la meta y las causas repetidas.",
+        "Indicador: % de días con meta cumplida por cuadrilla y minutos entre el corte en rojo y la acción; mídelo 2 semanas antes y 2 semanas después de usar el tablero."
+      ],
+      "fuentes": [
+        {
+          "titulo": "McKinsey & Company (6-oct-2026) – Using production rates to excel at executing construction projects: planear con ritmos de producción reales (m³ de concreto por día, soldaduras por semana) en vez de solo valor ganado; avance diario por oficio y cuadrillas de refuerzo en los frentes que se quedan; cerca de 80 % de los programas revisados tenían supuestos demasiado optimistas",
+          "url": "https://www.mckinsey.com/capabilities/operations/our-insights/using-production-rates-to-excel-at-executing-construction-projects"
+        },
+        {
+          "titulo": "EC&M (1-feb-2009, MCA Inc., autores del método) – The Secret to Short-Interval Scheduling: programa de tareas del cabo para los siguientes 3 días, revisado por el residente contra el programa general; los obstáculos se registran, se ordenan y se grafican. Fuente antigua y del proveedor del método: úsala como base del concepto, no como resultado medido",
+          "url": "https://www.ecmweb.com/contractor/secret-short-interval-scheduling"
+        },
+        {
+          "titulo": "Autodesk (9-mar-2026, act. 24-mar-2026) – Turning Schedules into Action: Workplan en Forma Build (antes Autodesk Build) para el plan táctico: el cabo fija cuadrilla y compromiso, registra bloqueos y causas, PPC semana a semana y actualización desde el celular. Precio y disponibilidad no publicados en la nota",
+          "url": "https://www.autodesk.com/blogs/construction/turning-schedules-into-action-a-practical-guide-to-workplan/"
+        }
+      ]
+    },
+    {
+      "id": "calc-ventanas-demoras",
+      "tipo": "calculadora",
+      "categoria": "Control de avance",
+      "titulo": "Reparto de demoras por ventanas mensuales: cuántos días de atraso son del cliente, tuyos, de nadie (lluvia extraordinaria, fuerza mayor) o concurrentes, cuánta prórroga justificas, cuántos días te pueden cobrar con penas y cuántos indirectos puedes reclamar",
+      "resumen": "Al final de la obra (o antes de negociar una prórroga) el cliente y tú van a discutir de quién es cada día de atraso. El análisis por ventanas lo ordena: en cada mes (ventana) se compara la actualización del programa contra la anterior, se ve cuántos días se movió la fecha de término y se reparte ese movimiento según qué evento estaba en la ruta crítica. Con los días de 3 ventanas, la calculadora aplica la regla que siguen el Protocolo SCL, la práctica AACE 29R-03 y el art. 87 del Reglamento de la LOPSRM: días del cliente = plazo y pago de indirectos; días neutrales = plazo sin pago; días concurrentes (tu atraso y el del cliente al mismo tiempo en la ruta crítica) = plazo sin pago; días tuyos = sin plazo y con pena. Te da la prórroga que puedes sostener, los indirectos reclamables, las penas con y sin prórroga reconocida y qué parte del atraso es tuya. No sustituye el contrato: si tu contrato dice otra cosa sobre concurrencia, manda el contrato.",
+      "agregada": "2026-12-28",
+      "entradas": [
+        {
+          "id": "c1",
+          "label": "Ventana 1 – días de atraso en ruta crítica causados solo por el cliente (planos, RFI, cambios, pagos, suministros del cliente)",
+          "unidad": "días",
+          "valor": 6
+        },
+        {
+          "id": "p1",
+          "label": "Ventana 1 – días en ruta crítica causados solo por ti o tus subcontratistas",
+          "unidad": "días",
+          "valor": 2
+        },
+        {
+          "id": "k1",
+          "label": "Ventana 1 – días concurrentes (atraso del cliente y tuyo al mismo tiempo, cada uno movía la fecha de término por sí solo)",
+          "unidad": "días",
+          "valor": 3
+        },
+        {
+          "id": "n1",
+          "label": "Ventana 1 – días neutrales (lluvia fuera de lo normal, fuerza mayor, autoridad sin culpa de nadie)",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "c2",
+          "label": "Ventana 2 – días solo del cliente",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "p2",
+          "label": "Ventana 2 – días solo tuyos",
+          "unidad": "días",
+          "valor": 5
+        },
+        {
+          "id": "k2",
+          "label": "Ventana 2 – días concurrentes",
+          "unidad": "días",
+          "valor": 2
+        },
+        {
+          "id": "n2",
+          "label": "Ventana 2 – días neutrales",
+          "unidad": "días",
+          "valor": 4
+        },
+        {
+          "id": "c3",
+          "label": "Ventana 3 – días solo del cliente",
+          "unidad": "días",
+          "valor": 4
+        },
+        {
+          "id": "p3",
+          "label": "Ventana 3 – días solo tuyos",
+          "unidad": "días",
+          "valor": 1
+        },
+        {
+          "id": "k3",
+          "label": "Ventana 3 – días concurrentes",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "n3",
+          "label": "Ventana 3 – días neutrales",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "rec",
+          "label": "Días que recuperaste con tu propia aceleración en las 3 ventanas (se restan primero de tus días)",
+          "unidad": "días",
+          "valor": 0
+        },
+        {
+          "id": "ind",
+          "label": "Indirectos de campo por día natural (de 'Indirectos de campo')",
+          "unidad": "$/día",
+          "valor": 9500
+        },
+        {
+          "id": "pena",
+          "label": "Pena por día de atraso imputable (de tu contrato o de 'Penas convencionales')",
+          "unidad": "$/día",
+          "valor": 6000
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Atraso total de la fecha de término en las 3 ventanas",
+          "formula": "Math.max(0,c1+p1+k1+n1+c2+p2+k2+n2+c3+p3+k3+n3-rec)",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Prórroga que puedes sostener (cliente + concurrentes + neutrales)",
+          "formula": "c1+c2+c3+k1+k2+k3+n1+n2+n3",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "De esa prórroga, días con pago de indirectos (solo los del cliente)",
+          "formula": "c1+c2+c3",
+          "unidad": "días",
+          "decimales": 0
+        },
+        {
+          "label": "Indirectos que puedes reclamar al cliente",
+          "formula": "(c1+c2+c3)*ind",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Días sin prórroga que son tuyos (penas posibles)",
+          "formula": "Math.max(0,p1+p2+p3-rec)",
+          "unidad": "días",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Penas si el cliente reconoce la prórroga",
+          "formula": "Math.max(0,p1+p2+p3-rec)*pena",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Penas si NO reconoce ninguna prórroga (todo el atraso contra ti)",
+          "formula": "Math.max(0,c1+p1+k1+n1+c2+p2+k2+n2+c3+p3+k3+n3-rec)*pena",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Lo que vale tener el análisis documentado (penas evitadas + indirectos reclamables)",
+          "formula": "(Math.max(0,c1+p1+k1+n1+c2+p2+k2+n2+c3+p3+k3+n3-rec)-Math.max(0,p1+p2+p3-rec))*pena+(c1+c2+c3)*ind",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Indirectos que absorbes tú (días concurrentes, neutrales y propios)",
+          "formula": "(k1+k2+k3+n1+n2+n3+Math.max(0,p1+p2+p3-rec))*ind",
+          "unidad": "$",
+          "decimales": 0
+        },
+        {
+          "label": "Parte del atraso que es tuya (días con pena ÷ atraso total)",
+          "formula": "(function(){var t=Math.max(0,c1+p1+k1+n1+c2+p2+k2+n2+c3+p3+k3+n3-rec);return t>0?100*Math.max(0,p1+p2+p3-rec)/t:0})()",
+          "unidad": "%",
+          "decimales": 0
+        },
+        {
+          "label": "Semáforo: 100 − % tuyo (verde ≥ 75 · amarillo 50–75 · rojo < 50)",
+          "formula": "(function(){var t=Math.max(0,c1+p1+k1+n1+c2+p2+k2+n2+c3+p3+k3+n3-rec);return t>0?100-100*Math.max(0,p1+p2+p3-rec)/t:100})()",
+          "unidad": "",
+          "decimales": 0,
+          "semaforo": [
+            75,
+            50
+          ]
+        },
+        {
+          "label": "Días concurrentes en las 3 ventanas (revísalos uno por uno: la concurrencia verdadera es poco frecuente y es lo primero que se discute)",
+          "formula": "k1+k2+k3",
+          "unidad": "días",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Define las ventanas: cada mes, entre dos actualizaciones del programa ('Actualización del programa en la fecha de corte'). Si no actualizaste cada mes, usa los cortes que tengas, pero solo con programas guardados en su fecha; uno rehecho al final no sirve como prueba.",
+        "En cada ventana mira cuántos días se movió la fecha de término y, con el 'Registro diario de demoras' y las notas de bitácora, qué evento estaba en la ruta crítica en esos días. Reparte cada día una sola vez: solo cliente, solo tuyo, concurrente (los dos en la ruta crítica al mismo tiempo, cada uno movía la fecha por sí solo) o neutral (lluvia por encima de lo normal del mes, fuerza mayor).",
+        "Captura los días y tus indirectos y pena por día. Ejemplo: ventana 1 con 6 del cliente, 2 tuyos y 3 concurrentes; ventana 2 con 5 tuyos, 2 concurrentes y 4 de lluvia extraordinaria; ventana 3 con 4 del cliente y 1 tuyo. Atraso 27 días: prórroga sostenible 19 (10 del cliente con pago, 5 concurrentes y 4 neutrales sin pago), 8 días tuyos con pena = $48,000 contra $162,000 si no te reconocen nada; indirectos reclamables $95,000. El análisis documentado vale $209,000.",
+        "Antes de presentar, quita lo que no se sostiene: un evento del cliente que no tocó la ruta crítica (había holgura) no da días; un día tuyo que no movió la fecha tampoco cuenta. Declara con honestidad los días tuyos: un análisis que no reconoce ninguno pierde credibilidad.",
+        "Presenta la solicitud de prórroga con el 'Análisis de impacto en el programa (TIA)' de cada evento del cliente, las actualizaciones de cada ventana y esta tabla; pide que quede en convenio y en bitácora. En obra pública revisa también 'Penas convencionales y retenciones'.",
+        "PDCA: haz el reparto cada mes, no solo al final. Mide cuántos días de prórroga pediste contra cuántos reconoció el cliente; si reconoce menos de la mitad, revisa qué evidencia faltó (avisos tardíos, programas no guardados, eventos sin fotos)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Ankura / SCL International (5-nov-2025, act. 16-mar-2026) – Harmonizing SCL DD2 and AACE 29R-03: el análisis por ventanas (time slice) se hace normalmente en intervalos mensuales con actualizaciones del programa hechas en su momento; la demora concurrente verdadera es poco frecuente",
+          "url": "https://ankura.com/insights/harmonizing-scl-dd2-and-aace-29r-03-complementary-frameworks-for-forensic-delay-analysis-in-international-arbitration"
+        },
+        {
+          "titulo": "Exponent (17-oct-2025, act. 8-ene-2026) – Managing concurrent construction delays: el análisis por ventanas compara avance real contra programado en intervalos (ej. mensuales); la demora concurrente normalmente da plazo al contratista pero no pago; una demora que no toca la ruta crítica puede no ser concurrente",
+          "url": "https://www.exponent.com/article/managing-concurrent-construction-delays-post-pandemic-world"
+        },
+        {
+          "titulo": "FTI Consulting (13-abr-2026) – Concurrency and competing causes: con demora concurrente el Protocolo SCL da la prórroga completa por la demora del cliente sin pena por ese periodo ('concurrency grants time, but not money'); el contratista generalmente no recupera indirectos de esos días salvo costos causados solo por el cliente",
+          "url": "https://www.fticonsulting.com/insights/articles/concurrency-competing-causes-untangling-responsibility-construction-delay"
+        },
+        {
+          "titulo": "Navigant / Mosaic Projects (2014) – Concurrent Delays: en periodos de demora concurrente el contratista tiene derecho a prórroga no compensable; los tribunales de EUA solo reparten responsabilidad cuando la ruta crítica permite separarla con claridad (AACE RP 29R-03)",
+          "url": "https://mail.mosaicprojects.com.au/PDF_Papers/P011_Concurrent_Delays-3.pdf"
+        },
+        {
+          "titulo": "Reglamento de la LOPSRM art. 87 – Las penas proceden solo por causas imputables al contratista y no aplican en caso fortuito o fuerza mayor acreditados",
+          "url": "https://mley.mx/Reg_LOPSRM/articulo/87/"
         }
       ]
     },
