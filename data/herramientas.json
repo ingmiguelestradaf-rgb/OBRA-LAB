@@ -1688,11 +1688,12 @@
         "Recubrimientos medidos (mínimo 5 puntos por elemento) y la medida más baja igual o mayor al mínimo aceptable de la calculadora 'Recubrimiento de la varilla'; separadores de concreto o plástico, sin piedras ni block; formato 'Revisión de recubrimientos' firmado",
         "Instalaciones eléctricas, hidráulicas y pasos de ductos colocados",
         "Juntas de colado definidas y tratadas",
-        "Bomba, vibradores y personal confirmados",
+        "Bomba, vibradores y personal confirmados: número de vibradores (con respaldo), diámetro de aguja, separación entre inserciones y altura de capas calculados con 'Vibrado del colado' para el ritmo de la bomba",
         "Laboratorio confirmado para revenimiento y cilindros",
         "Pronóstico de clima revisado y tasa de evaporación calculada a la hora del colado (calculadora de evaporación); si sale amarillo o rojo, llenar 'Colado con viento Santa Ana o calor'; curado programado con material en obra",
         "Puntos de muestreo de cilindros definidos y, si aplica, sensores de madurez amarrados y activados",
-        "Responsable de llenar 'Recepción de olla y muestreo' por cada olla asignado, y datos de cemento y agua retenida pedidos a la planta"
+        "Responsable de llenar 'Recepción de olla y muestreo' por cada olla asignado, y datos de cemento y agua retenida pedidos a la planta",
+        "En firmes y losas sobre terreno: plano de tableros de 'Juntas de control en firmes' aprobado y sierra con operador confirmados para el día del colado (formato 'Corte de juntas de control')"
       ],
       "como_usar": [
         "Llénalo junto con la supervisión un día antes del colado.",
@@ -22134,6 +22135,368 @@
         {
           "titulo": "Zeta Tijuana (1-feb-2026) – Burocracia y falta de personal frenan trámites en Administración Urbana: el director reconoce que no se cumple el plazo de las licencias de construcción; unos 4 mil trámites de edificación al año y 36 inspectores de campo",
           "url": "https://zetatijuana.com/2026/02/burocracia-y-falta-de-personal-frenan-tramites-en-administracion-urbana-de-tijuana/"
+        }
+      ]
+    },
+    {
+      "id": "calc-juntas-firme",
+      "tipo": "calculadora",
+      "categoria": "Concreto",
+      "titulo": "Juntas de control en firmes y losas sobre terreno (patios, estacionamientos, bodegas, banquetas): separación máxima por espesor, tableros que caben, relación largo/ancho, metros de corte, profundidad del disco y ventana para aserrar",
+      "resumen": "La grieta del firme casi siempre es una junta que faltó, que quedó muy separada, muy poco profunda o que se cortó tarde. Con el espesor del firme y el tamaño del área calcula la separación máxima entre juntas (24 a 36 veces el espesor según NRMCA CIP 6, con tope de 4.5 m), cuántos tableros caben a lo largo y a lo ancho con separación pareja, si el tablero queda cuadrado (largo no mayor de 1.5 veces el ancho; ideal cerca de 1.25), los metros lineales de corte con su costo y la profundidad mínima del disco convencional (1/4 del espesor y nunca menos de 25 mm). Ventana de corte: sierra de entrada temprana 1 a 4 h después del acabado (NRMCA; Husqvarna indica 1 a 2 h tras el llaneado para su Soff-Cut) y sierra convencional húmeda 4 a 12 h; con calor o Santa Ana entra al primer momento en que el corte de prueba no desprende agregado. Ejemplo verificado: firme de 10 cm en un patio de 18 × 9 m con factor 24 → separación máxima 2.40 m, 8 × 4 = 32 tableros de 2.25 × 2.25 m (relación 1.00, verde), 117 m de corte y disco a 2.5 cm de profundidad. Con factor 36 la separación sería 3.60 m: más cerca de la grieta; usa 24 en firmes delgados, con mucha contracción o al sol. El plano o la especificación del proyecto mandan si piden menos separación.",
+      "agregada": "2026-12-29",
+      "entradas": [
+        {
+          "id": "e",
+          "label": "Espesor del firme o losa sobre terreno",
+          "unidad": "cm",
+          "valor": 10
+        },
+        {
+          "id": "L",
+          "label": "Largo del área a colar (entre bordes, muros o juntas de construcción)",
+          "unidad": "m",
+          "valor": 18
+        },
+        {
+          "id": "A",
+          "label": "Ancho del área a colar",
+          "unidad": "m",
+          "valor": 9
+        },
+        {
+          "id": "k",
+          "label": "Veces el espesor para la separación máxima: 24 (conservador: firme delgado, al sol, viento o mezcla con mucha agua) a 36 (máximo de NRMCA CIP 6)",
+          "unidad": "veces",
+          "valor": 24
+        },
+        {
+          "id": "tmax",
+          "label": "Tope de separación aunque el factor dé más (NRMCA recomienda 4.5 m como máximo; pon menos si el plano lo pide)",
+          "unidad": "m",
+          "valor": 4.5
+        },
+        {
+          "id": "pml",
+          "label": "Precio de corte por metro lineal (tu cotización con disco y operador; el valor es solo un ejemplo)",
+          "unidad": "$/m",
+          "valor": 40
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Separación máxima entre juntas",
+          "formula": "Math.min(e*k/100,tmax)",
+          "unidad": "m",
+          "decimales": 2
+        },
+        {
+          "label": "Tableros a lo largo",
+          "formula": "Math.ceil(L/Math.min(e*k/100,tmax)-1e-9)",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Tableros a lo ancho",
+          "formula": "Math.ceil(A/Math.min(e*k/100,tmax)-1e-9)",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Tamaño real del tablero a lo largo (separación pareja)",
+          "formula": "L/Math.ceil(L/Math.min(e*k/100,tmax)-1e-9)",
+          "unidad": "m",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Tamaño real del tablero a lo ancho",
+          "formula": "A/Math.ceil(A/Math.min(e*k/100,tmax)-1e-9)",
+          "unidad": "m",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Relación largo/ancho del tablero (máximo 1.5; ideal ≤ 1.25)",
+          "formula": "Math.max(L/Math.ceil(L/Math.min(e*k/100,tmax)-1e-9),A/Math.ceil(A/Math.min(e*k/100,tmax)-1e-9))/Math.min(L/Math.ceil(L/Math.min(e*k/100,tmax)-1e-9),A/Math.ceil(A/Math.min(e*k/100,tmax)-1e-9))",
+          "unidad": "",
+          "decimales": 2
+        },
+        {
+          "label": "Margen de forma (1.5 − relación; verde ≥ 0.25, amarillo ≥ 0, rojo = tablero muy alargado: agrega una junta en el lado largo)",
+          "formula": "1.5-Math.max(L/Math.ceil(L/Math.min(e*k/100,tmax)-1e-9),A/Math.ceil(A/Math.min(e*k/100,tmax)-1e-9))/Math.min(L/Math.ceil(L/Math.min(e*k/100,tmax)-1e-9),A/Math.ceil(A/Math.min(e*k/100,tmax)-1e-9))",
+          "unidad": "",
+          "decimales": 2,
+          "semaforo": [
+            0.25,
+            0
+          ]
+        },
+        {
+          "label": "Total de tableros",
+          "formula": "Math.ceil(L/Math.min(e*k/100,tmax)-1e-9)*Math.ceil(A/Math.min(e*k/100,tmax)-1e-9)",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Metros lineales de corte (juntas interiores)",
+          "formula": "(Math.ceil(L/Math.min(e*k/100,tmax)-1e-9)-1)*A+(Math.ceil(A/Math.min(e*k/100,tmax)-1e-9)-1)*L",
+          "unidad": "m",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Profundidad mínima con sierra convencional (1/4 del espesor, mínimo 2.5 cm)",
+          "formula": "Math.max(e/4,2.5)",
+          "unidad": "cm",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Costo del corte",
+          "formula": "((Math.ceil(L/Math.min(e*k/100,tmax)-1e-9)-1)*A+(Math.ceil(A/Math.min(e*k/100,tmax)-1e-9)-1)*L)*pml",
+          "unidad": "$",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Antes de colar, captura espesor, largo y ancho de cada área entre bordes o juntas de construcción; deja el factor en 24 si el firme es de 10 cm o menos, va al sol o habrá viento.",
+        "Si el margen de forma sale rojo o amarillo, mueve una junta para que el tablero quede casi cuadrado y haz que las juntas pasen por columnas, esquinas de muros y registros; dibuja el plano de tableros y pégalo en el formato 'Corte de juntas de control'.",
+        "Confirma sierra, disco y operador en obra para el día del colado: con sierra de entrada temprana el corte empieza 1 a 4 h después del acabado; con sierra convencional húmeda, 4 a 12 h. Haz un corte de prueba: si se desprende el agregado, espera unos minutos y repite.",
+        "Corta a la profundidad que da la calculadora (convencional) o 3.2 ± 0.6 cm con entrada temprana (losas hasta 23 cm, según Basham/ACI 302.1R-15); con fibras corta más profundo según el fabricante. Mide 3 puntos por junta.",
+        "Revisa el firme a las 24 h y a los 7 días: cuenta grietas fuera de junta por cada 100 m². Ese es el indicador: compara contra la última obra y ajusta el factor si siguen apareciendo."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NRMCA – CIP 6: Joints in Concrete Slabs on Grade (separación 24 a 36 veces el espesor, máx. 4.5 m, largo ≤ 1.5 ancho, corte ≥ 1/4 del espesor y ≥ 25 mm)",
+          "url": "https://assets.noviams.com/novi-file-uploads/tca/static-content/06pr.pdf"
+        },
+        {
+          "titulo": "ACI – Concrete Technical FAQ: When should saw cuts be made on a concrete slab? (cita ACI 302.1R-15, ACI 325.12R-02(19), ACI 224.4R-13, ACI 327R-14)",
+          "url": "https://concrete.org/tools/frequentlyaskedquestions.aspx?faqid=915"
+        },
+        {
+          "titulo": "For Construction Pros – Kim Basham: Rules for Designing Contraction Joints (cita ACI 302.1R-15 y ACI 360R-10)",
+          "url": "https://www.forconstructionpros.com/concrete/article/20999043/rules-for-designing-contraction-joints"
+        },
+        {
+          "titulo": "Husqvarna Construction – Soff-Cut 150 PACE, sierra de entrada temprana a batería (comunicado del 21-abr-2026)",
+          "url": "https://www.husqvarnaconstruction.com/us/discover/news/soff-cut-150pace/"
+        },
+        {
+          "titulo": "Esch Construction Supply – Husqvarna Soff-Cut 150 PACE: ficha (corte máx. 1.5 in, batería PACE 94 V) y precio de distribuidor en EE. UU.",
+          "url": "https://www.eschsupply.com/blog/the-new-husqvarna-soff-cut-150-pace-battery-early-entry-concrete-saw-what-contractors-need-to-know"
+        }
+      ]
+    },
+    {
+      "id": "calc-vibradores-colado",
+      "tipo": "calculadora",
+      "categoria": "Concreto",
+      "titulo": "Vibrado del colado: cuántos vibradores pedir para el ritmo de la bomba, separación entre inserciones, número de capas, cuánto meter la aguja en la capa anterior y a qué velocidad sacarla (ACI 309R)",
+      "resumen": "Las cangrejeras y oquedades en columnas, muros y trabes salen cuando la bomba coloca más rápido de lo que la cuadrilla alcanza a vibrar, cuando las inserciones quedan muy separadas o cuando la aguja se saca de golpe. Con el ritmo de colocación y el diámetro de la cabeza del vibrador da: la clase de vibrador según la tabla de ACI 309R-05 (diámetro, radio de influencia y m³/h que consolida cada uno), cuántos vibradores trabajando necesitas con el ritmo medio y con el mínimo de la tabla (conservador), cuántos pedir con respaldo, la separación máxima entre inserciones (1.5 veces el radio de influencia, tomando el radio más bajo de la tabla), el número de capas de máximo 50 cm (ACI 309R: capa de hasta 20 in), la profundidad de cada inserción (capa más 15 cm dentro de la anterior), el tiempo mínimo para sacar la aguja a 2.5 cm/s (1 in/s; nunca más de 5 cm/s) y si la cabeza es demasiado gruesa para el elemento (NPCA: diámetro ≈ 1/4 del espesor del muro). Ejemplo verificado: bomba a 20 m³/h con agujas de 50 mm en un muro de 20 cm × 3.00 m de alto × 6 m → clase 3 (5 a 15 m³/h c/u): 2 vibradores con ritmo medio, 4 con el mínimo, pide 3 con respaldo; inserciones cada 26 cm, 6 capas, 24 inserciones por capa, 65 cm por inserción y al menos 26 s para sacar la aguja; cabeza recomendada 50 mm (verde). La tabla es empírica: si el concreto es fluido o autocompactable, o hay mucho acero, manda la prueba en obra (deja de vibrar cuando ya no suben burbujas).",
+      "agregada": "2026-12-29",
+      "entradas": [
+        {
+          "id": "q",
+          "label": "Ritmo de colocación (lo que manda la bomba o la grúa con bote)",
+          "unidad": "m³/h",
+          "valor": 20
+        },
+        {
+          "id": "d",
+          "label": "Diámetro de la cabeza (aguja) del vibrador: 25, 38, 45, 50, 60 mm …",
+          "unidad": "mm",
+          "valor": 50
+        },
+        {
+          "id": "h",
+          "label": "Altura del colado del elemento (muro, columna) o espesor si es losa",
+          "unidad": "cm",
+          "valor": 300
+        },
+        {
+          "id": "t",
+          "label": "Espesor del muro o lado menor de la columna o trabe (en losa, su espesor)",
+          "unidad": "cm",
+          "valor": 20
+        },
+        {
+          "id": "Lm",
+          "label": "Largo del elemento a vibrar por capa (muro o trabe; en columna pon el lado mayor)",
+          "unidad": "m",
+          "valor": 6
+        },
+        {
+          "id": "res",
+          "label": "Vibradores de respaldo (uno que falle no debe parar el colado)",
+          "unidad": "pzas",
+          "valor": 1
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Clase de vibrador en la tabla de ACI 309R-05 (1 = 20-40 mm … 5 = 125-175 mm)",
+          "formula": "(d<30?1:d<50?2:d<75?3:d<125?4:5)",
+          "unidad": "",
+          "decimales": 0
+        },
+        {
+          "label": "Ritmo que consolida cada vibrador (valor medio de la tabla)",
+          "formula": "(d<30?2.5:d<50?5:d<75?10:d<125?21:28.5)",
+          "unidad": "m³/h",
+          "decimales": 1
+        },
+        {
+          "label": "Vibradores trabajando con el ritmo medio",
+          "formula": "Math.ceil(q/(d<30?2.5:d<50?5:d<75?10:d<125?21:28.5))",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Vibradores trabajando con el ritmo mínimo de la tabla (conservador: mucho acero, concreto seco, cuadrilla nueva)",
+          "formula": "Math.ceil(q/(d<30?1:d<50?2:d<75?5:d<125?11:19))",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Vibradores a pedir en obra (ritmo medio + respaldo)",
+          "formula": "Math.ceil(q/(d<30?2.5:d<50?5:d<75?10:d<125?21:28.5))+res",
+          "unidad": "pzas",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Separación máxima entre inserciones (1.5 × radio de influencia más bajo de la tabla)",
+          "formula": "1.5*(d<30?7.5:d<50?12.5:d<75?17.5:d<125?30:40)",
+          "unidad": "cm",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Número de capas (máximo 50 cm cada una)",
+          "formula": "Math.ceil(h/50)",
+          "unidad": "capas",
+          "decimales": 0
+        },
+        {
+          "label": "Inserciones por capa a lo largo del elemento",
+          "formula": "Math.ceil(Lm*100/(1.5*(d<30?7.5:d<50?12.5:d<75?17.5:d<125?30:40)))+1",
+          "unidad": "pzas",
+          "decimales": 0
+        },
+        {
+          "label": "Profundidad de cada inserción (en una sola capa, todo el espesor; con varias capas, 50 cm de capa + 15 cm dentro de la anterior)",
+          "formula": "(h<=50?h:65)",
+          "unidad": "cm",
+          "decimales": 0
+        },
+        {
+          "label": "Tiempo mínimo para sacar la aguja (a 2.5 cm/s; más rápido deja huecos)",
+          "formula": "((h<=50?h:65))/2.5",
+          "unidad": "s",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Diámetro de cabeza recomendado para ese espesor (≈ 1/4 del espesor, NPCA)",
+          "formula": "t*10/4",
+          "unidad": "mm",
+          "decimales": 0
+        },
+        {
+          "label": "Margen de la cabeza (recomendado − el tuyo; rojo = aguja muy gruesa: se atora en el acero y no baja al fondo)",
+          "formula": "t*10/4-d",
+          "unidad": "mm",
+          "decimales": 0,
+          "semaforo": [
+            0,
+            -15
+          ]
+        }
+      ],
+      "como_usar": [
+        "Un día antes del colado pide a la planta o al bombero el ritmo real de colocación (m³/h) y anota el diámetro de las agujas que tienes; captúralos con la altura, el espesor y el largo del elemento.",
+        "Pide los vibradores que da la calculadora (con respaldo) y anótalos en 'Liberación de colado'; si el margen de la cabeza sale rojo, consigue una aguja más delgada para ese elemento.",
+        "Marca con gis o cinta en la cimbra la altura de cada capa y en el acero la separación entre inserciones; la aguja entra vertical, cae por su peso, baja 15 cm en la capa anterior y se queda 5 a 15 s.",
+        "Saca la aguja despacio (no menos del tiempo que da la calculadora) y deja de vibrar cuando ya no suben burbujas a la superficie. Si la bomba va más rápido de lo que la cuadrilla alcanza, baja el ritmo: no se acumula concreto sin vibrar.",
+        "Indicador: al descimbrar, mide m² de cangrejeras y oquedades por cada 100 m² de cara con 'Descimbrado y concreto endurecido'; compáralo contra el último colado igual."
+      ],
+      "fuentes": [
+        {
+          "titulo": "The Constructor – Tabla de vibradores internos de ACI 309R-05 (diámetro de cabeza, radio de influencia y ritmo de colocación)",
+          "url": "https://theconstructor.org/concrete/vibrating-system-concrete-consolidation/560553/"
+        },
+        {
+          "titulo": "For Construction Pros – Kim Basham: How to use an internal concrete vibrator (1.5 veces el radio, 6 in en la capa anterior, 5 a 15 s, capas de ~20 in)",
+          "url": "https://www.forconstructionpros.com/concrete/equipment-products/article/10726176/how-to-use-an-internal-concrete-vibrator"
+        },
+        {
+          "titulo": "ACI – E. Connolly, Concrete consolidation in the 21st century (ACI Convention 2016): penetrar 6 in, extraer a 1 in/s y nunca más de 2 in/s, capa máx. 20 in según ACI 309R",
+          "url": "https://concrete.org/portals/0/files/pdf/webinars/aciu_2016_Connolly_CLMTJPVC.pdf"
+        },
+        {
+          "titulo": "NPCA – Proper vibration processes save time and money (penetrar 150 mm, diámetro de cabeza ≈ 1/4 del espesor del muro)",
+          "url": "https://precast.org/blog/proper-vibration-processes-save-time-money/"
+        },
+        {
+          "titulo": "ACI – Concrete Technical FAQ: consolidación del concreto (deja de vibrar cuando dejan de salir burbujas)",
+          "url": "https://concrete.org/tools/frequentlyaskedquestions.aspx?faqid=784"
+        }
+      ]
+    },
+    {
+      "id": "fmt-corte-juntas-firme",
+      "tipo": "formato",
+      "categoria": "Concreto",
+      "titulo": "Corte de juntas de control en firme o losa sobre terreno: plano de tableros, sierra en obra, hora y profundidad del corte, y revisión de grietas a 24 h y 7 días",
+      "resumen": "Hoja del frente para que el corte del firme no se deje 'para mañana': se llena antes del colado (plano de tableros con la calculadora 'Juntas de control en firmes'), durante el corte (hora de fin de llaneado, hora de inicio de cada sierra, corte de prueba y profundidad medida) y en las revisiones a 24 h y 7 días (grietas fuera de junta con ubicación y foto). Sirve de evidencia ante el cliente cuando aparece una grieta y para ajustar la separación en el siguiente colado.",
+      "agregada": "2026-12-29",
+      "campos": [
+        "Obra",
+        "Zona / ejes del firme",
+        "Fecha de colado",
+        "Espesor del firme (cm)",
+        "Separación máxima de la calculadora y tamaño de tablero (m)",
+        "Hora en que terminó el llaneado",
+        "Tipo de sierra (entrada temprana / convencional húmeda) y operador",
+        "Hora de inicio y fin del corte",
+        "Profundidad objetivo (cm)",
+        "Grietas fuera de junta a 24 h / 7 días (número y ubicación)",
+        "Residente",
+        "Supervisión"
+      ],
+      "items": [
+        "Plano de tableros hecho con 'Juntas de control en firmes': separación no mayor que la máxima, relación largo/ancho de 1.5 o menos y juntas que pasan por columnas, esquinas de muros, registros y cambios de ancho",
+        "Junta de aislamiento (material compresible) colocada alrededor de columnas, muros, bases de equipo y registros antes de colar",
+        "Juntas trazadas en el perímetro (marcas en cimbra o muro) para que el operador corte en línea recta de borde a borde",
+        "Sierra, discos de repuesto, agua y combustible o baterías cargadas en obra antes de empezar el colado, con operador asignado hasta terminar",
+        "Corte de prueba hecho sin desprender agregado (sin raveo) antes de cortar todo el firme",
+        "Corte iniciado dentro de la ventana: entrada temprana 1 a 4 h después del acabado; convencional 4 a 12 h; con calor o viento Santa Ana, al primer momento que el corte de prueba lo permite",
+        "Profundidad medida en 3 puntos por junta: convencional ≥ 1/4 del espesor y ≥ 2.5 cm; entrada temprana 3.2 ± 0.6 cm (losas hasta 23 cm); con fibras, la que indique el fabricante",
+        "Todas las juntas cortadas el mismo día, de borde a borde, sin tramos pendientes",
+        "Curado del firme continuado de inmediato después del corte (riego o membrana también sobre las juntas)",
+        "Revisión a 24 h: grietas fuera de junta registradas con eje, longitud, ancho y foto",
+        "Revisión a 7 días: grietas nuevas registradas, juntas limpias y sellado programado según la especificación del proyecto"
+      ],
+      "como_usar": [
+        "Antes de colar, captura el firme en 'Juntas de control en firmes', dibuja el plano de tableros y revisa con el residente los primeros cuatro puntos; cualquier 'No cumple' detiene el colado del firme.",
+        "Al terminar el llaneado anota la hora y haz el corte de prueba; anota la hora de inicio y fin y mide la profundidad en 3 puntos por junta.",
+        "A las 24 h y a los 7 días recorre el firme, registra cada grieta fuera de junta con foto y cuenta las grietas por cada 100 m².",
+        "Exporta el CSV o imprime a PDF y guárdalo con la bitácora; si aparecieron grietas, baja el factor de separación en la calculadora para el siguiente firme."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NRMCA – CIP 6: Joints in Concrete Slabs on Grade (separación 24 a 36 veces el espesor, máx. 4.5 m, largo ≤ 1.5 ancho, corte ≥ 1/4 del espesor y ≥ 25 mm)",
+          "url": "https://assets.noviams.com/novi-file-uploads/tca/static-content/06pr.pdf"
+        },
+        {
+          "titulo": "ACI – Concrete Technical FAQ: When should saw cuts be made on a concrete slab? (cita ACI 302.1R-15, ACI 325.12R-02(19), ACI 224.4R-13, ACI 327R-14)",
+          "url": "https://concrete.org/tools/frequentlyaskedquestions.aspx?faqid=915"
+        },
+        {
+          "titulo": "For Construction Pros – Kim Basham: Rules for Designing Contraction Joints (cita ACI 302.1R-15 y ACI 360R-10)",
+          "url": "https://www.forconstructionpros.com/concrete/article/20999043/rules-for-designing-contraction-joints"
         }
       ]
     }
