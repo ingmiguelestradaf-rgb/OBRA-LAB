@@ -1779,7 +1779,8 @@
         "Cada actividad de riesgo del día tiene su 'Análisis de seguridad en el trabajo (AST)' firmado por la cuadrilla y pegado en el frente",
         "Bombas pluma, grúas, retros y andamios junto a cables de CFE con distancia de la Tabla 7 de la NOM-031 calculada (3.10 m mínimo hasta 50 kV) y tapial o señal de altura a menos de 3 m",
         "PEC de protección civil admitido, Unidad Interna activa y constancias de los 4 cursos con menos de 1 año (carpeta en la caseta)",
-        "Corte, ranurado, esmerilado y demolición de concreto, block o cerámica con agua al disco o aspiradora, respirador del factor calculado en 'Polvo de sílice al cortar, esmerilar o demoler' y sin barrido en seco"
+        "Corte, ranurado, esmerilado y demolición de concreto, block o cerámica con agua al disco o aspiradora, respirador del factor calculado en 'Polvo de sílice al cortar, esmerilar o demoler' y sin barrido en seco",
+        "Frentes que trabajan al oscurecer (colados, acabados, sótanos) con reflectores calculados en 'Trabajar al oscurecer', 'Iluminación de obra al oscurecer' firmada y escaleras, accesos y bordes de losa con 50 lux o más"
       ],
       "como_usar": [
         "Haz el recorrido con un representante de cada contratista.",
@@ -1791,7 +1792,8 @@
         "Un andamio que pasa de 4:1 sin amarres o sobrecargado, o una soldadura sin permiso de trabajo en caliente, es hallazgo crítico: baja al personal o apaga el equipo y corrige con 'Andamio tubular' o 'Permiso de trabajo en caliente' antes de reanudar.",
         "Un nivel sin extintor, un extintor descargado o un operador de demoledor o cortadora sin protector auditivo es hallazgo crítico: corrígelo antes de seguir y revisa con 'Extintores para la obra' o 'Control de ruido y protección auditiva'.",
         "Una actividad de riesgo sin AST firmado, o un peón cargando bultos de 50 kg al hombro, es hallazgo crítico: para la tarea, llena el AST con la cuadrilla o cambia a diablito, tarima elevada o bulto de 25 kg antes de reanudar.",
-        "Una nube de polvo visible al cortar concreto o block, o barrer en seco ese polvo, es hallazgo crítico: para el corte, pon agua o aspiración y llena 'Corte y demolición sin polvo' antes de reanudar."
+        "Una nube de polvo visible al cortar concreto o block, o barrer en seco ese polvo, es hallazgo crítico: para el corte, pon agua o aspiración y llena 'Corte y demolición sin polvo' antes de reanudar.",
+        "Un colado, una escalera o un acceso de ollas trabajando a oscuras o con reflectores deslumbrando al operador es hallazgo crítico: para la tarea, completa los reflectores que da 'Trabajar al oscurecer' y mide con 'Iluminación de obra al oscurecer' antes de reanudar."
       ],
       "fuentes": [
         {
@@ -1825,6 +1827,10 @@
         {
           "titulo": "NOM-010-STPS-2014 Agentes químicos contaminantes del ambiente laboral (texto publicado por la Secretaría de Economía): sílice cristalina cuarzo 0.025 mg/m³ fracción respirable, cancerígeno A2; 10.4.1 límite corregido cuando la jornada no es de 8 h o la semana no es de 40 h; 11.8 cancerígenos por debajo de la mitad del límite; 10.3.1 y 15.1 laboratorio acreditado y aprobado; cap. 12 exámenes médicos; 13.2 capacitación cada 12 meses",
           "url": "https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/010stps2014.pdf"
+        },
+        {
+          "titulo": "NOM-025-STPS-2008 Condiciones de iluminación en los centros de trabajo (PDF STPS): Tabla 1 niveles mínimos (20 lux exteriores de tránsito; 50 interiores de tránsito, escaleras e iluminación de emergencia; 100 circulación; 200 requerimiento visual simple; 300 distinción moderada; 500 distinción clara); Tabla 2 reflexión máx. 60 % paredes y 50 % plano de trabajo; 5.10 mantenimiento de luminarias; 5.11 iluminación de emergencia; Apéndice A puntos de medición (Tabla A1: 4, 9, 16 o 25 zonas según el índice de área) y luxómetro calibrado con exactitud ±5 %",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/680159/NOM-025-STPS-2008.pdf"
         }
       ]
     },
@@ -21024,6 +21030,230 @@
         {
           "titulo": "OIT, Comisión de Aplicación de Normas (may-2026), informe de México sobre el Convenio 155: según la Memoria Estadística del IMSS, los accidentes de trabajo por caídas (todos los sectores) subieron de 79 491 en 2020 a 126 154 en 2024",
           "url": "https://www.ilo.org/sites/default/files/2026-05/ILC114-CAN-D-M%C3%A9xico-C155-%5BNORMES-260520-028%5D-SP.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-iluminacion-reflectores",
+      "tipo": "calculadora",
+      "categoria": "Seguridad",
+      "titulo": "Trabajar al oscurecer: cuántos reflectores LED poner para llegar a los luxes de la NOM-025-STPS (colado, armado, acabados o tránsito) y qué planta de luz se necesita",
+      "resumen": "En diciembre oscurece antes de las 17:00 y los colados, el acabado de losas y los cubos de escalera se quedan con 2 o 3 reflectores 'a ojo'. Esta calculadora usa el método de lúmenes: lux promedio = n × lúmenes × CU × FM / área. CU (factor de utilización) es la parte de la luz del reflector que cae en el área (40–50 % apuntando desde la orilla a 5 m o más; 30 % si quedan bajos o tiran luz fuera) y FM (mantenimiento) descuenta polvo y suciedad de obra (70 %). Ambos son estimaciones de diseño: el dato que vale es el del luxómetro. Nivel por actividad según la Tabla 1 de la NOM-025-STPS-2008: 20 lux tránsito en exteriores, 50 escaleras, pasillos e iluminación de emergencia, 100 circulaciones, 200 armado de acero, cimbra, colado e inspección visual, 300 instalaciones, tablaroca y trabajo de banco, 500 acabados finos. Ejemplo verificado: losa de 20 × 15 m (300 m²) a 200 lux con reflectores de 100 W y 8,000 lm, CU 45 % y FM 70 %: con los 4 que hay se tienen 34 lux (17 % del mínimo); se necesitan 24 (faltan 20), uno por cada 12.5 m², 2.4 kW, planta de luz de 3.3 kVA o más y 7.2 kWh en 3 h de trabajo nocturno. Referencia: OSHA pide solo 32 lux para colocar concreto (1926.56), pero en México obliga la NOM-025.",
+      "agregada": "2026-12-30",
+      "entradas": [
+        {
+          "id": "largo",
+          "label": "Largo del área de trabajo a iluminar (frente de colado, nivel, patio de armado)",
+          "unidad": "m",
+          "valor": 20
+        },
+        {
+          "id": "ancho",
+          "label": "Ancho del área",
+          "unidad": "m",
+          "valor": 15
+        },
+        {
+          "id": "lux",
+          "label": "Nivel mínimo NOM-025 Tabla 1: 20 tránsito exterior · 50 escaleras y emergencia · 100 circulación · 200 armado, cimbra, colado · 300 instalaciones y tablaroca · 500 acabados finos",
+          "unidad": "lux",
+          "valor": 200
+        },
+        {
+          "id": "lm",
+          "label": "Lúmenes de cada reflector (ficha o caja: un LED de 100 W da de 6,000 a 8,000 lm)",
+          "unidad": "lm",
+          "valor": 8000
+        },
+        {
+          "id": "cu",
+          "label": "Factor de utilización CU: luz que cae en el área (45 % desde la orilla a 5 m o más; 30 % si quedan bajos o derraman fuera)",
+          "unidad": "%",
+          "valor": 45
+        },
+        {
+          "id": "fm",
+          "label": "Factor de mantenimiento FM: polvo y suciedad de obra (70 %; 80 % si se limpian cada semana)",
+          "unidad": "%",
+          "valor": 70
+        },
+        {
+          "id": "actuales",
+          "label": "Reflectores de ese tipo que ya están puestos en el área",
+          "unidad": "pza",
+          "valor": 4
+        },
+        {
+          "id": "watts",
+          "label": "Potencia de cada reflector",
+          "unidad": "W",
+          "valor": 100
+        },
+        {
+          "id": "horas",
+          "label": "Horas de trabajo con luz artificial por jornada",
+          "unidad": "h",
+          "valor": 3
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Área a iluminar",
+          "formula": "largo*ancho",
+          "unidad": "m²",
+          "decimales": 1
+        },
+        {
+          "label": "Lux promedio con los reflectores que ya están",
+          "formula": "actuales*lm*(cu/100)*(fm/100)/(largo*ancho)",
+          "unidad": "lux",
+          "decimales": 0
+        },
+        {
+          "label": "% del nivel NOM-025 con lo que hay (menos de 100 %: no se trabaja así)",
+          "formula": "100*actuales*lm*(cu/100)*(fm/100)/(largo*ancho)/lux",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            100,
+            70
+          ]
+        },
+        {
+          "label": "Reflectores necesarios para el nivel",
+          "formula": "Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))",
+          "unidad": "pza",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Reflectores que faltan",
+          "formula": "Math.max(0,Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))-actuales)",
+          "unidad": "pza",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Lux promedio con los reflectores necesarios",
+          "formula": "Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))*lm*(cu/100)*(fm/100)/(largo*ancho)",
+          "unidad": "lux",
+          "decimales": 0
+        },
+        {
+          "label": "Área por reflector (repártelos parejo, no todos en una esquina)",
+          "formula": "largo*ancho/Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))",
+          "unidad": "m²",
+          "decimales": 1
+        },
+        {
+          "label": "Potencia total de los reflectores",
+          "formula": "Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))*watts/1000",
+          "unidad": "kW",
+          "decimales": 2
+        },
+        {
+          "label": "Planta de luz mínima (factor de potencia 0.9, cargada al 80 %; suma vibradores y bomba aparte)",
+          "formula": "Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))*watts/1000/0.9/0.8",
+          "unidad": "kVA",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Energía por jornada",
+          "formula": "Math.ceil(lux*largo*ancho/(lm*(cu/100)*(fm/100)))*watts/1000*horas",
+          "unidad": "kWh",
+          "decimales": 1
+        }
+      ],
+      "como_usar": [
+        "Mide el frente que va a quedar trabajando al oscurecer (losa por colar, patio de armado, nivel de instalaciones) y elige el nivel de la Tabla 1 según la actividad; para colado y armado usa 200 lux.",
+        "Captura los lúmenes de la ficha del reflector (no los watts) y cuántos hay ya puestos: si el % sale en rojo, pide los que faltan antes de las 16:00, no cuando ya oscureció.",
+        "Cuélgalos repartidos a 5 m de altura o más, apuntando hacia abajo y hacia el área, sin deslumbrar al operador de la bomba pluma ni a los que vienen por la rampa; si quedan bajos baja CU a 30 % y recalcula.",
+        "Confirma que la planta de luz o el tablero provisional aguanta los kVA que da la calculadora más los vibradores, y que cada circuito va por un contacto con interruptor de falla a tierra.",
+        "Al oscurecer mide con luxómetro en 4 a 9 puntos del área y en el punto más oscuro (escaleras, borde de losa, acceso de ollas) y anótalo en 'Iluminación de obra al oscurecer'; si algún punto queda bajo, mueve o agrega reflectores.",
+        "Indicador: % de puntos medidos que cumplen la Tabla 1 y casi accidentes de noche (tropiezos, golpes) por mes, antes y después."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-025-STPS-2008 Condiciones de iluminación en los centros de trabajo (PDF STPS): Tabla 1 niveles mínimos (20 lux exteriores de tránsito; 50 interiores de tránsito, escaleras e iluminación de emergencia; 100 circulación; 200 requerimiento visual simple; 300 distinción moderada; 500 distinción clara); Tabla 2 reflexión máx. 60 % paredes y 50 % plano de trabajo; 5.10 mantenimiento de luminarias; 5.11 iluminación de emergencia; Apéndice A puntos de medición (Tabla A1: 4, 9, 16 o 25 zonas según el índice de área) y luxómetro calibrado con exactitud ±5 %",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/680159/NOM-025-STPS-2008.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.56, Tabla D-3 (referencia de EE. UU.): 3 fc ≈ 32 lux en colocación de concreto, excavaciones y accesos; 5 fc ≈ 54 lux iluminación general de obra y pasillos; 10 fc ≈ 108 lux talleres; 30 fc ≈ 323 lux primeros auxilios y oficinas",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.56"
+        },
+        {
+          "titulo": "Federal Register 1-jul-2025 (90 FR 28366) – OSHA propone eliminar 1926.26 y 1926.56 por considerar la falta de luz un peligro ya cubierto por la cláusula de deber general; a dic-2026 la página de OSHA la sigue listando como propuesta, sin regla final",
+          "url": "https://www.federalregister.gov/documents/2025/07/01/2025-11645/construction-illumination"
+        },
+        {
+          "titulo": "Truper / Volteck – ficha REF-104L, reflector LED 100 W: 6,000 lm, IP65, 120°, 6500 K, IRC 70, 20,000 h",
+          "url": "https://www.truper.com/ficha_merca/ficha-print.php?code=48296"
+        },
+        {
+          "titulo": "Truper / Volteck – ficha REF-304LC, reflector LED 100 W: 8,000 lm, IP65, 3000 K, 30,000 h",
+          "url": "https://truper.com/ficha_merca/ficha-print.php?code=48335"
+        },
+        {
+          "titulo": "Cyberpuerta – Tecnolite 100LQLEDM65MVN, reflector LED 100 W, 8,000 lm, 6500 K: $357 (consultado 29-dic-2026, distribuidor, no sitio oficial de Tecnolite)",
+          "url": "https://www.cyberpuerta.mx/Hogar/Iluminacion/Reflectores/Tecnolite-Reflector-LED-100LQLEDM65MVN-6500K-100W-8000-Lumenes.html"
+        }
+      ]
+    },
+    {
+      "id": "fmt-iluminacion-obra",
+      "tipo": "formato",
+      "categoria": "Seguridad",
+      "titulo": "Iluminación de obra al oscurecer y en interiores: medición con luxómetro por zona contra la NOM-025-STPS, reflectores, escaleras, sótanos y luz de emergencia",
+      "resumen": "Hoja de 10 minutos para liberar un frente antes de trabajar con luz artificial (colado tarde, acabados en interiores sin ventanas, sótanos, cubos de escalera). Registra la actividad, el nivel mínimo de la Tabla 1 de la NOM-025-STPS-2008, las lecturas del luxómetro por zona (4 zonas en áreas chicas, 9 en medianas, 16 o 25 en grandes, Apéndice A, Tabla A1), el punto más oscuro, la planta de luz y la iluminación de emergencia en rutas de salida (numeral 5.11). La norma también pide un programa de mantenimiento de luminarias (5.10) y luxómetro con certificado de calibración (Apéndice A.3); este formato sirve como registro de obra, no sustituye el estudio de iluminación con laboratorio acreditado cuando la STPS lo pida.",
+      "agregada": "2026-12-30",
+      "campos": [
+        "Obra",
+        "Fecha y hora de la medición (después de oscurecer o con las ventanas tapadas)",
+        "Frente, nivel o zona",
+        "Actividad (colado, armado, instalaciones, acabados, tránsito)",
+        "Nivel mínimo NOM-025 Tabla 1 (lux)",
+        "Largo × ancho del área (m) y número de zonas medidas (4, 9, 16 o 25)",
+        "Reflectores: cantidad, watts y lúmenes de cada uno (resultado de 'Trabajar al oscurecer')",
+        "Lecturas por zona (lux), promedio y punto más oscuro",
+        "Luxómetro: marca, modelo y fecha del certificado de calibración",
+        "Planta de luz o tablero provisional (kVA) y responsable del encendido",
+        "Mide y libera"
+      ],
+      "items": [
+        "Nivel de la Tabla 1 escogido según la actividad (200 lux armado, cimbra y colado; 300 instalaciones y tablaroca; 500 acabados finos; 50 escaleras y pasillos)",
+        "Reflectores calculados con 'Trabajar al oscurecer' y completos antes de que oscurezca",
+        "Ninguna zona medida por debajo del nivel mínimo; el punto más oscuro anotado y corregido",
+        "Escaleras, rampas, accesos de ollas y bordes de losa con 50 lux o más (huecos y barandales visibles)",
+        "Reflectores a 5 m o más, apuntados hacia abajo, sin deslumbrar al operador de la bomba pluma, de la grúa ni a quien baja por la escalera",
+        "Reflectores IP65 o mejor a la intemperie, bien sujetos (no amarrados con alambre a la varilla) y lejos del paso de la manguera de la bomba",
+        "Cables de los reflectores colgados o protegidos, sin empalmes con cinta, conectados a contactos con interruptor de falla a tierra probado",
+        "Planta de luz con capacidad para reflectores más vibradores y herramienta, con extintor clase B a menos de 15 m y fuera de áreas cerradas",
+        "Sótanos, cisternas y cuartos sin ventanas con lámpara de emergencia o linterna por cuadrilla en la ruta de salida (NOM-025 5.11)",
+        "Luxómetro verificado antes de medir y con certificado de calibración vigente (Apéndice A.3); lecturas a 75 cm del piso en pasillos y escaleras",
+        "Si hay lámparas de descarga (aditivos metálicos, vapor de sodio o fluorescentes), encendidas al menos 20 min antes de medir (Apéndice A.2.1)",
+        "Reflectores limpios (sin polvo de cemento ni salpicaduras de concreto) y fundidos reemplazados; programa de mantenimiento anotado (NOM-025 5.10)",
+        "Cuadrilla avisada de la zona con menos luz y de dónde está el interruptor general"
+      ],
+      "como_usar": [
+        "Antes de las 16:00 calcula los reflectores con 'Trabajar al oscurecer' y pídelos al almacén o a renta junto con la planta de luz.",
+        "Al oscurecer divide el área en 4 o 9 zonas iguales y mide en el centro de cada una a la altura del trabajo (75 cm en pasillos y escaleras); anota también el punto más oscuro.",
+        "Cada 'No cumple' lleva responsable y hora de corrección; un acceso, escalera o borde de losa sin luz suficiente es hallazgo crítico: no se trabaja ahí hasta corregir.",
+        "Firma y guarda la hoja con la bitácora del día; si el mismo frente se repite varios días, mide solo cuando cambien reflectores o el área.",
+        "Indicador: % de zonas que cumplen la Tabla 1 al primer intento y casi accidentes nocturnos por mes; meta: 100 % y cero."
+      ],
+      "fuentes": [
+        {
+          "titulo": "NOM-025-STPS-2008 Condiciones de iluminación en los centros de trabajo (PDF STPS): Tabla 1 niveles mínimos (20 lux exteriores de tránsito; 50 interiores de tránsito, escaleras e iluminación de emergencia; 100 circulación; 200 requerimiento visual simple; 300 distinción moderada; 500 distinción clara); Tabla 2 reflexión máx. 60 % paredes y 50 % plano de trabajo; 5.10 mantenimiento de luminarias; 5.11 iluminación de emergencia; Apéndice A puntos de medición (Tabla A1: 4, 9, 16 o 25 zonas según el índice de área) y luxómetro calibrado con exactitud ±5 %",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/680159/NOM-025-STPS-2008.pdf"
+        },
+        {
+          "titulo": "DOF 30-dic-2008 – NOM-025-STPS-2008 (texto oficial)",
+          "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5076393"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.56, Tabla D-3 (referencia de EE. UU.): 3 fc ≈ 32 lux en colocación de concreto, excavaciones y accesos; 5 fc ≈ 54 lux iluminación general de obra y pasillos; 10 fc ≈ 108 lux talleres; 30 fc ≈ 323 lux primeros auxilios y oficinas",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.56"
         }
       ]
     },

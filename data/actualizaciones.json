@@ -1,6 +1,51 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-30",
+      "titulo": "Seguridad: trabajar al oscurecer con la luz que pide la NOM-025-STPS (cuántos reflectores LED y qué planta de luz para un colado, armado o acabado) y hoja de medición con luxómetro por zona; el Recorrido de seguridad semanal ya revisa la iluminación",
+      "resumen": "En diciembre oscurece antes de las 17:00 y los colados largos, el acabado de losas y las escaleras se quedan con 2 o 3 reflectores 'a ojo'. 1) 'Trabajar al oscurecer' usa el método de lúmenes (lux = n × lm × CU × FM / área) para decir cuántos reflectores LED poner y cuántos faltan, cada cuántos m², la potencia y la planta de luz mínima. Ejemplo: losa de 20 × 15 m a 200 lux (colado y armado, Tabla 1 de la NOM-025) con reflectores de 100 W y 8,000 lm → con los 4 que hay se tienen 34 lux (17 %); se necesitan 24, 2.4 kW y planta de 3.3 kVA. 2) 'Iluminación de obra al oscurecer' registra las lecturas del luxómetro en 4 a 25 zonas (Apéndice A, Tabla A1), el punto más oscuro, la luz de emergencia en sótanos y rutas (5.11) y el mantenimiento de reflectores (5.10). Datos de equipo verificados en fichas oficiales: Volteck REF-104L 100 W da 6,000 lm y el REF-304LC 100 W 8,000 lm (Truper, sin precio publicado); Tecnolite 100 W 8,000 lm a $357 en Cyberpuerta (distribuidor, 29-dic-2026; no verifiqué precio en el sitio de Tecnolite). Novedad: en EE. UU. OSHA propuso el 1-jul-2025 eliminar su norma de iluminación en construcción (1926.56, que pide solo 32 lux para colar); a diciembre de 2026 sigue como propuesta. En México la NOM-025-STPS-2008 sigue vigente y obliga. Mejora: el 'Recorrido de seguridad semanal' agrega la revisión de frentes nocturnos y lo marca como hallazgo crítico.",
+      "herramientas": [
+        "calc-iluminacion-reflectores",
+        "fmt-iluminacion-obra",
+        "fmt-seguridad"
+      ],
+      "como_aplicarlo": "Esta semana: 1) en el próximo colado o frente que se quede después de las 17:00 calcula los reflectores con 'Trabajar al oscurecer' y pide los que falten y la planta de luz antes de las 16:00; 2) al oscurecer mide con luxómetro (o con la app del celular como primera aproximación, sin valor oficial) y llena 'Iluminación de obra al oscurecer', corrigiendo escaleras, accesos y bordes de losa primero; 3) durante 2 semanas cuenta los casi accidentes nocturnos y el % de zonas que cumplen; adóptalo si llegas a 100 % de zonas y bajan los tropiezos y golpes.",
+      "fuentes": [
+        {
+          "titulo": "NOM-025-STPS-2008 Condiciones de iluminación en los centros de trabajo (PDF STPS): Tabla 1 niveles mínimos (20 lux exteriores de tránsito; 50 interiores de tránsito, escaleras e iluminación de emergencia; 100 circulación; 200 requerimiento visual simple; 300 distinción moderada; 500 distinción clara); Tabla 2 reflexión máx. 60 % paredes y 50 % plano de trabajo; 5.10 mantenimiento de luminarias; 5.11 iluminación de emergencia; Apéndice A puntos de medición (Tabla A1: 4, 9, 16 o 25 zonas según el índice de área) y luxómetro calibrado con exactitud ±5 %",
+          "url": "https://www.gob.mx/cms/uploads/attachment/file/680159/NOM-025-STPS-2008.pdf"
+        },
+        {
+          "titulo": "OSHA 29 CFR 1926.56, Tabla D-3 (referencia de EE. UU.): 3 fc ≈ 32 lux en colocación de concreto, excavaciones y accesos; 5 fc ≈ 54 lux iluminación general de obra y pasillos; 10 fc ≈ 108 lux talleres; 30 fc ≈ 323 lux primeros auxilios y oficinas",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.56"
+        },
+        {
+          "titulo": "Federal Register 1-jul-2025 (90 FR 28366) – OSHA propone eliminar 1926.26 y 1926.56 por considerar la falta de luz un peligro ya cubierto por la cláusula de deber general; a dic-2026 la página de OSHA la sigue listando como propuesta, sin regla final",
+          "url": "https://www.federalregister.gov/documents/2025/07/01/2025-11645/construction-illumination"
+        },
+        {
+          "titulo": "OSHA – Deregulatory Rulemaking (estado de las propuestas de jul-2025)",
+          "url": "https://www.osha.gov/deregulatory-rulemaking"
+        },
+        {
+          "titulo": "Public Citizen – comentario del 31-oct-2025 contra la eliminación de la norma de iluminación en construcción",
+          "url": "https://www.citizen.org/article/comments-to-osha-on-proposed-rescission-of-construction-illumination-requirements/"
+        },
+        {
+          "titulo": "Truper / Volteck – ficha REF-104L, reflector LED 100 W: 6,000 lm, IP65, 120°, 6500 K, IRC 70, 20,000 h",
+          "url": "https://www.truper.com/ficha_merca/ficha-print.php?code=48296"
+        },
+        {
+          "titulo": "Truper / Volteck – ficha REF-304LC, reflector LED 100 W: 8,000 lm, IP65, 3000 K, 30,000 h",
+          "url": "https://truper.com/ficha_merca/ficha-print.php?code=48335"
+        },
+        {
+          "titulo": "Cyberpuerta – Tecnolite 100LQLEDM65MVN, reflector LED 100 W, 8,000 lm, 6500 K: $357 (consultado 29-dic-2026, distribuidor, no sitio oficial de Tecnolite)",
+          "url": "https://www.cyberpuerta.mx/Hogar/Iluminacion/Reflectores/Tecnolite-Reflector-LED-100LQLEDM65MVN-6500K-100W-8000-Lumenes.html"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-29",
       "titulo": "Calidad: firmes sin grietas fuera de junta (separación, profundidad y hora de corte) y colados sin cangrejeras (cuántos vibradores pedir para el ritmo de la bomba y cómo meter la aguja)",
       "resumen": "Dos defectos de calidad que más reclamos dan y que se deciden el mismo día del colado. 1) 'Juntas de control en firmes' calcula la separación máxima (24 a 36 veces el espesor, tope 4.5 m, NRMCA CIP 6), los tableros parejos, la relación largo/ancho (≤ 1.5), los metros de corte con su costo y la profundidad del disco (1/4 del espesor, mínimo 2.5 cm). Ejemplo: firme de 10 cm en 18 × 9 m → 32 tableros de 2.25 m, 117 m de corte, disco a 2.5 cm. 2) 'Corte de juntas de control' es la hoja del frente: plano de tableros, sierra en obra, corte de prueba, hora dentro de la ventana (entrada temprana 1 a 4 h, convencional 4 a 12 h tras el acabado; ACI FAQ cita 2 a 6 h para aserrado temprano) y grietas a 24 h y 7 días. Novedad: Husqvarna lanzó el 21-abr-2026 la Soff-Cut 150 PACE, sierra de entrada temprana a batería (corte de 1 a 2 h tras el llaneado, profundidad máx. 1.5 in); un distribuidor de EE. UU. la publica en US$3,939 solo la máquina; no encontré precio ni distribuidor en México. 3) 'Vibrado del colado' usa la tabla de ACI 309R-05 para decir cuántos vibradores pedir según el ritmo de la bomba y el diámetro de la aguja, la separación entre inserciones (1.5 × radio), capas de 50 cm, 15 cm dentro de la capa anterior y sacar la aguja a 2.5 cm/s. Ejemplo: bomba a 20 m³/h con agujas de 50 mm en un muro de 20 cm × 3 m → 3 vibradores (2 + respaldo), inserciones cada 26 cm, 6 capas, 26 s para sacar la aguja. Mejora: 'Liberación de colado' ahora pide el número de vibradores calculado y, en firmes, el plano de tableros y la sierra confirmada.",
