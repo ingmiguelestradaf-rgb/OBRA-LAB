@@ -1,6 +1,48 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2026-12-31",
+      "titulo": "Costos: lo que sube la mano de obra el 1 de enero por la cuota patronal de cesantía y vejez 2027 (por trabajador y por cuadrilla) y la revisión de la primera raya y el primer pago IMSS del año; el Factor de salario real ya trae la tabla 2027",
+      "resumen": "Mañana cambia otra vez el costo de cada trabajador y casi nadie lo mete al precio unitario: la cuota patronal de cesantía en edad avanzada y vejez (CEAV) sube cada enero hasta 2030. En Tijuana el mínimo de la frontera ($462.91 en 2027) ya vale casi 4 UMA, así que cualquier oficial arriba del mínimo cae en el rango más alto y pasa de 7.513 % a 8.603 % del SBC (+1.090 puntos); el que gana el mínimo se queda en 3.150 %. 1) 'Cuota patronal IMSS de cesantía y vejez 2027' calcula el SBC, el rango, la tasa 2026/2027/2028 y el sobrecosto por día, mes, jornal y cuadrilla. Ejemplo: 8 oficiales a $650 diarios por 26 semanas → $7.43 más por día por trabajador, $8.67 por jornal y $10,824 para la cuadrilla; en 2028 la tasa sube a 9.694 %. 2) 'Primera raya y primer pago IMSS de 2027' es la lista para el administrador y el contador: mínimo de la frontera, tabla CEAV en el sistema, UMA 2027 (el INEGI la publica el 7 de enero, rige desde el 1 de febrero), pagos del 17 de febrero y del 17 de marzo, prima de riesgo de febrero e impuesto sobre nómina de BC. El ISN sigue en 4.25 % según la Ley de Hacienda; hay una iniciativa para bajarlo a mipymes pero no encontré tasa publicada para 2027 (confírmalo en el Periódico Oficial). Mejoras: 'Factor de salario real' ahora deja elegir el año de la tabla CEAV (2026, 2027 o 2028) y 'Cierre 2026 y arranque 2027' revisa la CEAV 2027.",
+      "herramientas": [
+        "calc-ceav-2027",
+        "fmt-nomina-imss-enero-2027",
+        "calc-salario-real",
+        "fmt-arranque-2027-contratos"
+      ],
+      "como_aplicarlo": "Esta semana: 1) corre 'Cuota patronal IMSS de cesantía y vejez 2027' para cada categoría de tu tabulador y suma el sobrecosto por jornal a los precios unitarios de lo que falta; 2) el lunes 4 de enero llena 'Primera raya y primer pago IMSS de 2027' con el contador y prueba el SUA con un trabajador al mínimo y uno arriba de 4 UMA; 3) el 17 de marzo compara la liquidación del bimestre contra la calculadora: si la diferencia es 0 y el costo de mano de obra de enero-febrero cuadra con el presupuesto, adopta la revisión como rutina de cada enero (sigue subiendo hasta 2030).",
+      "fuentes": [
+        {
+          "titulo": "PwC México – Incremento de cuotas patronales de la rama de cesantía en edad avanzada y vejez (27-oct-2022): tabla del transitorio 2023-2030; 2027: 3.150 / 3.807 / 5.276 / 6.157 / 6.745 / 7.164 / 7.479 / 8.603 %; 2028 tope 9.694 %; nota de que los primeros dos rangos se miden en salarios mínimos",
+          "url": "https://www.pwc.com/mx/es/impuestos/archivo/novedades-fiscales/2022/27-11-2022-incremento-de-cuotas-patronales-de-rama-de-cesantia-en-edad-avanzada.pdf"
+        },
+        {
+          "titulo": "Senhub – Cuotas IMSS 2027: cuánto sube cesantía y vejez para el patrón (26-dic-2026): misma tabla 2026 contra 2027; cuota obrera sigue en 1.125 %",
+          "url": "https://senhub.mx/blog/cuotas-imss-2027-cesantia-vejez"
+        },
+        {
+          "titulo": "Alegra – Costo patronal 2027 (22-dic-2026): tabla CEAV 2027, salario mínimo ZLFN $462.91 desde el 1 ene 2027 (DOF 21-dic-2026), UMA 2027 se publica en los primeros 10 días de enero y rige desde el 1 de febrero",
+          "url": "https://blog.alegra.com/mexico/costo-patronal-2027/"
+        },
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 diaria $117.31, mensual $3,566.22, anual $42,794.64, vigente desde el 1 de febrero de 2026",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        },
+        {
+          "titulo": "Merca2.0 (23-dic-2026) – El INEGI da a conocer la UMA 2027 el 7 de enero de 2027; rige del 1 de febrero de 2027 al 31 de enero de 2028",
+          "url": "https://www.merca20.com/uma-2027-inegi-dara-a-conocer-este-7-de-enero-las-nuevas-cifras-que-impactaran-multas-y-pagos/"
+        },
+        {
+          "titulo": "IDC – Impuesto sobre nóminas en Baja California: Ley de Hacienda del Estado art. 151-16, tasa 4.25 %",
+          "url": "https://idconline.mx/fiscal/impuestos-sobre-nominas/baja-california"
+        },
+        {
+          "titulo": "Grupo Animal (16-dic-2026) – Hacienda de BC pide presupuesto 2027, descarta alza de impuestos y menciona iniciativa para bajar el impuesto sobre remuneraciones a mipymes (sin tasa publicada)",
+          "url": "https://grupoanimal.mx/economia/presupuesto-baja-california"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-30",
       "titulo": "Seguridad: trabajar al oscurecer con la luz que pide la NOM-025-STPS (cuántos reflectores LED y qué planta de luz para un colado, armado o acabado) y hoja de medición con luxómetro por zona; el Recorrido de seguridad semanal ya revisa la iluminación",
       "resumen": "En diciembre oscurece antes de las 17:00 y los colados largos, el acabado de losas y las escaleras se quedan con 2 o 3 reflectores 'a ojo'. 1) 'Trabajar al oscurecer' usa el método de lúmenes (lux = n × lm × CU × FM / área) para decir cuántos reflectores LED poner y cuántos faltan, cada cuántos m², la potencia y la planta de luz mínima. Ejemplo: losa de 20 × 15 m a 200 lux (colado y armado, Tabla 1 de la NOM-025) con reflectores de 100 W y 8,000 lm → con los 4 que hay se tienen 34 lux (17 %); se necesitan 24, 2.4 kW y planta de 3.3 kVA. 2) 'Iluminación de obra al oscurecer' registra las lecturas del luxómetro en 4 a 25 zonas (Apéndice A, Tabla A1), el punto más oscuro, la luz de emergencia en sótanos y rutas (5.11) y el mantenimiento de reflectores (5.10). Datos de equipo verificados en fichas oficiales: Volteck REF-104L 100 W da 6,000 lm y el REF-304LC 100 W 8,000 lm (Truper, sin precio publicado); Tecnolite 100 W 8,000 lm a $357 en Cyberpuerta (distribuidor, 29-dic-2026; no verifiqué precio en el sitio de Tecnolite). Novedad: en EE. UU. OSHA propuso el 1-jul-2025 eliminar su norma de iluminación en construcción (1926.56, que pide solo 32 lux para colar); a diciembre de 2026 sigue como propuesta. En México la NOM-025-STPS-2008 sigue vigente y obliga. Mejora: el 'Recorrido de seguridad semanal' agrega la revisión de frentes nocturnos y lo marca como hallazgo crítico.",

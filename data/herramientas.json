@@ -8060,8 +8060,8 @@
       "id": "calc-salario-real",
       "tipo": "calculadora",
       "categoria": "Costos y estimaciones",
-      "titulo": "Factor de salario real 2026 (frontera norte): costo real del jornal y de la hora",
-      "resumen": "Calcula el factor de salario real (Fsr = Tp/Tl × (1 + Ps), Reglamento LOPSRM art. 191) con los datos 2026: salario mínimo de la Zona Libre de la Frontera Norte $440.87, UMA $117.31, cuotas IMSS con la tabla CEAV patronal por rango, INFONAVIT 5 %, prima de riesgo de trabajo e impuesto sobre nómina de Baja California 4.25 %. Te da el costo real del jornal, el costo por hora con la jornada que elijas (48 h hoy, 46 h desde enero 2027) y el costo anual del trabajador para el patrón.",
+      "titulo": "Factor de salario real 2026–2027 (frontera norte): costo real del jornal y de la hora, con la tabla CEAV del año que elijas",
+      "resumen": "Calcula el factor de salario real (Fsr = Tp/Tl × (1 + Ps), Reglamento LOPSRM art. 191) con los datos 2026: salario mínimo de la Zona Libre de la Frontera Norte $440.87, UMA $117.31, cuotas IMSS con la tabla CEAV patronal por rango, INFONAVIT 5 %, prima de riesgo de trabajo e impuesto sobre nómina de Baja California 4.25 %. Te da el costo real del jornal, el costo por hora con la jornada que elijas (48 h hoy, 46 h desde enero 2027) y el costo anual del trabajador para el patrón. Mejora 31-dic-2026: ahora eliges el año de la tabla de cesantía y vejez patronal (2026, 2027 o 2028); para 2027 captura salario mínimo 462.91, año 2027 y jornada 46 h (la UMA 2027 se publica el 7 de enero y rige desde el 1 de febrero).",
       "agregada": "2026-10-29",
       "entradas": [
         {
@@ -8141,6 +8141,12 @@
           "label": "Horas de la jornada semanal (48 en 2026, 46 en 2027, 44 en 2028)",
           "unidad": "h/sem",
           "valor": 48
+        },
+        {
+          "id": "AN",
+          "label": "Año de la tabla CEAV patronal (2026, 2027 o 2028)",
+          "unidad": "año",
+          "valor": 2026
         }
       ],
       "salidas": [
@@ -8163,34 +8169,34 @@
           "decimales": 2
         },
         {
-          "label": "Cuota CEAV patronal según rango del SBC",
-          "formula": "(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)",
+          "label": "Cuota CEAV patronal según rango del SBC y año elegido",
+          "formula": "(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))",
           "unidad": "%",
           "decimales": 3
         },
         {
           "label": "Cargas patronales Ps (IMSS + INFONAVIT + nómina) sobre el SBC",
-          "formula": "100*((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365)",
+          "formula": "100*((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365)",
           "unidad": "%",
           "decimales": 1
         },
         {
           "label": "FACTOR DE SALARIO REAL (Fsr)",
-          "formula": "((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))",
+          "formula": "((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))",
           "unidad": "",
           "decimales": 4,
           "destacar": true
         },
         {
           "label": "Salario real: costo de cada jornal trabajado",
-          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))",
+          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))",
           "unidad": "$/jornal",
           "decimales": 2,
           "destacar": true
         },
         {
           "label": "Costo por hora efectiva (6 jornales por semana)",
-          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))*6/H",
+          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))*6/H",
           "unidad": "$/h",
           "decimales": 2
         },
@@ -8202,7 +8208,7 @@
         },
         {
           "label": "Costo anual del trabajador para la empresa",
-          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513)+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))*(365-DES-VAC-FES-NOL)",
+          "formula": "SD*((365+AG+VAC*PV/100)/(365-DES-VAC-FES-NOL))*(1+((0.204*UMA+0.011*Math.max(SD*(365+AG+VAC*PV/100)/365-3*UMA,0)+(SD*(365+AG+VAC*PV/100)/365)*((1.05+0.70+1.75+1.00+2.00+(AN>=2028?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.939:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.701:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.759:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?7.464:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.967:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?8.345:9.694):AN>=2027?(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.807:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?5.276:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?6.157:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.745:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?7.164:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?7.479:8.603):(SD<=SM?3.15:(SD*(365+AG+VAC*PV/100)/365)/UMA<=1.5?3.676:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2?4.851:(SD*(365+AG+VAC*PV/100)/365)/UMA<=2.5?5.556:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3?6.026:(SD*(365+AG+VAC*PV/100)/365)/UMA<=3.5?6.361:(SD*(365+AG+VAC*PV/100)/365)/UMA<=4?6.613:7.513))+RT+INF+ISN)/100)))/(SD*(365+AG+VAC*PV/100)/365))*(365-DES-VAC-FES-NOL)",
           "unidad": "$/año",
           "decimales": 0
         }
@@ -8215,7 +8221,8 @@
         "Para obra que se ejecute en 2027 cambia las horas a 46: el jornal cuesta lo mismo pero cada hora sube 4.3 %; si el rendimiento por hora no mejora, súbelo al precio o al programa.",
         "Revisa los resultados con tu contador: el ISN y las cuotas exactas dependen de las percepciones integradas; esta calculadora usa las tasas 2026 publicadas y el tope de 25 UMA no está considerado.",
         "Para el pago de aguinaldo de diciembre y los finiquitos de quien termina su frente usa la calculadora 'Aguinaldo 2026 y finiquito': ahí se ven en pesos los días de aguinaldo, vacaciones y prima vacacional que aquí entran al factor.",
-        "Para precios de 2027 cambia el salario mínimo a $462.91 y las horas a 46. La UMA 2027 se publica en enero y aplica desde el 1 de febrero: hasta entonces deja $117.31. Revisa también la tabla de cuotas CEAV, que la calculadora trae con las tasas 2026."
+        "Para precios de 2027 cambia el salario mínimo a $462.91 y las horas a 46. La UMA 2027 se publica en enero y aplica desde el 1 de febrero: hasta entonces deja $117.31. Revisa también la tabla de cuotas CEAV, que la calculadora trae con las tasas 2026.",
+        "Para 2027: cambia el salario mínimo a 462.91, el año CEAV a 2027 y la jornada a 46 h; compara el Fsr contra el de 2026 y lleva la diferencia a tus precios unitarios (detalle por categoría en 'Cuota patronal IMSS de cesantía y vejez 2027')."
       ],
       "fuentes": [
         {
@@ -15136,6 +15143,7 @@
         "Salario de cada trabajador revisado contra el salario mínimo 2027 de la Zona Libre de la Frontera Norte; nadie queda por debajo desde el 1 de enero",
         "Salario base de cotización actualizado en IDSE / SUA con el nuevo salario mínimo (y la UMA en febrero); cuota obrera de los trabajadores de salario mínimo a cargo del patrón",
         "Factor de salario real y precios unitarios internos recalculados con el salario 2027 y la jornada de 46 h",
+        "Cuota patronal de cesantía y vejez 2027 incluida en el costo de mano de obra (hasta +1.090 puntos sobre el SBC para quien gana arriba del mínimo; revisar con 'Cuota patronal IMSS de cesantía y vejez 2027')",
         "Programa de obra 2027 revisado con la producción semanal reducida (o con cuadrillas extra) y holguras de la ruta crítica verificadas",
         "Contrato con el cliente revisado: si tiene ajuste de costos, preparado el soporte (índices INEGI, tabulador, nómina); si es precio alzado, documentado el riesgo y la reserva",
         "Obra pública: solicitud de ajuste de costos (LOPSRM art. 57) programada con los índices del periodo y sin dejar vencer el plazo",
@@ -22727,6 +22735,239 @@
         {
           "titulo": "For Construction Pros – Kim Basham: Rules for Designing Contraction Joints (cita ACI 302.1R-15 y ACI 360R-10)",
           "url": "https://www.forconstructionpros.com/concrete/article/20999043/rules-for-designing-contraction-joints"
+        }
+      ]
+    },
+    {
+      "id": "calc-ceav-2027",
+      "tipo": "calculadora",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Cuota patronal IMSS de cesantía y vejez 2027: cuánto sube el 1 de enero por trabajador y por cuadrilla según su salario (en la frontera casi todo oficial ya cae en el rango más alto), y lo que viene en 2028",
+      "resumen": "El 1 de enero de 2027 sube otra vez la cuota patronal de cesantía en edad avanzada y vejez (CEAV), como cada año hasta 2030 (transitorio segundo del decreto de reforma a la Ley del Seguro Social, DOF 16-dic-2020). El aumento depende del salario base de cotización (SBC) medido en veces la UMA: quien gana el salario mínimo se queda en 3.150 %, pero en Tijuana el mínimo de la frontera ($462.91 en 2027) ya equivale a casi 4 UMA, así que cualquier oficial arriba del mínimo cae en '4.01 UMA en adelante' y pasa de 7.513 % a 8.603 % (+1.090 puntos). La calculadora integra el SBC con aguinaldo y prima vacacional, te dice en qué rango cae, la tasa 2026, 2027 y 2028, y el sobrecosto por día, por mes, por jornal trabajado y para toda la cuadrilla en lo que falta de obra. Ejemplo verificado: oficial con $650 diarios (SBC $682.05 = 5.81 UMA), 8 trabajadores y 26 semanas por delante → +1.090 puntos, $7.43 más por día calendario, $226 al mes por trabajador, $8.67 por jornal trabajado y $10,824 más para la cuadrilla en 26 semanas; en 2028 la tasa sube a 9.694 %. Ayudante al mínimo ($462.91) → se queda en 3.150 %, sin aumento. Indicador que mejora: diferencia entre las cuotas IMSS presupuestadas y las del SUA (meta: 0) y precio unitario de mano de obra actualizado antes de la primera estimación de 2027. En enero usa la UMA 2026 ($117.31): la UMA 2027 la publica el INEGI el 7 de enero y rige desde el 1 de febrero; cámbiala ese día.",
+      "agregada": "2026-12-31",
+      "entradas": [
+        {
+          "id": "SD",
+          "label": "Salario diario nominal 2027 de la categoría (oficial, ayudante, fierrero…)",
+          "unidad": "$/día",
+          "valor": 650
+        },
+        {
+          "id": "N",
+          "label": "Trabajadores de esa categoría en la obra",
+          "unidad": "trab.",
+          "valor": 8
+        },
+        {
+          "id": "SEM",
+          "label": "Semanas de obra que faltan con esa cuadrilla",
+          "unidad": "sem",
+          "valor": 26
+        },
+        {
+          "id": "SM",
+          "label": "Salario mínimo diario Zona Libre de la Frontera Norte 2027 (Conasami)",
+          "unidad": "$/día",
+          "valor": 462.91
+        },
+        {
+          "id": "UMA",
+          "label": "UMA diaria vigente (117.31 hasta el 31 ene 2027; cámbiala por la UMA 2027 desde el 1 feb)",
+          "unidad": "$/día",
+          "valor": 117.31
+        },
+        {
+          "id": "AG",
+          "label": "Días de aguinaldo (mínimo LFT 15)",
+          "unidad": "días",
+          "valor": 15
+        },
+        {
+          "id": "VAC",
+          "label": "Días de vacaciones (12 el primer año)",
+          "unidad": "días",
+          "valor": 12
+        },
+        {
+          "id": "PV",
+          "label": "Prima vacacional (mínimo 25 %)",
+          "unidad": "%",
+          "valor": 25
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Salario base de cotización integrado (SBC, tope 25 UMA)",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)",
+          "unidad": "$/día",
+          "decimales": 2
+        },
+        {
+          "label": "Veces UMA del SBC (define el rango de la tabla)",
+          "formula": "((SD*(365+AG+VAC*PV/100)/365)/UMA)",
+          "unidad": "UMA",
+          "decimales": 2
+        },
+        {
+          "label": "Tasa CEAV patronal 2026",
+          "formula": "((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513)",
+          "unidad": "%",
+          "decimales": 3
+        },
+        {
+          "label": "TASA CEAV PATRONAL 2027 (desde el 1 de enero)",
+          "formula": "((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)",
+          "unidad": "%",
+          "decimales": 3,
+          "destacar": true
+        },
+        {
+          "label": "Aumento de la tasa 2027 contra 2026",
+          "formula": "((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513)",
+          "unidad": "puntos",
+          "decimales": 3
+        },
+        {
+          "label": "Sobrecosto por trabajador por día calendario (la cuota corre los 7 días)",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*(((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513))/100",
+          "unidad": "$/día",
+          "decimales": 2
+        },
+        {
+          "label": "Sobrecosto por trabajador al mes (30.4 días)",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*(((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513))/100*30.4",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "Sobrecosto por jornal trabajado (6 jornales por semana), para tu precio unitario",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*(((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513))/100*7/6",
+          "unidad": "$/jornal",
+          "decimales": 2
+        },
+        {
+          "label": "SOBRECOSTO DE LA CUADRILLA EN LO QUE FALTA DE OBRA",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*(((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.676:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?4.851:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?5.556:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.026:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?6.361:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?6.613:7.513))/100*7*SEM*N",
+          "unidad": "$",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "CEAV patronal 2027 por trabajador por bimestre (61 días, la que pagas el 17 de marzo por ene-feb)",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603)/100*61",
+          "unidad": "$/bimestre",
+          "decimales": 0
+        },
+        {
+          "label": "Tasa CEAV patronal 2028 (para contratos que cruzan al 1 ene 2028)",
+          "formula": "((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.939:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.701:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.759:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?7.464:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.967:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?8.345:9.694)",
+          "unidad": "%",
+          "decimales": 3
+        },
+        {
+          "label": "Sobrecosto adicional por trabajador al mes en 2028 contra 2027",
+          "formula": "Math.min((SD*(365+AG+VAC*PV/100)/365),25*UMA)*(((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.939:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.701:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.759:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?7.464:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.967:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?8.345:9.694)-((SD<=SM)?3.15:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=1.5?3.807:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2?5.276:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=2.5?6.157:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3?6.745:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=3.5?7.164:((SD*(365+AG+VAC*PV/100)/365)/UMA)<=4?7.479:8.603))/100*30.4",
+          "unidad": "$/mes",
+          "decimales": 0
+        }
+      ],
+      "como_usar": [
+        "Corre una vez por categoría de tu tabulador 2027 (ayudante, oficial, fierrero, carpintero, cabo) con el salario diario que vas a pagar desde la primera raya de enero; deja la UMA en 117.31 hasta el 31 de enero.",
+        "Lee el rango: si el salario es el mínimo de la frontera no cambia (3.150 %); si es mayor, en Tijuana casi siempre cae arriba de 4 UMA y sube 1.090 puntos. Anota la tasa 2027 en el 'Factor de salario real' (ya tiene el año 2027 para elegir).",
+        "Multiplica el 'sobrecosto por jornal trabajado' por el rendimiento de tu precio unitario (jornales por m², m³ o kg) y súmalo al costo de mano de obra de lo que falta; si hay ajuste de costos en el contrato, guárdalo como soporte.",
+        "Con el 'sobrecosto de la cuadrilla' de cada categoría, actualiza el cierre mensual de costos y, si el contrato es a precio alzado, súbelo al registro de riesgos de costo.",
+        "Del 7 al 31 de enero, cuando el INEGI publique la UMA 2027, cambia la UMA y vuelve a correr: el rango puede moverse un poco desde el 1 de febrero.",
+        "Revisa la primera liquidación del SUA de 2027 (bimestre enero-febrero, se paga a más tardar el 17 de marzo) contra la salida 'CEAV por bimestre'; si no cuadra, tu software de nómina no tiene la tabla 2027."
+      ],
+      "fuentes": [
+        {
+          "titulo": "PwC México – Incremento de cuotas patronales de la rama de cesantía en edad avanzada y vejez (27-oct-2022): tabla del transitorio 2023-2030; 2027: 3.150 / 3.807 / 5.276 / 6.157 / 6.745 / 7.164 / 7.479 / 8.603 %; 2028 tope 9.694 %; nota de que los primeros dos rangos se miden en salarios mínimos",
+          "url": "https://www.pwc.com/mx/es/impuestos/archivo/novedades-fiscales/2022/27-11-2022-incremento-de-cuotas-patronales-de-rama-de-cesantia-en-edad-avanzada.pdf"
+        },
+        {
+          "titulo": "Senhub – Cuotas IMSS 2027: cuánto sube cesantía y vejez para el patrón (26-dic-2026): misma tabla 2026 contra 2027; cuota obrera sigue en 1.125 %",
+          "url": "https://senhub.mx/blog/cuotas-imss-2027-cesantia-vejez"
+        },
+        {
+          "titulo": "Alegra – Costo patronal 2027 (22-dic-2026): tabla CEAV 2027, salario mínimo ZLFN $462.91 desde el 1 ene 2027 (DOF 21-dic-2026), UMA 2027 se publica en los primeros 10 días de enero y rige desde el 1 de febrero",
+          "url": "https://blog.alegra.com/mexico/costo-patronal-2027/"
+        },
+        {
+          "titulo": "INEGI – Comunicado 1/26: UMA 2026 diaria $117.31, mensual $3,566.22, anual $42,794.64, vigente desde el 1 de febrero de 2026",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        },
+        {
+          "titulo": "Merca2.0 (23-dic-2026) – El INEGI da a conocer la UMA 2027 el 7 de enero de 2027; rige del 1 de febrero de 2027 al 31 de enero de 2028",
+          "url": "https://www.merca20.com/uma-2027-inegi-dara-a-conocer-este-7-de-enero-las-nuevas-cifras-que-impactaran-multas-y-pagos/"
+        }
+      ]
+    },
+    {
+      "id": "fmt-nomina-imss-enero-2027",
+      "tipo": "formato",
+      "categoria": "Costos y estimaciones",
+      "titulo": "Primera raya y primer pago IMSS de 2027 en la obra: salario mínimo de la frontera, tabla CEAV 2027, UMA del 1 de febrero, prima de riesgo de febrero e impuesto sobre nómina de BC, revisados antes de que te cobren de más o te multen",
+      "resumen": "Lista de revisión para el administrador de obra y el contador entre el 1 de enero y el 17 de marzo de 2027, cuando se juntan cinco cambios que pegan al costo de la mano de obra: 1) salario mínimo ZLFN $462.91 desde el 1 de enero; 2) cuota patronal de cesantía y vejez 2027 (sube hasta 1.090 puntos para quien gana arriba del mínimo); 3) UMA 2027, que el INEGI publica el 7 de enero y rige desde el 1 de febrero (cambia rangos CEAV, cuota fija y excedente de enfermedades y maternidad); 4) la determinación anual de la prima de riesgo de trabajo en febrero; 5) el impuesto sobre nómina de Baja California, 4.25 % en la Ley de Hacienda vigente, con una iniciativa en curso para bajarlo que a hoy no tiene tasa publicada (confírmalo antes de presupuestar). Cada punto tiene Cumple / No / N/A, responsable y fecha. Indicador: diferencias entre la nómina presupuestada y la liquidación real del SUA (meta 0) y 0 multas o capitales constitutivos por salarios mal reportados.",
+      "agregada": "2026-12-31",
+      "campos": [
+        "Obra / registro patronal IMSS / registro de obra en SIROC",
+        "Administrador de obra / contador o despacho de nómina / superintendente",
+        "Salario mínimo ZLFN 2027 aplicado ($462.91) y fecha de la primera raya de 2027",
+        "UMA usada en enero ($117.31) y UMA 2027 publicada por el INEGI (fecha y valor)",
+        "Trabajadores por categoría con su salario diario 2027 y SBC integrado",
+        "Tasa CEAV patronal 2027 aplicada por categoría (de 'Cuota patronal IMSS de cesantía y vejez 2027')",
+        "Prima de riesgo de trabajo vigente y prima determinada en febrero de 2027",
+        "Tasa de impuesto sobre nómina BC aplicada (4.25 % o 3 % por decreto para empresas de hasta 50 trabajadores al corriente) y fundamento",
+        "Diferencia entre cuotas presupuestadas y liquidación SUA del periodo ($)",
+        "Elaboró / Revisó (superintendente) / Autorizó (gerente)"
+      ],
+      "items": [
+        "Nadie cobra menos de $462.91 diarios desde el 1 de enero (raya semanal completa ≥ $3,240.37)",
+        "Modificaciones de salario reportadas en IDSE dentro de los 5 días hábiles siguientes al cambio",
+        "Software de nómina o SUA con la tabla de cesantía y vejez patronal 2027 cargada (probado con un trabajador al mínimo y uno arriba de 4 UMA)",
+        "Trabajadores de salario mínimo con la tasa CEAV de 3.150 % y la cuota obrera a cargo del patrón",
+        "Factor de salario real y precios unitarios internos recalculados con el salario 2027, la tasa CEAV 2027 y la jornada de 46 h",
+        "Cuotas IMSS mensuales de enero pagadas a más tardar el 17 de febrero",
+        "Bimestre enero-febrero de retiro, cesantía y vejez e INFONAVIT pagado a más tardar el 17 de marzo y cotejado contra la calculadora",
+        "UMA 2027 capturada en el sistema desde el 1 de febrero (no antes) y rangos CEAV revisados de nuevo",
+        "Determinación anual de la prima de riesgo de trabajo presentada en febrero con los accidentes de 2026 (revisada con 'Prima de riesgo de trabajo IMSS')",
+        "Accidentes de trayecto excluidos de la siniestralidad y cada incapacidad respaldada con su ST-7 / ST-2",
+        "Tasa de impuesto sobre nómina BC confirmada en el Periódico Oficial del Estado antes de la primera declaración de 2027 (si se aprueba la reducción, aplicarla desde su entrada en vigor, no antes)",
+        "Subcontratistas y destajistas con REPSE avisados de los cambios y con sus precios 2027 firmados (el costo patronal de su gente es suyo, pero tú respondes solidariamente si no pagan)",
+        "Listados del SUA de la obra (SIROC) del bimestre conciliados contra la lista de asistencia",
+        "Diferencia contra el presupuesto anotada en el cierre mensual de costos y, si el contrato tiene ajuste de costos, guardada como soporte"
+      ],
+      "como_usar": [
+        "Llénalo con el contador en la primera semana de enero; marca No en lo que falte y pon responsable y fecha.",
+        "Corre 'Cuota patronal IMSS de cesantía y vejez 2027' por categoría y anota la tasa y el sobrecosto en los campos; con eso actualiza el 'Factor de salario real' eligiendo el año 2027.",
+        "El 7 de enero revisa la UMA 2027 publicada por el INEGI; captúrala en el sistema para las cuotas desde el 1 de febrero y vuelve a revisar los rangos.",
+        "En febrero, antes de presentar la prima de riesgo, revisa la siniestralidad de 2026 con nómina; el 17 de febrero y el 17 de marzo compara lo pagado contra lo presupuestado.",
+        "Pasa las diferencias al 'Cierre mensual de costos por partida' y, si el contrato lo permite, al soporte del ajuste de costos."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Alegra – Costo patronal 2027 (22-dic-2026): salario mínimo, CEAV 2027, UMA y jornada de 46 h",
+          "url": "https://blog.alegra.com/mexico/costo-patronal-2027/"
+        },
+        {
+          "titulo": "Senhub – Cuotas IMSS 2027: cesantía y vejez (26-dic-2026)",
+          "url": "https://senhub.mx/blog/cuotas-imss-2027-cesantia-vejez"
+        },
+        {
+          "titulo": "IDC – Impuesto sobre nóminas en Baja California: Ley de Hacienda del Estado art. 151-16, tasa 4.25 %",
+          "url": "https://idconline.mx/fiscal/impuestos-sobre-nominas/baja-california"
+        },
+        {
+          "titulo": "Grupo Animal (16-dic-2026) – Hacienda de BC pide presupuesto 2027, descarta alza de impuestos y menciona iniciativa para bajar el impuesto sobre remuneraciones a mipymes (sin tasa publicada)",
+          "url": "https://grupoanimal.mx/economia/presupuesto-baja-california"
+        },
+        {
+          "titulo": "ZETA Tijuana (22-dic-2025) – Se descarta bajar el ISN de 4.25 % a 3 %; decreto de 3 % para empresas de hasta 50 empleados al corriente",
+          "url": "https://zetatijuana.com/2025/12/descartan-reduccion-del-impuesto-sobre-nomina-como-pidieron-empresarios/"
+        },
+        {
+          "titulo": "INEGI – UMA 2026 (comunicado 1/26)",
+          "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
         }
       ]
     }
