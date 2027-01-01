@@ -14913,6 +14913,7 @@
         "Escaleras para trabajos eléctricos de madera o fibra de vidrio, no de aluminio (NOM-031 16.6 h y 16.14 d)",
         "Líneas aéreas de CFE identificadas en el plano de la obra; bombas, grúas, retros y andamios con distancia de la Tabla 7 calculada y señal de altura o tapial a menos de 3 m (NOM-031 11.2 k y 16.9 e, f)",
         "Nadie acerca varillas, tubos, perfiles, flexómetros metálicos ni reglas de aluminio a cables energizados (NOM-029 10.2 i)",
+        "Una vez al mes, tablero provisional revisado con cámara térmica a la hora de más carga (≥ 40 % de la normal): ΔT ≤ 3 °C entre fases iguales o el hallazgo con orden y fecha; > 15 °C entre fases se desenergiza y repara hoy (calculadora 'Cámara térmica en el celular')",
         "Extintor de CO₂ o ABC junto al tablero principal y la planta de luz"
       ],
       "como_usar": [
@@ -22968,6 +22969,303 @@
         {
           "titulo": "INEGI – UMA 2026 (comunicado 1/26)",
           "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf"
+        }
+      ]
+    },
+    {
+      "id": "calc-termografia-celular",
+      "tipo": "calculadora",
+      "categoria": "Herramientas digitales",
+      "titulo": "Cámara térmica en el celular: ¿alcanza a medir esta conexión o zona desde aquí? Tamaño del píxel, distancia máxima, carga del circuito y gravedad del punto caliente (criterios ΔT de NETA)",
+      "resumen": "Una cámara térmica de celular (Flir Edge Pro, Topdon TC002C Duo, HIKMICRO Mini2 Plus) tiene pocos píxeles: si el tornillo o la terminal que revisas ocupa menos de 3 × 3 píxeles, la lectura sale más fría de lo real y el problema pasa como 'normal'. Con el campo de visión y la resolución nativa de la hoja técnica calcula cuánto mide un píxel a tu distancia, el objeto más chico que puedes medir y a qué distancia máxima acercarte. Con la corriente al medir y la normal del circuito ves si la carga alcanza el 40 % mínimo (NFPA 70B) y estimas cuánto subiría el ΔT a plena carga (el calor crece con I²). Al final clasifica el punto caliente con los rangos de la Tabla 100.18 de NETA: entre fases o componentes iguales (1–3 °C posible, 4–15 °C probable, > 15 °C reparar ya) y sobre el aire ambiente (hasta 10, 20, 40 y > 40 °C). Sirve para tableros provisionales y definitivos, centros de carga antes de la UVIE y motores de bombas; no sustituye la revisión del electricista con la instalación desenergizada.",
+      "agregada": "2027-01-01",
+      "entradas": [
+        {
+          "id": "fovh",
+          "label": "Campo de visión horizontal de la cámara (hoja técnica; Flir Edge Pro 54°, Topdon TC002C Duo 56° o 50° según la página, HIKMICRO Mini2 Plus 25°)",
+          "unidad": "°",
+          "valor": 54
+        },
+        {
+          "id": "px",
+          "label": "Píxeles horizontales NATIVOS del sensor (no los de 'superresolución'; Flir Edge Pro 160, Topdon y HIKMICRO 256)",
+          "unidad": "px",
+          "valor": 160
+        },
+        {
+          "id": "d",
+          "label": "Distancia de la cámara al objeto (frente al tablero con la puerta abierta, a distancia segura)",
+          "unidad": "m",
+          "valor": 1
+        },
+        {
+          "id": "obj",
+          "label": "Tamaño del objeto que quieres medir (terminal, zapata o tornillo de un interruptor ≈ 10 a 20 mm; mancha de humedad ≈ 300 mm)",
+          "unidad": "mm",
+          "valor": 20
+        },
+        {
+          "id": "Im",
+          "label": "Corriente del circuito al momento de medir (gancho amperimétrico)",
+          "unidad": "A",
+          "valor": 30
+        },
+        {
+          "id": "In",
+          "label": "Corriente normal o de diseño del circuito (la más alta con la que trabaja: colado, soldadoras, bomba)",
+          "unidad": "A",
+          "valor": 60
+        },
+        {
+          "id": "dts",
+          "label": "ΔT medido contra la fase o componente igual con la misma carga (punto más caliente − el de referencia)",
+          "unidad": "°C",
+          "valor": 8
+        },
+        {
+          "id": "dta",
+          "label": "ΔT del punto más caliente contra el aire ambiente del tablero",
+          "unidad": "°C",
+          "valor": 18
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Tamaño de un píxel (IFOV) en milirradianes",
+          "formula": "fovh*Math.PI/180/px*1000",
+          "unidad": "mrad",
+          "decimales": 2
+        },
+        {
+          "label": "Lo que mide un píxel a esa distancia",
+          "formula": "d*1000*fovh*Math.PI/180/px",
+          "unidad": "mm",
+          "decimales": 1
+        },
+        {
+          "label": "Objeto mínimo medible con exactitud (3 × 3 píxeles)",
+          "formula": "3*d*1000*fovh*Math.PI/180/px",
+          "unidad": "mm",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "Tamaño del objeto ÷ objeto mínimo (verde ≥ 1 la lectura vale; amarillo 0.67 a 1 solo sirve para ubicar; rojo: acércate)",
+          "formula": "obj/(3*d*1000*fovh*Math.PI/180/px)",
+          "unidad": "veces",
+          "decimales": 2,
+          "destacar": true,
+          "semaforo": [
+            1,
+            0.67
+          ]
+        },
+        {
+          "label": "Distancia máxima para medir ese objeto con 3 × 3 píxeles",
+          "formula": "obj/(3*fovh*Math.PI/180/px)/1000",
+          "unidad": "m",
+          "decimales": 2,
+          "destacar": true
+        },
+        {
+          "label": "Carga del circuito al medir (verde ≥ 60 %; amarillo 40 a 60 % válido según NFPA 70B; rojo < 40 %: repite con más carga)",
+          "formula": "Im/In*100",
+          "unidad": "%",
+          "decimales": 0,
+          "semaforo": [
+            60,
+            40
+          ]
+        },
+        {
+          "label": "ΔT entre similares estimado a la corriente normal (ΔT × (In/Im)², estimación; NETA evalúa lo medido)",
+          "formula": "dts*Math.pow(In/Im,2)",
+          "unidad": "°C",
+          "decimales": 1
+        },
+        {
+          "label": "Gravedad entre similares con lo medido (0 sin hallazgo; 1 posible, investigar; 2 probable, reparar cuando se pueda; 3 reparar de inmediato)",
+          "formula": "dts<1?0:dts<4?1:dts<=15?2:3",
+          "unidad": "nivel",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Margen contra los 15 °C de reparación inmediata entre similares (verde ≥ 12: ΔT ≤ 3 °C; amarillo 0 a 12; rojo: reparar ya)",
+          "formula": "15-dts",
+          "unidad": "°C",
+          "decimales": 1,
+          "semaforo": [
+            12,
+            0
+          ]
+        },
+        {
+          "label": "Gravedad sobre el ambiente (0 sin hallazgo; 1 posible ≤ 10 °C; 2 probable ≤ 20 °C; 3 vigilar hasta reparar ≤ 40 °C; 4 reparar de inmediato)",
+          "formula": "dta<1?0:dta<11?1:dta<21?2:dta<=40?3:4",
+          "unidad": "nivel",
+          "decimales": 0
+        },
+        {
+          "label": "Margen contra los 40 °C sobre ambiente de reparación inmediata (verde ≥ 30; amarillo 0 a 30; rojo: reparar ya)",
+          "formula": "40-dta",
+          "unidad": "°C",
+          "decimales": 1,
+          "semaforo": [
+            30,
+            0
+          ]
+        }
+      ],
+      "como_usar": [
+        "Copia de la hoja técnica de tu cámara el campo de visión horizontal y los píxeles NATIVOS (la 'superresolución' de 480 × 360 o 512 × 384 es interpolada y no cuenta). Ejemplo Flir Edge Pro: 54° y 160 px → a 1 m cada píxel mide 5.9 mm y lo mínimo medible es 17.7 mm; una terminal de 20 mm se mide a no más de 1.13 m. Con una Topdon de 256 px y 56° el mínimo a 1 m baja a 11.5 mm.",
+        "Pide al electricista que abra el tablero con su EPP y mide con el gancho la corriente de cada circuito. Si la carga queda en rojo (< 40 % de la normal), programa la revisión durante el colado, con las soldadoras o la bomba trabajando.",
+        "Toma la imagen de frente, a la distancia que dio la calculadora o menos, con emisividad 0.95 y sin apuntar a cobre o aluminio pelado ni a tornillos brillantes (reflejan y marcan frío): mide sobre el aislamiento o la etiqueta junto a la terminal.",
+        "Captura el ΔT contra la fase igual y contra el aire. Nivel 1: vuelve a revisar la próxima semana; nivel 2: orden de reapriete o cambio con fecha; nivel 3 (o 4 sobre ambiente): desenergiza y repara hoy. Regístralo en 'Inspección termográfica con cámara de celular'.",
+        "Indicador PDCA (4 semanas): puntos calientes encontrados y corregidos, paros por disparo de interruptores o fallas del tablero provisional por mes, antes y después de la revisión mensual con cámara."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Teledyne FLIR – Understanding Distance:Size Ratio: tamaño de un píxel (IFOV) a la distancia de medición y recomendación de cubrir el punto caliente con al menos 3 × 3 píxeles; el zoom digital no mejora la exactitud",
+          "url": "https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/"
+        },
+        {
+          "titulo": "Guía de estudio ITC nivel 2 (tercero, no la norma) – ANSI/NETA Tabla 100.18: ΔT entre componentes similares 1–3 °C posible deficiencia, 4–15 °C probable, > 15 °C reparar de inmediato; sobre ambiente 1–10, 11–20, 21–40 y > 40 °C; NFPA 70B 2023 §7.4.5: carga no menor a 40 % si no se puede a carga normal",
+          "url": "https://open-exam-prep.com/study-guides/itc-ir-level-2/severity-classification/neta-ats-criteria"
+        },
+        {
+          "titulo": "Eaton – Delta T: NETA pide acción inmediata con ΔT > 15 °C entre componentes similares o > 40 °C sobre el aire ambiente",
+          "url": "https://www.eaton.com/us/en-us/products/asset-maintenance-solutions/library/articles/delta-t.html"
+        },
+        {
+          "titulo": "Fluke – Cámaras termográficas en inspecciones eléctricas: medir con al menos 40 % de carga (NFPA 70B); el calor de una conexión floja crece con el cuadrado de la corriente (P = I²R)",
+          "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/electrical-systems"
+        },
+        {
+          "titulo": "Teledyne FLIR – Flir Edge Pro (antes FLIR ONE Edge Pro), tienda oficial EUA, 1-ene-2027: USD 406.99 (precio anterior USD 529); 160 × 120 px nativos, FOV 54° × 42°, 70 mK, ±3 °C o ±5 %, -20 a 400 °C, inalámbrica por Wi-Fi, IP54, caída de 2 m, 2 h 30 min de batería, iOS 17+ y Android 13+",
+          "url": "https://www.flir.com/products/flir-edge-pro/"
+        },
+        {
+          "titulo": "TOPDON USA – TC002C Duo (tienda oficial, 1-ene-2027): USD 299.00, aparece agotada; 256 × 192 px nativos (512 × 384 con superresolución), < 40 mK, ±2 °C o ±2 %, -20 a 550 °C, USB-C para iPhone, Android y Windows, app TopInfrared; FOV 56° × 42°",
+          "url": "https://www.topdon.us/products/tc002c-duo"
+        },
+        {
+          "titulo": "Batronix (distribuidor en Alemania, 1-ene-2027) – HIKMICRO Mini2 Plus V2: 256 × 192 px, FOV 25° × 18.8°, < 40 mK, ±2 °C o ±2 %; 256.66 € con IVA (no se encontró precio oficial en USD ni en México)",
+          "url": "https://www.batronix.com/shop/thermal-cameras/hikmicro/hikmicro-Mini2-Plus-V2.html"
+        }
+      ]
+    },
+    {
+      "id": "fmt-inspeccion-termografica",
+      "tipo": "formato",
+      "categoria": "Herramientas digitales",
+      "titulo": "Inspección termográfica con cámara de celular en obra: tableros y conexiones bajo carga, y búsqueda de humedad en azoteas, losas y muros (ubicar con la cámara, confirmar con medidor o cala)",
+      "resumen": "Hoja para cada recorrido con cámara térmica. Dos partes: (1) eléctrica — tablero provisional, centros de carga y motores, medidos con carga de al menos 40 %, con ΔT contra la fase igual y contra el ambiente y la acción según NETA; (2) humedad — azotea después de la prueba de impermeabilización o de lluvia, losas de baño y muros con filtración, tomada 1 a 2 horas después de la puesta del sol tras un día soleado y sin viento, con cada mancha marcada en plano y confirmada con medidor de humedad o cala antes de pedir reparación. La foto térmica se guarda junto a la normal con fecha y ubicación para bitácora o reclamo al contratista.",
+      "agregada": "2027-01-01",
+      "campos": [
+        "Obra, fecha y hora de la toma",
+        "Tipo de recorrido (eléctrico / humedad en azotea / humedad en losas o muros / entrega)",
+        "Cámara (marca, modelo, píxeles nativos y FOV) y app usada",
+        "Inspeccionó y electricista o contratista que acompaña",
+        "Condiciones: temperatura ambiente, viento, nubosidad y última lluvia (para humedad: hora de puesta del sol y horas desde ella)",
+        "Emisividad configurada (0.95 para concreto, impermeabilizante, pintura y aislamiento de cables)",
+        "Eléctrico: tablero o equipo, circuito, corriente medida y corriente normal (% de carga)",
+        "Eléctrico: temperatura del punto caliente, de la fase igual y del ambiente; ΔT entre similares y ΔT sobre ambiente",
+        "Eléctrico: nivel de gravedad de la calculadora y acción (vigilar / reparar con fecha / reparar hoy)",
+        "Humedad: eje, nivel y área aproximada de cada mancha (m²) marcada en el plano o croquis",
+        "Humedad: confirmación con medidor de humedad o cala (lectura y resultado)",
+        "Folio o nombre de las fotos térmica y normal de cada hallazgo",
+        "Hallazgos con responsable, fecha compromiso y fecha de nueva toma para cerrar",
+        "Firmas: inspeccionó, contratista responsable y residente"
+      ],
+      "items": [
+        "La calculadora 'Cámara térmica en el celular' da verde en tamaño del objeto a la distancia de la toma (3 × 3 píxeles; no se usó zoom digital)",
+        "Tablero abierto y cerrado solo por el electricista con su EPP; nadie toca partes vivas ni se quitan tapas interiores para tomar la foto",
+        "Carga de cada circuito medida con gancho y anotada: al menos 40 % de la normal (si no, la revisión se repite con el equipo trabajando)",
+        "Tomas de frente y sin reflejos: se midió sobre aislamiento, etiqueta o cinta, no sobre cobre, aluminio o tornillería brillante",
+        "Cada punto caliente comparado contra la fase o componente igual con la misma carga, no contra otro circuito distinto",
+        "ΔT entre similares ≤ 3 °C y ≤ 10 °C sobre el ambiente en todas las conexiones, o el hallazgo tiene orden con fecha",
+        "Con ΔT > 15 °C entre similares o > 40 °C sobre ambiente se desenergizó y reparó el mismo día (con candado y tarjeta)",
+        "Después de reapretar o cambiar una pieza se repitió la toma con carga y quedó sin hallazgo",
+        "Humedad: toma de azotea 1 a 2 horas después de la puesta del sol, tras un día soleado, con superficie seca, sin charcos, sin rocío y sin viento fuerte",
+        "Humedad: cada mancha fría o caliente se marcó con gis o pintura y en el plano antes de bajar",
+        "Humedad: ninguna mancha se reporta como filtración sin confirmarla con medidor de humedad o cala (la cámara ubica, no confirma; ASTM C1153)",
+        "Humedad: se descartaron causas falsas (sombras, ductos, tinacos, equipos, cambios de material o de espesor)",
+        "Foto térmica y foto normal guardadas con fecha, hora y ubicación y subidas al respaldo de la obra",
+        "Hallazgos pasados a la junta semanal y, si es reclamo o vicio oculto, anotados en bitácora con las fotos"
+      ],
+      "como_usar": [
+        "Corre antes la calculadora 'Cámara térmica en el celular' con tu cámara para saber a qué distancia tomar terminales (≈ 1 m con 160 px) y manchas en azotea.",
+        "Eléctrico: una vez al mes y antes de la UVIE, recorre tableros con el electricista en la hora de más carga (colado, soldadura, bomba) y llena la parte eléctrica por circuito.",
+        "Humedad: después de la prueba de inundación del impermeabilizante o de una lluvia, y tras un día soleado, sube a la azotea 1 a 2 h después de la puesta del sol, marca las manchas y al día siguiente confírmalas con medidor o cala antes de pedir la reparación.",
+        "Pasa cada hallazgo a la junta con responsable y fecha, y repite la toma al cerrarlo; las fotos térmica y normal van juntas al expediente de la obra.",
+        "Indicador: hallazgos por recorrido, % cerrados en la fecha comprometida y reparaciones de filtraciones después de la entrega (meta: cero filtraciones reclamadas en el primer año)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Guía de estudio ITC nivel 2 (tercero, no la norma) – ANSI/NETA Tabla 100.18: ΔT entre componentes similares 1–3 °C posible deficiencia, 4–15 °C probable, > 15 °C reparar de inmediato; sobre ambiente 1–10, 11–20, 21–40 y > 40 °C; NFPA 70B 2023 §7.4.5: carga no menor a 40 % si no se puede a carga normal",
+          "url": "https://open-exam-prep.com/study-guides/itc-ir-level-2/severity-classification/neta-ats-criteria"
+        },
+        {
+          "titulo": "Fluke – Cámaras termográficas en inspecciones eléctricas: medir con al menos 40 % de carga (NFPA 70B); el calor de una conexión floja crece con el cuadrado de la corriente (P = I²R)",
+          "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/electrical-systems"
+        },
+        {
+          "titulo": "Teledyne FLIR – Understanding Distance:Size Ratio: tamaño de un píxel (IFOV) a la distancia de medición y recomendación de cubrir el punto caliente con al menos 3 × 3 píxeles; el zoom digital no mejora la exactitud",
+          "url": "https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/"
+        },
+        {
+          "titulo": "The Snell Group – Inspecciones infrarrojas en techos de baja pendiente: día soleado, calma y noche fría, 1 a 2 h después de la puesta del sol, superficie seca, y confirmar con muestra según ASTM C1153",
+          "url": "https://www.thesnellgroup.com/sites/default/files/2021-06/inspecciones_infrarrojas_en_techos_de_baja_pendiente_02-2013.pdf"
+        },
+        {
+          "titulo": "Fluke – Por qué la captura de imágenes térmicas es esencial para detectar daños por humedad: la cámara señala dónde buscar, no confirma por sí sola; a mayor diferencia de temperatura interior-exterior, mejor imagen",
+          "url": "https://www.fluke.com/es-co/informacion/blog/captura-de-imagenes-termograficas/por-que-la-captura-de-imagenes-termicas-es-esencial-para-detectar-danos-por-humedad"
+        }
+      ]
+    },
+    {
+      "id": "dig-camara-termica-celular",
+      "tipo": "recurso",
+      "categoria": "Herramientas digitales",
+      "titulo": "Cámara térmica para el celular (Flir Edge Pro, Topdon TC002C Duo o HIKMICRO Mini2 Plus V2): puntos calientes en tableros y humedad en azoteas y losas por USD 300 a 410",
+      "resumen": "Cámaras infrarrojas del tamaño de un cargador que se conectan al celular (USB-C) o por Wi-Fi y guardan la foto térmica con la normal. En obra sirven para: encontrar conexiones flojas o sobrecargadas en el tablero provisional y en los centros de carga antes de la UVIE; revisar motores de bombas y revolvedoras; ubicar filtraciones en azoteas, baños y muros después de la prueba de impermeabilización; y revisar la entrega de instalaciones (piso radiante, calentadores, aire acondicionado). Comparadas por hoja técnica oficial (no se probaron): Flir Edge Pro 160 × 120 px nativos, 70 mK, inalámbrica, IP54 y caída de 2 m (la más resistente para obra); Topdon TC002C Duo 256 × 192 px, < 40 mK, ±2 °C, USB-C (más píxeles por menos dinero, pero conectada al celular); HIKMICRO Mini2 Plus V2 256 × 192 px con lente angosto de 25° (mide terminales más chicas desde más lejos, pero cubre menos área por foto). La 'superresolución' que anuncian (480 × 360 o 512 × 384) es interpolada: para medir usa los píxeles nativos.",
+      "agregada": "2027-01-01",
+      "beneficio": "Detecta fallas eléctricas antes de que disparen un interruptor a media colada o provoquen un incendio, y ubica filtraciones sin romper. Indicador: puntos calientes encontrados y corregidos por mes, paros por falla del tablero provisional y filtraciones reclamadas después de la entrega, antes y después.",
+      "plataforma": "Celular o tableta Android o iPhone (Flir Edge Pro: iOS 17+ y Android 13+, por Wi-Fi; Topdon TC002C Duo y HIKMICRO Mini2 Plus V2: puerto USB-C). Apps gratuitas del fabricante (FLIR ONE, TopInfrared, HIKMICRO Viewer)",
+      "costo": "Verificado el 1-ene-2027: Flir Edge Pro USD 406.99 en la tienda oficial de FLIR EUA (precio anterior USD 529; en Europa 409 € sin IVA). Topdon TC002C Duo USD 299.00 en la tienda oficial de Topdon EUA, marcada como agotada ese día. HIKMICRO Mini2 Plus V2: sin precio en el sitio oficial; 256.66 € con IVA en el distribuidor alemán Batronix. No verifiqué precio ni disponibilidad en tiendas de México: cotiza con distribuidor o cómprala en San Diego. Precios sin impuestos de importación.",
+      "url": "https://www.flir.com/products/flir-edge-pro/",
+      "como_usar": [
+        "Elige por uso: si la cámara va a andar en la obra y la va a usar el electricista, Flir Edge Pro (inalámbrica, IP54, caída de 2 m); si quieres más píxeles por menos dinero para la residencia, Topdon TC002C Duo; si vas a medir terminales chicas sin acercarte, HIKMICRO Mini2 Plus V2 (25°). Revisa que tu celular sea compatible.",
+        "Corre la calculadora 'Cámara térmica en el celular' con el FOV y los píxeles nativos de la que elijas para saber a qué distancia medir terminales y manchas.",
+        "Configura la app: emisividad 0.95, unidades en °C, foto térmica + normal y guardar con fecha y ubicación; haz una prueba contra un termómetro de contacto en el concreto o en un vaso con agua.",
+        "Semana 1: recorre el tablero provisional con el electricista a la hora de más carga y la azotea después de la prueba de impermeabilización, con el formato 'Inspección termográfica con cámara de celular'.",
+        "Mide a las 4 semanas: hallazgos cerrados y paros eléctricos evitados; si pagó su costo con un solo paro evitado o una filtración encontrada antes de entregar, adóptala (usa '¿Vale la pena esta herramienta digital?' para el cálculo)."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Teledyne FLIR – Flir Edge Pro (antes FLIR ONE Edge Pro), tienda oficial EUA, 1-ene-2027: USD 406.99 (precio anterior USD 529); 160 × 120 px nativos, FOV 54° × 42°, 70 mK, ±3 °C o ±5 %, -20 a 400 °C, inalámbrica por Wi-Fi, IP54, caída de 2 m, 2 h 30 min de batería, iOS 17+ y Android 13+",
+          "url": "https://www.flir.com/products/flir-edge-pro/"
+        },
+        {
+          "titulo": "Teledyne FLIR – Serie Flir One / Edge (sitio en español, 1-ene-2027): Edge Pro 160 × 120 a 409 € sin IVA; Edge 80 × 60 a 309 €; One Pro 160 × 120 a 309 €; One 80 × 60 a 169 €",
+          "url": "https://www.flir.com/es/browse/portable-inspection-solutions/handheld-thermal-cameras/flir-one"
+        },
+        {
+          "titulo": "TOPDON USA – TC002C Duo (tienda oficial, 1-ene-2027): USD 299.00, aparece agotada; 256 × 192 px nativos (512 × 384 con superresolución), < 40 mK, ±2 °C o ±2 %, -20 a 550 °C, USB-C para iPhone, Android y Windows, app TopInfrared; FOV 56° × 42°",
+          "url": "https://www.topdon.us/products/tc002c-duo"
+        },
+        {
+          "titulo": "TOPDON – TC002C Duo (sitio global): FOV publicado 50° × 37.2° (distinto al de la tienda de EUA; confirma en la caja)",
+          "url": "https://www.topdon.com/products/tc002c-duo"
+        },
+        {
+          "titulo": "Batronix (distribuidor en Alemania, 1-ene-2027) – HIKMICRO Mini2 Plus V2: 256 × 192 px, FOV 25° × 18.8°, < 40 mK, ±2 °C o ±2 %; 256.66 € con IVA (no se encontró precio oficial en USD ni en México)",
+          "url": "https://www.batronix.com/shop/thermal-cameras/hikmicro/hikmicro-Mini2-Plus-V2.html"
+        },
+        {
+          "titulo": "Teledyne FLIR – Understanding Distance:Size Ratio: tamaño de un píxel (IFOV) a la distancia de medición y recomendación de cubrir el punto caliente con al menos 3 × 3 píxeles; el zoom digital no mejora la exactitud",
+          "url": "https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/"
         }
       ]
     }

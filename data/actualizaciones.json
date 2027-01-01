@@ -1,6 +1,52 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2027-01-01",
+      "titulo": "Herramientas digitales: cámara térmica en el celular para encontrar conexiones calientes en tableros y filtraciones en azoteas (calculadora de distancia y gravedad con criterios NETA, formato de inspección y comparativo Flir Edge Pro / Topdon / HIKMICRO); la revisión de la instalación eléctrica provisional ya pide la toma térmica mensual",
+      "resumen": "Las cámaras térmicas que se conectan al celular ya cuestan entre USD 300 y 410 y sirven en obra para dos cosas: conexiones flojas o sobrecargadas en el tablero provisional (las que disparan interruptores a media colada o empiezan incendios) y filtraciones en azoteas y losas después de la prueba de impermeabilización. El error común es medir desde lejos: con pocos píxeles la terminal sale más fría y el problema pasa como normal. 1) 'Cámara térmica en el celular' calcula lo que mide un píxel a tu distancia, el objeto mínimo medible (3 × 3 píxeles, recomendación de FLIR), la distancia máxima, si la carga del circuito alcanza el 40 % (NFPA 70B) y la gravedad del punto caliente con la Tabla 100.18 de NETA. Ejemplo con Flir Edge Pro (54°, 160 px): a 1 m cada píxel mide 5.9 mm y una terminal de 20 mm solo se mide a 1.13 m o menos; con 30 A de 60 A (50 % de carga) un ΔT de 8 °C entre fases es 'deficiencia probable' (reparar con fecha) y a plena carga sería del orden de 32 °C. 2) 'Inspección termográfica con cámara de celular' es la hoja del recorrido: eléctrico con carga, emisividad 0.95, tomas sin reflejos y acción por nivel; humedad 1 a 2 h después de la puesta del sol, tras día soleado, y confirmación con medidor o cala (ASTM C1153) antes de reclamar. 3) 'Cámara térmica para el celular' compara por hoja técnica oficial: Flir Edge Pro USD 406.99 (160 × 120, IP54, caída de 2 m, Wi-Fi); Topdon TC002C Duo USD 299 (256 × 192, USB-C; agotada hoy en su tienda de EUA); HIKMICRO Mini2 Plus V2 256 × 192 con lente de 25° (256.66 € en distribuidor alemán; sin precio oficial). No verifiqué precios en México. Mejora: 'Instalación eléctrica provisional' agrega la revisión térmica mensual del tablero. Los rangos NETA se tomaron de una guía de estudio y de Eaton/Fluke, no del texto de la norma.",
+      "herramientas": [
+        "calc-termografia-celular",
+        "fmt-inspeccion-termografica",
+        "dig-camara-termica-celular",
+        "fmt-electrica-provisional"
+      ],
+      "como_aplicarlo": "1) Con la calculadora y la hoja técnica, decide qué cámara conviene y a qué distancia medir (≈ 1 m con 160 px). 2) Esta semana, a la hora de más carga (colado, soldadoras, bomba), recorre el tablero provisional con el electricista y llena la parte eléctrica del formato; lo que salga en nivel 3 se desenergiza y repara hoy. 3) Después de la próxima prueba de impermeabilización, sube a la azotea 1 a 2 h después de la puesta del sol, marca las manchas y confírmalas con medidor o cala antes de pedir reparación. Mide a las 4 semanas hallazgos cerrados y paros eléctricos.",
+      "fuentes": [
+        {
+          "titulo": "Teledyne FLIR – Flir Edge Pro (antes FLIR ONE Edge Pro), tienda oficial EUA, 1-ene-2027: USD 406.99 (precio anterior USD 529); 160 × 120 px nativos, FOV 54° × 42°, 70 mK, ±3 °C o ±5 %, -20 a 400 °C, inalámbrica por Wi-Fi, IP54, caída de 2 m, 2 h 30 min de batería, iOS 17+ y Android 13+",
+          "url": "https://www.flir.com/products/flir-edge-pro/"
+        },
+        {
+          "titulo": "TOPDON USA – TC002C Duo (tienda oficial, 1-ene-2027): USD 299.00, aparece agotada; 256 × 192 px nativos (512 × 384 con superresolución), < 40 mK, ±2 °C o ±2 %, -20 a 550 °C, USB-C para iPhone, Android y Windows, app TopInfrared; FOV 56° × 42°",
+          "url": "https://www.topdon.us/products/tc002c-duo"
+        },
+        {
+          "titulo": "Batronix (distribuidor en Alemania, 1-ene-2027) – HIKMICRO Mini2 Plus V2: 256 × 192 px, FOV 25° × 18.8°, < 40 mK, ±2 °C o ±2 %; 256.66 € con IVA (no se encontró precio oficial en USD ni en México)",
+          "url": "https://www.batronix.com/shop/thermal-cameras/hikmicro/hikmicro-Mini2-Plus-V2.html"
+        },
+        {
+          "titulo": "Teledyne FLIR – Understanding Distance:Size Ratio: tamaño de un píxel (IFOV) a la distancia de medición y recomendación de cubrir el punto caliente con al menos 3 × 3 píxeles; el zoom digital no mejora la exactitud",
+          "url": "https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/"
+        },
+        {
+          "titulo": "Guía de estudio ITC nivel 2 (tercero, no la norma) – ANSI/NETA Tabla 100.18: ΔT entre componentes similares 1–3 °C posible deficiencia, 4–15 °C probable, > 15 °C reparar de inmediato; sobre ambiente 1–10, 11–20, 21–40 y > 40 °C; NFPA 70B 2023 §7.4.5: carga no menor a 40 % si no se puede a carga normal",
+          "url": "https://open-exam-prep.com/study-guides/itc-ir-level-2/severity-classification/neta-ats-criteria"
+        },
+        {
+          "titulo": "Eaton – Delta T: NETA pide acción inmediata con ΔT > 15 °C entre componentes similares o > 40 °C sobre el aire ambiente",
+          "url": "https://www.eaton.com/us/en-us/products/asset-maintenance-solutions/library/articles/delta-t.html"
+        },
+        {
+          "titulo": "Fluke – Cámaras termográficas en inspecciones eléctricas: medir con al menos 40 % de carga (NFPA 70B); el calor de una conexión floja crece con el cuadrado de la corriente (P = I²R)",
+          "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/electrical-systems"
+        },
+        {
+          "titulo": "The Snell Group – Inspecciones infrarrojas en techos de baja pendiente: día soleado, calma y noche fría, 1 a 2 h después de la puesta del sol, superficie seca, y confirmar con muestra según ASTM C1153",
+          "url": "https://www.thesnellgroup.com/sites/default/files/2021-06/inspecciones_infrarrojas_en_techos_de_baja_pendiente_02-2013.pdf"
+        }
+      ]
+    },
+    {
       "fecha": "2026-12-31",
       "titulo": "Costos: lo que sube la mano de obra el 1 de enero por la cuota patronal de cesantía y vejez 2027 (por trabajador y por cuadrilla) y la revisión de la primera raya y el primer pago IMSS del año; el Factor de salario real ya trae la tabla 2027",
       "resumen": "Mañana cambia otra vez el costo de cada trabajador y casi nadie lo mete al precio unitario: la cuota patronal de cesantía en edad avanzada y vejez (CEAV) sube cada enero hasta 2030. En Tijuana el mínimo de la frontera ($462.91 en 2027) ya vale casi 4 UMA, así que cualquier oficial arriba del mínimo cae en el rango más alto y pasa de 7.513 % a 8.603 % del SBC (+1.090 puntos); el que gana el mínimo se queda en 3.150 %. 1) 'Cuota patronal IMSS de cesantía y vejez 2027' calcula el SBC, el rango, la tasa 2026/2027/2028 y el sobrecosto por día, mes, jornal y cuadrilla. Ejemplo: 8 oficiales a $650 diarios por 26 semanas → $7.43 más por día por trabajador, $8.67 por jornal y $10,824 para la cuadrilla; en 2028 la tasa sube a 9.694 %. 2) 'Primera raya y primer pago IMSS de 2027' es la lista para el administrador y el contador: mínimo de la frontera, tabla CEAV en el sistema, UMA 2027 (el INEGI la publica el 7 de enero, rige desde el 1 de febrero), pagos del 17 de febrero y del 17 de marzo, prima de riesgo de febrero e impuesto sobre nómina de BC. El ISN sigue en 4.25 % según la Ley de Hacienda; hay una iniciativa para bajarlo a mipymes pero no encontré tasa publicada para 2027 (confírmalo en el Periódico Oficial). Mejoras: 'Factor de salario real' ahora deja elegir el año de la tabla CEAV (2026, 2027 o 2028) y 'Cierre 2026 y arranque 2027' revisa la CEAV 2027.",
