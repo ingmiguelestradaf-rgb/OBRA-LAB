@@ -1,6 +1,35 @@
 {
   "actualizaciones": [
     {
+      "fecha": "2027-01-02",
+      "titulo": "Lean: que la cuadrilla no pierda la mañana yendo al almacén — kits de material por paquete de trabajo (cuánto cuestan los viajes y si el ayudante que arma los kits se paga solo) y hoja del kit con el indicador de tareas iniciadas con material completo; el Inventario justo a tiempo ya redondea a tarimas o cajas y explica los dos contenedores para consumibles",
+      "resumen": "Arrancar el año es buen momento para quitar un desperdicio que no sale en ningún reporte: oficiales que van al almacén por cajas, pijas o discos, esperan el vale y regresan. El kitting del Lean Construction Institute es entregar en el frente, antes de arrancar, un paquete con todo lo que lleva esa tarea. 1) 'Kits de material por frente (kitting)' convierte los viajes que mides en horas-hombre y pesos y compara contra las horas del ayudante que arma los kits. Ejemplo: 12 trabajadores × 3 viajes × 12 min = 7.2 h-h/día (7.5 % de la jornada, $19,008 al mes a $110/h-h); si el kit quita el 70 % de los viajes y el ayudante dedica 2 h/día a $75, el ahorro neto es $9,706 al mes (beneficio/costo 3.7). El 70 % es un valor de ejemplo: las fuentes describen el método pero no publican un ahorro medido confiable, así que la calculadora está hecha para que captures tu propia medición antes y después. 2) 'Kit de material por paquete de trabajo' es la hoja que arma el almacenista la tarde anterior con el plano vigente, recibe y firma el cabo, y registra faltantes como restricciones del lookahead; el indicador es el % de tareas iniciadas con kit completo (meta ≥ 90 %). Mejora: 'Inventario en obra y entregas justo a tiempo' agrega piezas por tarima o caja, redondea la entrega a empaques completos (ej. 800 block/día × 2 días con tarimas de 500 = 2,000) y explica el kanban de dos contenedores para consumibles, la reposición que un estudio de la Universidad de Groninga (nov-2026) encontró que evita faltantes mejor que entregar según el programa.",
+      "herramientas": [
+        "calc-kitting-frente",
+        "fmt-kit-paquete-trabajo",
+        "calc-inventario-jit"
+      ],
+      "como_aplicarlo": "1) El lunes mide con 3 o 4 trabajadores de un frente de instalaciones o tablaroca cuántos viajes al almacén hacen y cuánto tardan, y captúralo en la calculadora. 2) Si sale en verde, del martes al sábado arma kits diarios para ese frente con la hoja del kit (la tarde anterior, etiquetados, firmados por el cabo). 3) El sábado vuelve a medir viajes y % de tareas con kit completo; con el ahorro real decide con la cuadrilla si se replica en otros frentes, y pon los consumibles chicos en dos contenedores.",
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Field Crew Huddle: Kitting (paquetes de material por tarea; reduce el tiempo de búsqueda; página actualizada ago-2025)",
+          "url": "https://fieldcrewhuddle.leanconstruction.org/kitting/"
+        },
+        {
+          "titulo": "Universidad de Groninga, COPE / EaSiCon – Entregar según el plan o según el uso real: paquetes por día y reposición kanban ('un contenedor vaciado avisa al centro de acopio') en un edificio de 11 niveles (nov-2026)",
+          "url": "https://www.rug.nl/cope/projecten/easicon/material-flow-by-material-flow?lang=en"
+        },
+        {
+          "titulo": "CONEXPO-CON/AGG – Stop Moving Materials Twice: Smarter Staging for Better Productivity (ago-2026): horas-hombre que se van moviendo material antes de producir",
+          "url": "https://www.conexpoconagg.com/news/stop-moving-materials-twice-smarter-staging-for-be"
+        },
+        {
+          "titulo": "Supply Chain Management Review – Why material procurement is construction's hidden productivity killer (sep-2025): hito 'kit-complete' y % de tareas iniciadas con material completo (columna de un proveedor de software)",
+          "url": "https://www.scmr.com/article/construction-material-procurement-productivity"
+        }
+      ]
+    },
+    {
       "fecha": "2027-01-01",
       "titulo": "Herramientas digitales: cámara térmica en el celular para encontrar conexiones calientes en tableros y filtraciones en azoteas (calculadora de distancia y gravedad con criterios NETA, formato de inspección y comparativo Flir Edge Pro / Topdon / HIKMICRO); la revisión de la instalación eléctrica provisional ya pide la toma térmica mensual",
       "resumen": "Las cámaras térmicas que se conectan al celular ya cuestan entre USD 300 y 410 y sirven en obra para dos cosas: conexiones flojas o sobrecargadas en el tablero provisional (las que disparan interruptores a media colada o empiezan incendios) y filtraciones en azoteas y losas después de la prueba de impermeabilización. El error común es medir desde lejos: con pocos píxeles la terminal sale más fría y el problema pasa como normal. 1) 'Cámara térmica en el celular' calcula lo que mide un píxel a tu distancia, el objeto mínimo medible (3 × 3 píxeles, recomendación de FLIR), la distancia máxima, si la carga del circuito alcanza el 40 % (NFPA 70B) y la gravedad del punto caliente con la Tabla 100.18 de NETA. Ejemplo con Flir Edge Pro (54°, 160 px): a 1 m cada píxel mide 5.9 mm y una terminal de 20 mm solo se mide a 1.13 m o menos; con 30 A de 60 A (50 % de carga) un ΔT de 8 °C entre fases es 'deficiencia probable' (reparar con fecha) y a plena carga sería del orden de 32 °C. 2) 'Inspección termográfica con cámara de celular' es la hoja del recorrido: eléctrico con carga, emisividad 0.95, tomas sin reflejos y acción por nivel; humedad 1 a 2 h después de la puesta del sol, tras día soleado, y confirmación con medidor o cala (ASTM C1153) antes de reclamar. 3) 'Cámara térmica para el celular' compara por hoja técnica oficial: Flir Edge Pro USD 406.99 (160 × 120, IP54, caída de 2 m, Wi-Fi); Topdon TC002C Duo USD 299 (256 × 192, USB-C; agotada hoy en su tienda de EUA); HIKMICRO Mini2 Plus V2 256 × 192 con lente de 25° (256.66 € en distribuidor alemán; sin precio oficial). No verifiqué precios en México. Mejora: 'Instalación eléctrica provisional' agrega la revisión térmica mensual del tablero. Los rangos NETA se tomaron de una guía de estudio y de Eaton/Fluke, no del texto de la norma.",

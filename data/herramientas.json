@@ -9549,6 +9549,12 @@
           "label": "Merma por daño o robo del material acopiado (estimado; mídelo con tu conteo)",
           "unidad": "%/mes",
           "valor": 3
+        },
+        {
+          "id": "E",
+          "label": "Piezas por tarima, paquete o caja del proveedor",
+          "unidad": "unidades",
+          "valor": 500
         }
       ],
       "salidas": [
@@ -9569,6 +9575,12 @@
         {
           "label": "Tamaño de cada entrega",
           "formula": "C*I",
+          "unidad": "unidades",
+          "decimales": 0
+        },
+        {
+          "label": "Entrega redondeada a tarimas o cajas completas",
+          "formula": "E>0?Math.ceil(C*I/E)*E:C*I",
           "unidad": "unidades",
           "decimales": 0
         },
@@ -9616,6 +9628,7 @@
         "Pregunta al proveedor su tiempo real de entrega (de la llamada a la descarga) y decide cada cuántos días quieres recibir según el espacio de acopio y el acceso de la obra.",
         "Lee 'Punto de pedido': cuando el conteo baje a esa cantidad, se llama al proveedor. Píntalo con una marca en la tarima o en el muro del almacén (control visual tipo kanban).",
         "Si hay excedente, no pidas más hasta consumirlo y negocia entregas más chicas y frecuentes; en el ejemplo, 3,600 block de más detienen $57,600 y cuestan unos $2,592 al mes.",
+        "Para consumibles chicos (discos de corte, brocas, pijas, alambre recocido, taquetes) usa dos contenedores: cada uno con el 'Punto de pedido' redondeado a cajas completas; cuando se vacía el primero, su tarjeta va al almacén o al proveedor y se trabaja con el segundo mientras llega la reposición. Para material por tarea, arma kits con 'Kit de material por paquete de trabajo'.",
         "Mide antes y después: días de material en obra, merma real (conteo contra consumo) y tareas no cumplidas por material en el Pareto de no cumplimiento."
       ],
       "fuentes": [
@@ -9626,6 +9639,10 @@
         {
           "titulo": "Construction Dive / LCI – Los 8 desperdicios en obra: inventario y transporte (sep 2024)",
           "url": "https://www.constructiondive.com/news/gemba-walk-guide-lean-construction-how-to/726442"
+        },
+        {
+          "titulo": "Universidad de Groninga, COPE / EaSiCon – Entregar según el plan o según el uso real: paquetes por día y reposición kanban ('un contenedor vaciado avisa al centro de acopio') en un edificio de 11 niveles (nov-2026)",
+          "url": "https://www.rug.nl/cope/projecten/easicon/material-flow-by-material-flow?lang=en"
         }
       ]
     },
@@ -23266,6 +23283,208 @@
         {
           "titulo": "Teledyne FLIR – Understanding Distance:Size Ratio: tamaño de un píxel (IFOV) a la distancia de medición y recomendación de cubrir el punto caliente con al menos 3 × 3 píxeles; el zoom digital no mejora la exactitud",
           "url": "https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/"
+        }
+      ]
+    },
+    {
+      "id": "calc-kitting-frente",
+      "tipo": "calculadora",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Kits de material por frente (kitting): horas-hombre que se van yendo al almacén y buscando material, y si conviene que un ayudante arme los kits",
+      "resumen": "Cuando cada oficial va al almacén por cajas, tubería, tornillos o discos, la cuadrilla pierde horas todos los días sin que aparezca en ningún reporte. El kitting (Lean Construction Institute) es entregar en el frente, antes de que arranque la tarea, un paquete con todo el material, piezas y consumibles de esa tarea (un departamento, un baño, un tramo de muro). Con los viajes y minutos que mides en campo, calcula las horas-hombre perdidas al día, el % de la jornada, lo que cuestan al mes, lo que recuperas con kits y si el ayudante que los arma se paga solo. Ejemplo: 12 trabajadores × 3 viajes × 12 min = 7.2 h-h/día (7.5 % de la jornada, $19,008 al mes a $110 la h-h); si el kit elimina el 70 % de los viajes recuperas 5.04 h-h/día y, quitando 2 h diarias de ayudante, ahorras $9,706 al mes (beneficio/costo 3.7). Los porcentajes de ahorro son del ejemplo: no hay cifra publicada confiable para México, mídelo en tu prueba.",
+      "agregada": "2027-01-02",
+      "entradas": [
+        {
+          "id": "N",
+          "label": "Trabajadores en el frente (oficiales y ayudantes)",
+          "unidad": "personas",
+          "valor": 12
+        },
+        {
+          "id": "V",
+          "label": "Viajes al almacén o búsquedas de material por trabajador al día (medido)",
+          "unidad": "viajes/día",
+          "valor": 3
+        },
+        {
+          "id": "m",
+          "label": "Minutos por viaje (ida, buscar, esperar vale, regreso)",
+          "unidad": "min",
+          "valor": 12
+        },
+        {
+          "id": "H",
+          "label": "Horas de la jornada",
+          "unidad": "h",
+          "valor": 8
+        },
+        {
+          "id": "C",
+          "label": "Costo de la hora-hombre con factor de salario real (ejemplo; usa el tuyo)",
+          "unidad": "$/h-h",
+          "valor": 110
+        },
+        {
+          "id": "R",
+          "label": "Viajes que elimina el kit (meta; confírmalo en la prueba)",
+          "unidad": "%",
+          "valor": 70
+        },
+        {
+          "id": "A",
+          "label": "Horas al día del ayudante o almacenista que arma y entrega los kits",
+          "unidad": "h/día",
+          "valor": 2
+        },
+        {
+          "id": "CA",
+          "label": "Costo de la hora del ayudante (ejemplo)",
+          "unidad": "$/h",
+          "valor": 75
+        },
+        {
+          "id": "D",
+          "label": "Días laborables al mes",
+          "unidad": "días",
+          "valor": 24
+        }
+      ],
+      "salidas": [
+        {
+          "label": "Horas-hombre perdidas al día en viajes y búsquedas",
+          "formula": "N*V*m/60",
+          "unidad": "h-h/día",
+          "decimales": 1,
+          "destacar": true
+        },
+        {
+          "label": "% de la jornada de la cuadrilla que se va en eso",
+          "formula": "N*V*m/60/(N*H)*100",
+          "unidad": "%",
+          "decimales": 1
+        },
+        {
+          "label": "Costo mensual de esas horas",
+          "formula": "N*V*m/60*C*D",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "Horas-hombre que recuperas al día con kits",
+          "formula": "N*V*m/60*R/100",
+          "unidad": "h-h/día",
+          "decimales": 2
+        },
+        {
+          "label": "Equivalente en trabajadores de jornada completa",
+          "formula": "N*V*m/60*R/100/H",
+          "unidad": "trabajadores",
+          "decimales": 2
+        },
+        {
+          "label": "Costo mensual de armar los kits",
+          "formula": "A*CA*D",
+          "unidad": "$/mes",
+          "decimales": 0
+        },
+        {
+          "label": "Ahorro neto mensual",
+          "formula": "N*V*m/60*R/100*C*D-A*CA*D",
+          "unidad": "$/mes",
+          "decimales": 0,
+          "destacar": true
+        },
+        {
+          "label": "Beneficio / costo (verde ≥ 2; amarillo ≥ 1)",
+          "formula": "A*CA>0?(N*V*m/60*R/100*C)/(A*CA):0",
+          "unidad": "",
+          "decimales": 1,
+          "semaforo": [
+            2,
+            1
+          ]
+        },
+        {
+          "label": "¿Conviene armar kits? (1 = sí, 0 = no con estos datos)",
+          "formula": "N*V*m/60*R/100*C>A*CA?1:0",
+          "unidad": "",
+          "decimales": 0,
+          "destacar": true
+        }
+      ],
+      "como_usar": [
+        "Mide un día normal: anota en una hoja (o con el 'Muestreo del trabajo') cuántas veces va cada trabajador al almacén o se pone a buscar material y cuánto tarda; con 3 o 4 personas basta para sacar el promedio.",
+        "Captura los datos con tu costo de hora-hombre del 'Factor de salario real' y las horas que el ayudante tardaría en armar los kits del día siguiente.",
+        "Si 'Beneficio / costo' sale en verde, arma kits una semana en un solo frente con el formato 'Kit de material por paquete de trabajo' (empieza por instalaciones o tablaroca, donde hay muchas piezas chicas).",
+        "Al terminar la semana vuelve a medir viajes y minutos con el mismo método; cambia 'Viajes que elimina el kit' por lo que mediste de verdad y decide con la cuadrilla si se adopta y en qué frentes se replica."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Field Crew Huddle: Kitting (paquetes de material por tarea; reduce el tiempo de búsqueda; página actualizada ago-2025)",
+          "url": "https://fieldcrewhuddle.leanconstruction.org/kitting/"
+        },
+        {
+          "titulo": "Universidad de Groninga, COPE / EaSiCon – Entregar según el plan o según el uso real: paquetes por día y reposición kanban ('un contenedor vaciado avisa al centro de acopio') en un edificio de 11 niveles (nov-2026)",
+          "url": "https://www.rug.nl/cope/projecten/easicon/material-flow-by-material-flow?lang=en"
+        },
+        {
+          "titulo": "CONEXPO-CON/AGG – Stop Moving Materials Twice: Smarter Staging for Better Productivity (ago-2026): horas-hombre que se van moviendo material antes de producir",
+          "url": "https://www.conexpoconagg.com/news/stop-moving-materials-twice-smarter-staging-for-be"
+        }
+      ]
+    },
+    {
+      "id": "fmt-kit-paquete-trabajo",
+      "tipo": "formato",
+      "categoria": "Lean / mejora continua",
+      "titulo": "Kit de material por paquete de trabajo: lista armada en almacén, revisada y entregada en el frente antes de que arranque la tarea",
+      "resumen": "Hoja de un kit (un departamento, un baño, un tramo de muro, un nivel de instalación): qué lleva, quién lo armó, quién lo recibió y qué faltó. Se arma la tarde anterior con el plano y la cuantificación del paquete, se entrega en el frente etiquetado y la tarea solo arranca con el kit completo. El indicador es el % de tareas iniciadas con kit completo (hito 'kit-complete') y los faltantes se vuelven restricciones del lookahead, no viajes al almacén.",
+      "agregada": "2027-01-02",
+      "campos": [
+        "Obra",
+        "Paquete de trabajo (ej. Depto 304 – salidas eléctricas; Nivel 3 – muros de tablaroca eje A-C)",
+        "Actividad y cuadrilla / subcontratista",
+        "Fecha y hora en que arranca la tarea",
+        "Plano y revisión con que se armó el kit",
+        "Lista del kit: material, cantidad, unidad (de la cuantificación del paquete + merma autorizada)",
+        "Consumibles y herramienta especial incluidos (discos, brocas, taquetes, pijas, cinta, selladores)",
+        "Armó (nombre) y fecha",
+        "Recibió en el frente (cabo) y hora",
+        "Faltantes al armar: qué, cuánto, quién lo consigue y fecha compromiso",
+        "Sobrantes devueltos al almacén al cerrar el paquete",
+        "Viajes al almacén durante la tarea (conteo del cabo)",
+        "Observaciones"
+      ],
+      "items": [
+        "El kit se armó con el plano vigente y la cuantificación de ese paquete, no 'lo que se llevó la vez pasada'",
+        "Cada bulto, caja o tarima lleva etiqueta con el paquete de trabajo y el nivel/departamento",
+        "Se entregó en el frente (o en el acopio del nivel) antes de la hora de arranque",
+        "El cabo revisó el kit contra la lista al recibirlo y firmó",
+        "La tarea arrancó con el kit completo (si no, se anotó el faltante y quién lo resuelve)",
+        "Los faltantes se pasaron al análisis de restricciones del lookahead",
+        "El kit no estorba paso, rutas de evacuación ni trabajos de otros oficios",
+        "Material delicado (cancelería, accesorios, equipos) protegido contra golpe, agua y robo",
+        "Al cerrar el paquete se devolvieron los sobrantes y se anotaron",
+        "Se contaron los viajes al almacén durante la tarea (meta: cero)"
+      ],
+      "como_usar": [
+        "Elige un frente con muchas piezas chicas y tareas que se repiten (salidas eléctricas o hidráulicas por departamento, tablaroca por tramo, herrajes de cancelería) y define el paquete de trabajo de un día.",
+        "La tarde anterior, el almacenista arma el kit con esta hoja a partir del plano y la cuantificación del paquete, etiqueta cada bulto y anota los faltantes con responsable.",
+        "Antes de arrancar, el cabo recibe el kit en el frente, revisa la lista y firma; si falta algo, no se improvisa: se anota y se resuelve como restricción.",
+        "Al cerrar el paquete, anota sobrantes y viajes al almacén. Exporta el CSV cada semana y calcula el % de tareas iniciadas con kit completo (meta ≥ 90 %) y los viajes por tarea; llévalos a la 'Kits de material por frente' para medir el ahorro real."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lean Construction Institute – Field Crew Huddle: Kitting (paquetes de material por tarea; reduce el tiempo de búsqueda; página actualizada ago-2025)",
+          "url": "https://fieldcrewhuddle.leanconstruction.org/kitting/"
+        },
+        {
+          "titulo": "Supply Chain Management Review – Why material procurement is construction's hidden productivity killer (sep-2025): hito 'kit-complete' y % de tareas iniciadas con material completo (columna de un proveedor de software)",
+          "url": "https://www.scmr.com/article/construction-material-procurement-productivity"
+        },
+        {
+          "titulo": "Universidad de Groninga, COPE / EaSiCon – Entregar según el plan o según el uso real: paquetes por día y reposición kanban ('un contenedor vaciado avisa al centro de acopio') en un edificio de 11 niveles (nov-2026)",
+          "url": "https://www.rug.nl/cope/projecten/easicon/material-flow-by-material-flow?lang=en"
         }
       ]
     }
